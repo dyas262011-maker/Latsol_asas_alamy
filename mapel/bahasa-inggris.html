@@ -1,0 +1,4071 @@
+```html
+<!DOCTYPE html>
+<html lang="id" data-theme="night" data-scale="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS BAHASA INGGRIS IX // MANGA BRUTALIST ARENA (EYE-CARE EDITION)</title>
+
+  <!-- Google Fonts CSS dengan fallback sistem -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. EYE-CARE DESIGN TOKENS (LOW-GLARE MANGA BRUTALIST)
+          - Tidak ada #000000 pekat maupun #FFFFFF silau di mana pun.
+       ========================================================================= */
+    :root,
+    [data-theme="night"] {
+      --bg-page: #171920;
+      --bg-card: #1F222C;
+      --bg-card-alt: #262A36;
+      --bg-passage: #1B1E27;
+      --bg-input: #1A1D26;
+      --border-main: #383E4F;
+      --border-strong: #4A5268;
+      --shadow-hard: #0D0F14;
+      --text-main: #E5E2DC;
+      --text-sub: #C5C8D4;
+      --text-muted: #A5AAB8;
+      --ink-on-accent: #171920;
+
+      /* Soft Phosphor Accents */
+      --accent-mint: #8BE0A4;
+      --accent-mint-soft: rgba(139, 224, 164, 0.16);
+      --accent-cyan: #7ACCE8;
+      --accent-cyan-soft: rgba(122, 204, 232, 0.16);
+      --accent-rose: #E892B0;
+      --accent-rose-soft: rgba(232, 146, 176, 0.16);
+      --accent-amber: #E8C97A;
+      --accent-amber-soft: rgba(232, 201, 122, 0.18);
+
+      --halftone-dot: rgba(229, 226, 220, 0.045);
+      --speedline-tint: rgba(139, 224, 164, 0.05);
+      --mark-bg: rgba(232, 201, 122, 0.28);
+      --mark-border: #E8C97A;
+      --overlay-bg: rgba(13, 15, 20, 0.72);
+    }
+
+    [data-theme="paper"] {
+      --bg-page: #F2EDE2;
+      --bg-card: #FBF8F1;
+      --bg-card-alt: #EFE9DC;
+      --bg-passage: #F6F1E6;
+      --bg-input: #FBF8F1;
+      --border-main: #2B2D38;
+      --border-strong: #2B2D38;
+      --shadow-hard: #2B2D38;
+      --text-main: #232530;
+      --text-sub: #3A3D4C;
+      --text-muted: #55596B;
+      --ink-on-accent: #FBF8F1;
+
+      /* Risograph Accents */
+      --accent-mint: #2A7B56;
+      --accent-mint-soft: #D7EFE2;
+      --accent-cyan: #1F6F8B;
+      --accent-cyan-soft: #D5ECF4;
+      --accent-rose: #B8436A;
+      --accent-rose-soft: #F7DCE5;
+      --accent-amber: #B57C1F;
+      --accent-amber-soft: #F7E8C5;
+
+      --halftone-dot: rgba(43, 45, 56, 0.055);
+      --speedline-tint: rgba(43, 45, 56, 0.04);
+      --mark-bg: #F7E3A8;
+      --mark-border: #B57C1F;
+      --overlay-bg: rgba(43, 45, 56, 0.56);
+    }
+
+    /* Dynamic Font Scaling (A- / A / A+) */
+    [data-scale="sm"] { --fs-scale: 0.9; }
+    [data-scale="md"] { --fs-scale: 1; }
+    [data-scale="lg"] { --fs-scale: 1.15; }
+
+    /* =========================================================================
+       2. RESET, BASE TYPOGRAPHY & HALFTONE TEXTURE
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-image: radial-gradient(var(--halftone-dot) 1.35px, transparent 1.35px);
+      background-size: 16px 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .font-display {
+      font-family: 'Archivo Black', 'Impact', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Scaled reading typography */
+    .text-passage {
+      font-size: calc(0.98rem * var(--fs-scale));
+      line-height: 1.78;
+    }
+
+    .text-question {
+      font-size: calc(1.06rem * var(--fs-scale));
+      line-height: 1.66;
+    }
+
+    .text-option {
+      font-size: calc(0.97rem * var(--fs-scale));
+      line-height: 1.56;
+    }
+
+    .text-explain {
+      font-size: calc(0.93rem * var(--fs-scale));
+      line-height: 1.66;
+    }
+
+    /* =========================================================================
+       3. LAYOUT & BRUTALIST PRIMITIVES
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 22px; }
+    }
+
+    .main-wrap {
+      padding-top: 22px;
+      padding-bottom: 48px;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      padding: 20px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .panel { padding: 26px; }
+    }
+
+    .panel-speedlines {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-speedlines::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: repeating-conic-gradient(
+        from 10deg at 92% 14%,
+        var(--speedline-tint) 0deg 2.2deg,
+        transparent 2.2deg 11deg
+      );
+      z-index: 0;
+    }
+
+    .panel-speedlines > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Tilted Manga Sticker Badges */
+    .sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+      border-radius: 4px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transform: rotate(-1.5deg);
+      line-height: 1.2;
+    }
+
+    .sticker.tilt-r {
+      transform: rotate(1.5deg);
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background-color: var(--bg-card-alt);
+      color: var(--text-main);
+    }
+
+    /* Tactile Neo-Brutalist Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-card-alt);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.16s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--shadow-hard);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--shadow-hard);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-lg {
+      padding: 13px 20px;
+      font-size: 0.86rem;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.72rem;
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+    }
+
+    .btn-mint {
+      background-color: var(--accent-mint);
+      color: var(--ink-on-accent);
+    }
+
+    .btn-cyan {
+      background-color: var(--accent-cyan);
+      color: var(--ink-on-accent);
+    }
+
+    .btn-rose {
+      background-color: var(--accent-rose);
+      color: var(--ink-on-accent);
+    }
+
+    .btn-amber {
+      background-color: var(--accent-amber);
+      color: var(--ink-on-accent);
+    }
+
+    /* =========================================================================
+       4. STICKY TOPBAR
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-card);
+      border-bottom: 3px solid var(--border-main);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-meta {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .brand-meta { display: block; }
+    }
+
+    .brand-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .topbar-center {
+      flex: 1;
+      min-width: 140px;
+      max-width: 360px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .progress-wrap { display: block; }
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      height: 11px;
+      width: 100%;
+      border: 2px solid var(--border-main);
+      border-radius: 3px;
+      background-color: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-mint);
+      transition: width 0.3s ease;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-card-alt);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .scale-group {
+      display: inline-flex;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--bg-card-alt);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+    }
+
+    .scale-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 6px 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .scale-btn + .scale-btn {
+      border-left: 2px solid var(--border-main);
+    }
+
+    .scale-btn.active {
+      background-color: var(--accent-mint);
+      color: var(--ink-on-accent);
+    }
+
+    .mobile-progress-row {
+      padding: 0 0 10px 0;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-progress-row { display: none; }
+    }
+
+    /* =========================================================================
+       5. LOBBY LAYOUT
+       ========================================================================= */
+    .stack-lg {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .grid-lobby-config {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .grid-lobby-config { grid-template-columns: 5fr 7fr; }
+    }
+
+    .hero-title {
+      font-size: clamp(1.7rem, 4.4vw, 2.75rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin: 12px 0 10px;
+    }
+
+    .hero-highlight {
+      display: inline-block;
+      padding: 2px 10px;
+      background-color: var(--accent-amber-soft);
+      border: 2.5px solid var(--border-main);
+      border-radius: 4px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .stat-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-mini-box {
+      padding: 10px 8px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-card-alt);
+      text-align: center;
+    }
+
+    .stat-mini-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .stat-mini-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .pill-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 540px) {
+      .pill-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .filter-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      padding: 10px 12px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-card-alt);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .filter-pill.selected {
+      background-color: var(--accent-cyan-soft);
+      border-color: var(--accent-cyan);
+    }
+
+    .mode-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .mode-card.selected-training {
+      border-color: var(--accent-mint);
+      background-color: var(--bg-card);
+      box-shadow: 5px 5px 0 var(--accent-mint);
+    }
+
+    .mode-card.selected-boss {
+      border-color: var(--accent-rose);
+      background-color: var(--bg-card);
+      box-shadow: 5px 5px 0 var(--accent-rose);
+    }
+
+    .mode-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .resume-bar {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 2.5px solid var(--accent-cyan);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-card-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       6. ARENA SCREEN: READING PASSAGE, QUESTION CARD, OPTIONS, ESSAY
+       ========================================================================= */
+    .passage-card {
+      background-color: var(--bg-passage);
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .passage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background-color: var(--bg-card-alt);
+      border-bottom: 2px solid var(--border-main);
+    }
+
+    .passage-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .passage-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--text-main);
+    }
+
+    .passage-mark {
+      background-color: var(--mark-bg);
+      color: var(--text-main);
+      font-weight: 800;
+      padding: 1px 5px;
+      border-bottom: 2.5px solid var(--mark-border);
+      border-radius: 3px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2.5px solid var(--border-main);
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 18px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-card-alt);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--shadow-hard);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.selected {
+      background-color: var(--accent-cyan-soft);
+      border-color: var(--accent-cyan);
+    }
+
+    .opt-btn.correct {
+      background-color: var(--accent-mint-soft);
+      border-color: var(--accent-mint);
+    }
+
+    .opt-btn.wrong {
+      background-color: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+    }
+
+    .opt-key {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      background-color: var(--bg-card);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .opt-btn.selected .opt-key {
+      background-color: var(--accent-cyan);
+      color: var(--ink-on-accent);
+    }
+
+    .opt-btn.correct .opt-key {
+      background-color: var(--accent-mint);
+      color: var(--ink-on-accent);
+    }
+
+    .opt-btn.wrong .opt-key {
+      background-color: var(--accent-rose);
+      color: var(--ink-on-accent);
+    }
+
+    .opt-tag {
+      margin-left: auto;
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .explain-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-card-alt);
+    }
+
+    /* Essay & Word Bank Components */
+    .essay-textarea {
+      width: 100%;
+      min-height: 135px;
+      padding: 14px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      resize: vertical;
+      outline: none;
+    }
+
+    .essay-textarea:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .word-bank-box {
+      padding: 14px 16px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-passage);
+    }
+
+    .word-bank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .word-chip {
+      padding: 6px 12px;
+      border: 2px solid var(--border-main);
+      box-shadow: 2.5px 2.5px 0 var(--shadow-hard);
+      border-radius: 5px;
+      background-color: var(--accent-amber-soft);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .word-chip:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .word-chip:active {
+      transform: translate(2px, 2px);
+    }
+
+    .cloze-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .cloze-field-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-input);
+    }
+
+    .cloze-field-wrap span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+
+    .cloze-field-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-card);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .rubric-item.checked {
+      background-color: var(--accent-mint-soft);
+      border-color: var(--accent-mint);
+    }
+
+    .rubric-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--accent-mint);
+    }
+
+    .comic-svg-wrap {
+      width: 100%;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--bg-passage);
+    }
+
+    .comic-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Arena Footer Controls */
+    .arena-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       7. BATTLE REPORT SCREEN
+       ========================================================================= */
+    .report-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .report-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .score-stamp {
+      padding: 18px 26px;
+      border: 3px solid var(--border-main);
+      box-shadow: 5px 5px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--accent-amber-soft);
+      text-align: center;
+      min-width: 175px;
+    }
+
+    .score-stamp-num {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 3.4rem;
+      line-height: 1;
+      margin: 4px 0;
+    }
+
+    .report-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .report-stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .report-stat-card {
+      padding: 13px 14px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-card-alt);
+    }
+
+    .mastery-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mastery-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .mastery-bar-track {
+      height: 16px;
+      width: 100%;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      background-color: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .mastery-bar-fill {
+      height: 100%;
+      transition: width 0.5s ease;
+    }
+
+    .missed-item {
+      padding: 12px 14px;
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-card-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       8. DRAWER PETA SOAL, MODAL & ANIMASI HALUS
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background-color: var(--overlay-bg);
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 56;
+      width: 92%;
+      max-width: 420px;
+      background-color: var(--bg-card);
+      border-left: 3px solid var(--border-main);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .map-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--border-main);
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    .map-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .map-cell {
+      height: 38px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-card-alt);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .map-cell:active {
+      transform: scale(0.94);
+    }
+
+    .map-cell.current {
+      outline: 3px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background-color: var(--overlay-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    /* SFX & Toast Overlays */
+    .sfx-layer {
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+    }
+
+    .sfx-pop {
+      padding: 7px 18px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      animation: sfxFloat 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .toast-layer {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 75;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      padding: 11px 14px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      animation: gentleEnter 0.22s ease forwards;
+    }
+
+    @keyframes gentleEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sfxFloat {
+      0% { opacity: 0; transform: scale(0.75) rotate(-6deg) translateY(10px); }
+      26% { opacity: 1; transform: scale(1.05) rotate(-2deg) translateY(0); }
+      72% { opacity: 1; transform: scale(1) rotate(-2.5deg) translateY(-4px); }
+      100% { opacity: 0; transform: scale(1.03) rotate(-1deg) translateY(-16px); }
+    }
+
+    .anim-in {
+      animation: gentleEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-page); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OVERLAY SFX KOMIK -->
+  <div id="sfxLayer" class="sfx-layer" aria-live="polite"></div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toastLayer" class="toast-layer" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       STICKY TOPBAR
+       ========================================================================= -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <!-- Kiri: Home & Identitas -->
+        <div class="topbar-left">
+          <button id="homeBtn" class="btn btn-sm btn-amber" onclick="goHomeFromTopbar()" title="Kembali ke Lobby">
+            <span id="homeBtnIcon">◈</span>
+            <span id="homeBtnText">LOBBY</span>
+          </button>
+          <div class="brand-meta">
+            <div class="brand-title">ASAS B. INGGRIS IX</div>
+            <div id="topSubLabel" class="brand-sub">EYE-CARE MANGA ARENA</div>
+          </div>
+        </div>
+
+        <!-- Tengah: Progress Bar + Timer/Streak (Tampil di Arena) -->
+        <div id="topQuizHud" class="topbar-center hidden">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="topProgCount">0 / 45 SOAL</span>
+              <span id="topProgPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="topProgFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="topLivePill" class="live-pill">
+            <span id="topLiveIcon">🔥</span>
+            <span id="topLiveText">STREAK 0</span>
+          </div>
+        </div>
+
+        <!-- Kanan: Font Scale (A-/A/A+), Theme, Sound, Peta Soal -->
+        <div class="topbar-right">
+          <div class="scale-group" role="group" aria-label="Ukuran Teks">
+            <button id="scale-sm" class="scale-btn" onclick="setFontScale('sm')" title="Ukuran Kecil (0.9x)">A-</button>
+            <button id="scale-md" class="scale-btn" onclick="setFontScale('md')" title="Ukuran Normal (1.0x)">A</button>
+            <button id="scale-lg" class="scale-btn" onclick="setFontScale('lg')" title="Ukuran Besar (1.15x)">A+</button>
+          </div>
+
+          <button id="themeBtn" class="btn btn-sm" onclick="toggleTheme()" title="Ganti Tema Ramah Mata">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel" class="brand-meta" style="font-size:0.7rem;">NIGHT INK</span>
+          </button>
+
+          <button id="soundBtn" class="btn btn-sm" onclick="toggleSound()" title="Efek Suara Lembut" aria-label="Toggle Suara">
+            <span id="soundIcon">🔊</span>
+          </button>
+
+          <button id="mapBtn" class="btn btn-sm btn-cyan hidden" onclick="openMapDrawer()" title="Peta Navigasi Soal">
+            <span>🗺️</span>
+            <span class="brand-meta" style="font-size:0.7rem;color:inherit;">PETA</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Progress Bar -->
+      <div id="mobileProgressRow" class="mobile-progress-row hidden">
+        <div class="progress-meta">
+          <span id="mobProgCount">0 / 45 SOAL</span>
+          <span id="mobProgPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="mobProgFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       KONTEN UTAMA
+       ========================================================================= -->
+  <main class="container main-wrap">
+
+    <!-- =======================================================================
+         VIEW 1: LOBBY / START SCREEN
+         ======================================================================= -->
+    <section id="lobbyView" class="stack-lg anim-in">
+      <!-- Hero Banner -->
+      <div class="panel panel-speedlines">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="sticker" style="background-color:var(--accent-mint-soft); color:var(--text-main);">★ ASAS 2026/2027</span>
+          <span class="sticker tilt-r" style="background-color:var(--accent-cyan-soft); color:var(--text-main);">REPORT • RECOUNT • NARRATIVE</span>
+          <span class="sticker" style="background-color:var(--accent-amber-soft); color:var(--text-main);">EYE-CARE EDITION</span>
+        </div>
+
+        <h1 class="font-display hero-title">
+          ASAS B. INGGRIS IX <span style="color:var(--accent-rose);">//</span><br />
+          MANGA BRUTALIST <span class="hero-highlight">ARENA</span>
+        </h1>
+
+        <p style="color:var(--text-sub); max-width:680px; font-size:0.95rem;">
+          Latihan Soal Prediksi 2026/2027 &bull; <strong>40 Pilihan Ganda + 5 Uraian ber-rubrik mandiri</strong> yang disusun 100% sesuai kisi-kisi resmi SMP Kelas IX. Dilengkapi teks bacaan lengkap, penyorotan kata kunci otomatis, pembahasan Bahasa Indonesia yang jelas, serta warna <em>low-glare</em> yang nyaman di mata.
+        </p>
+
+        <!-- Resume Bar (Muncul bila ada progres di localStorage) -->
+        <div id="resumeBar" class="resume-bar hidden">
+          <div>
+            <div class="font-mono" style="font-size:0.74rem; font-weight:800; color:var(--accent-cyan); text-transform:uppercase;">
+              💾 PROGRES TERSIMPAN DITEMUKAN
+            </div>
+            <div id="resumeDetail" style="font-size:0.84rem; color:var(--text-sub); margin-top:2px;"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-sm btn-mint" onclick="resumeSavedProgress()">▶ LANJUTKAN PROGRES</button>
+            <button class="btn btn-sm btn-rose" onclick="confirmResetSaved()">✕ RESET</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profil Siswa + Filter Materi -->
+      <div class="grid-lobby-config">
+        <div class="panel stack-md">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 class="font-display" style="font-size:0.92rem; text-transform:uppercase;">01 // PROFIL CHALLENGER</h2>
+            <span class="badge-chip">OPSIONAL</span>
+          </div>
+
+          <div>
+            <label for="studentNameInput" class="font-mono" style="display:block; font-size:0.7rem; font-weight:800; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase;">
+              NAMA SISWA (UNTUK BATTLE REPORT &amp; WHATSAPP)
+            </label>
+            <input id="studentNameInput" class="input-field" type="text" maxlength="32" placeholder="Challenger (contoh: Raka IX-A)" />
+          </div>
+
+          <div class="stat-mini-grid">
+            <div class="stat-mini-box">
+              <div class="stat-mini-val" style="color:var(--accent-mint);">40</div>
+              <div class="stat-mini-lbl">Pil. Ganda</div>
+            </div>
+            <div class="stat-mini-box">
+              <div class="stat-mini-val" style="color:var(--accent-cyan);">05</div>
+              <div class="stat-mini-lbl">Uraian</div>
+            </div>
+            <div class="stat-mini-box">
+              <div class="stat-mini-val" style="color:var(--accent-amber);">90m</div>
+              <div class="stat-mini-lbl">Boss Mode</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel stack-md">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 class="font-display" style="font-size:0.92rem; text-transform:uppercase;">02 // FILTER TOPIK SOAL</h2>
+            <span id="lobbyCountTag" class="badge-chip" style="background-color:var(--accent-amber-soft);">45 SOAL TERPILIH</span>
+          </div>
+          <div id="topicFilterGrid" class="pill-grid"></div>
+        </div>
+      </div>
+
+      <!-- Pilihan Mode (Training Arc vs Boss Battle) -->
+      <div class="grid-2">
+        <div id="modeCardTraining" class="panel mode-card selected-training" onclick="selectLobbyMode('training')">
+          <div class="stack-md">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="sticker" style="background-color:var(--accent-mint-soft); color:var(--text-main);">🌿 TRAINING ARC</span>
+              <span class="font-mono" style="font-size:0.7rem; font-weight:800; color:var(--text-muted);">LATIHAN SANTAI</span>
+            </div>
+            <h3 class="font-display" style="font-size:1.18rem; text-transform:uppercase;">PEMBAHASAN INSTAN &amp; COMBO</h3>
+            <p style="font-size:0.88rem; color:var(--text-sub);">
+              Belajar tenang tanpa batas waktu. Begitu menjawab, kunci jawaban, pembahasan Bahasa Indonesia yang ringkas, streak tracker 🔥, dan balon SFX komik langsung muncul!
+            </p>
+            <ul class="mode-list">
+              <li>[+] Pembahasan &amp; petunjuk teks langsung tampil</li>
+              <li>[+] Combo Streak tracker &amp; SFX ("NICE!", "COMBO x3!")</li>
+              <li>[+] Kunci &amp; rubrik soal uraian langsung terbuka</li>
+            </ul>
+          </div>
+          <div class="font-mono" style="font-size:0.74rem; font-weight:800; color:var(--accent-mint);" id="trainingPickedText">
+            ● MODE DIPILIH
+          </div>
+        </div>
+
+        <div id="modeCardBoss" class="panel mode-card" onclick="selectLobbyMode('boss')">
+          <div class="stack-md">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="sticker tilt-r" style="background-color:var(--accent-rose-soft); color:var(--text-main);">⏱️ BOSS BATTLE</span>
+              <span class="font-mono" style="font-size:0.7rem; font-weight:800; color:var(--accent-amber);">SIMULASI 90 MENIT</span>
+            </div>
+            <h3 class="font-display" style="font-size:1.18rem; text-transform:uppercase;">SIMULASI UJIAN ASAS</h3>
+            <p style="font-size:0.88rem; color:var(--text-sub);">
+              Uji fokus dan kecepatan baca seperti ruang ujian sungguhan! Timer 90 menit mundur otomatis, tersedia tombol <strong>Tandai Ragu-Ragu</strong>, dan pembahasan tampil setelah submit.
+            </p>
+            <ul class="mode-list">
+              <li>[+] Countdown timer 90:00 + auto-submit</li>
+              <li>[+] Tandai soal Ragu-Ragu untuk dicek ulang</li>
+              <li>[+] Battle Report, Rank &amp; pembahasan setelah selesai</li>
+            </ul>
+          </div>
+          <div class="font-mono" style="font-size:0.74rem; font-weight:800; color:var(--text-muted);" id="bossPickedText">
+            ○ KLIK UNTUK MEMILIH
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Mulai Arena -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <button class="btn btn-lg btn-mint" style="width:100%; max-width:440px; padding:16px 24px; font-size:0.98rem;" onclick="startArenaSession()">
+          <span>⚔️ MULAI ARENA SEKARANG</span>
+        </button>
+        <p class="font-mono" style="font-size:0.68rem; font-weight:700; color:var(--text-muted); text-align:center; text-transform:uppercase;">
+          ⌨️ SHORTCUT: [A–D / 1–4] JAWAB PG &bull; [← / →] PINDAH SOAL &bull; PROGRES TERSIMPAN OTOMATIS
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 2: ARENA SCREEN (QUIZ WORKSPACE)
+         ======================================================================= -->
+    <section id="quizView" class="stack-md anim-in hidden">
+      <!-- Banner Mode Review / Retry Salah -->
+      <div id="specialModeBar" class="hidden" style="padding:12px 16px; border:2.5px solid var(--border-main); box-shadow:4px 4px 0 var(--shadow-hard); border-radius:6px; background-color:var(--accent-amber-soft); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <span id="specialModeMsg" class="font-mono" style="font-size:0.76rem; font-weight:800; text-transform:uppercase;"></span>
+        <button class="btn btn-sm" onclick="openBattleReport()">📊 KE BATTLE REPORT</button>
+      </div>
+
+      <!-- Collapsible Reading Passage Card -->
+      <div id="passageCard" class="passage-card hidden">
+        <div class="passage-header">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span id="passageBadge" class="badge-chip" style="background-color:var(--accent-cyan-soft);">READING TEXT</span>
+            <span id="passageTitle" class="passage-title">TEXT 1 — BOROBUDUR TEMPLE</span>
+          </div>
+          <button id="togglePassageBtn" class="btn btn-sm" onclick="togglePassageVisibility()">
+            <span>▲ SEMBUNYIKAN TEKS</span>
+          </button>
+        </div>
+        <div id="passageBody" class="passage-body text-passage"></div>
+      </div>
+
+      <!-- Question Card -->
+      <article id="questionCard" class="panel anim-in">
+        <div class="q-header">
+          <div id="qMetaRow" class="q-meta-row"></div>
+          <button id="flagBtn" class="btn btn-sm" onclick="toggleFlagCurrent()">
+            <span>🚩</span>
+            <span id="flagBtnLabel">RAGU-RAGU</span>
+          </button>
+        </div>
+
+        <!-- Question Text + Special Visuals (SVG / Word Bank) -->
+        <div id="qPromptArea" class="stack-md"></div>
+
+        <!-- Answer Area (Options A-D or Essay Workspace) -->
+        <div id="qAnswerArea"></div>
+
+        <!-- Indonesian Pembahasan / Rubric Box -->
+        <div id="qExplainBox" class="explain-box hidden"></div>
+      </article>
+
+      <!-- Arena Bottom Navigation -->
+      <div class="arena-nav">
+        <button id="prevBtn" class="btn" onclick="stepQuestion(-1)">
+          <span>◄</span>
+          <span>SEBELUMNYA</span>
+        </button>
+
+        <div id="qCounterFooter" class="font-mono brand-meta" style="font-size:0.75rem; font-weight:800; color:var(--text-muted);">
+          SOAL 1 / 45
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="nextBtn" class="btn btn-cyan" onclick="stepQuestion(1)">
+            <span>SELANJUTNYA</span>
+            <span>►</span>
+          </button>
+          <button id="finishBtn" class="btn btn-mint" onclick="confirmFinishArena()">
+            <span>🏁</span>
+            <span id="finishBtnText">SELESAI &amp; NILAI</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 3: BATTLE REPORT (RESULT & ANALYTICS)
+         ======================================================================= -->
+    <section id="reportView" class="stack-lg anim-in hidden">
+      <div class="panel panel-speedlines">
+        <div class="report-hero">
+          <div class="stack-md" style="max-width:600px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="sticker" style="background-color:var(--accent-amber-soft); color:var(--text-main);">🏁 BATTLE REPORT</span>
+              <span id="repStudentChip" class="sticker tilt-r" style="background-color:var(--accent-cyan-soft); color:var(--text-main);">CHALLENGER</span>
+            </div>
+            <div>
+              <div class="font-mono" style="font-size:0.7rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">
+                MANGA RANK STAMP
+              </div>
+              <h2 id="repRankTitle" class="font-display" style="font-size:clamp(1.5rem, 3.8vw, 2.35rem); line-height:1.12; margin-top:4px; color:var(--accent-mint);">
+                RANK S+ // FLUENT LEGEND
+              </h2>
+            </div>
+            <p id="repFeedbackText" style="font-size:0.92rem; color:var(--text-sub);"></p>
+          </div>
+
+          <div class="score-stamp">
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">FINAL SCORE</div>
+            <div id="repFinalScore" class="score-stamp-num">0</div>
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">OUT OF 100</div>
+          </div>
+        </div>
+
+        <div class="report-stats-grid">
+          <div class="report-stat-card">
+            <div class="font-mono" style="font-size:0.66rem; font-weight:800; color:var(--text-muted);">PG BENAR</div>
+            <div id="repPgStat" class="font-mono" style="font-size:1.35rem; font-weight:800; color:var(--accent-mint); margin-top:3px;">0/40</div>
+          </div>
+          <div class="report-stat-card">
+            <div class="font-mono" style="font-size:0.66rem; font-weight:800; color:var(--text-muted);">SKOR URAIAN</div>
+            <div id="repEssayStat" class="font-mono" style="font-size:1.35rem; font-weight:800; color:var(--accent-cyan); margin-top:3px;">0%</div>
+          </div>
+          <div class="report-stat-card">
+            <div class="font-mono" style="font-size:0.66rem; font-weight:800; color:var(--text-muted);">MAX STREAK</div>
+            <div id="repStreakStat" class="font-mono" style="font-size:1.35rem; font-weight:800; color:var(--accent-amber); margin-top:3px;">x0</div>
+          </div>
+          <div class="report-stat-card">
+            <div class="font-mono" style="font-size:0.66rem; font-weight:800; color:var(--text-muted);">MODE ARENA</div>
+            <div id="repModeStat" class="font-mono" style="font-size:1.05rem; font-weight:800; color:var(--accent-rose); margin-top:6px;">TRAINING</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;">
+          <button class="btn btn-mint" onclick="copyReportToWhatsApp()">
+            <span>📲 SALIN LAPORAN SKOR KE WHATSAPP</span>
+          </button>
+          <button id="retryWrongBtn" class="btn btn-rose" onclick="startRetryWrongSession()">
+            <span>🎯 ULANGI SOAL YANG SALAH</span>
+          </button>
+          <button class="btn btn-cyan" onclick="reviewFromReport(0)">
+            <span>📖 REVIEW SEMUA PEMBAHASAN</span>
+          </button>
+          <button class="btn" onclick="returnToLobby()">
+            <span>🏠 KEMBALI KE LOBBY</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Per-Topic Mastery Progress Bars -->
+      <div class="panel stack-md">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 class="font-display" style="font-size:1.05rem; text-transform:uppercase;">📊 PENGUASAAN PER MATERI</h3>
+          <span class="font-mono" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">REPORT • RECOUNT • NARRATIVE • URAIAN</span>
+        </div>
+        <div id="topicMasteryBars" class="stack-md"></div>
+      </div>
+
+      <!-- Daftar Evaluasi Soal Salah & Uraian -->
+      <div class="panel stack-md">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 class="font-display" style="font-size:1.05rem; text-transform:uppercase;">⚡ EVALUASI SOAL &amp; PENILAIAN URAIAN</h3>
+          <span class="font-mono" style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">KLIK UNTUK BUKA PEMBAHASAN</span>
+        </div>
+        <div id="missedQuestionsList" class="stack-md"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       DRAWER PETA SOAL (1–45)
+       ========================================================================= -->
+  <div id="mapBackdrop" class="drawer-backdrop hidden" onclick="closeMapDrawer()"></div>
+  <aside id="mapDrawer" class="drawer-panel" aria-label="Peta Navigasi Soal">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:2.5px solid var(--border-main);">
+      <div>
+        <div class="font-display" style="font-size:0.96rem; text-transform:uppercase;">🗺️ PETA NAVIGASI SOAL</div>
+        <div id="mapSubtitle" class="font-mono" style="font-size:0.68rem; font-weight:700; color:var(--text-muted);">45 SOAL AKTIF</div>
+      </div>
+      <button class="btn btn-sm btn-rose" onclick="closeMapDrawer()">✕</button>
+    </div>
+
+    <div class="map-legend">
+      <div><span class="legend-dot" style="background:var(--bg-card-alt);"></span>BELUM</div>
+      <div><span class="legend-dot" style="background:var(--accent-cyan);"></span>DIJAWAB</div>
+      <div><span class="legend-dot" style="background:var(--accent-mint);"></span>BENAR</div>
+      <div><span class="legend-dot" style="background:var(--accent-rose);"></span>SALAH</div>
+      <div><span class="legend-dot" style="background:var(--accent-amber);"></span>RAGU</div>
+      <div><span class="legend-dot" style="background:var(--accent-cyan-soft); border-color:var(--accent-cyan);"></span>URAIAN</div>
+    </div>
+
+    <div id="mapScrollBody" class="map-scroll"></div>
+
+    <div style="padding-top:12px; border-top:2.5px solid var(--border-main);">
+      <button class="btn btn-mint" style="width:100%;" onclick="closeMapDrawer(); confirmFinishArena();">
+        🏁 SELESAI &amp; LIHAT NILAI
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       CUSTOM CONFIRMATION MODAL (NO ALERT / CONFIRM)
+       ========================================================================= -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="panel modal-box stack-md anim-in">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span id="modalEmoji" style="font-size:1.5rem;">📋</span>
+        <h3 id="modalTitle" class="font-display" style="font-size:1rem; text-transform:uppercase;">KONFIRMASI</h3>
+      </div>
+      <p id="modalBody" style="font-size:0.9rem; color:var(--text-sub); line-height:1.6;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:4px;">
+        <button class="btn btn-sm" onclick="closeModal()">BATAL</button>
+        <button id="modalConfirmBtn" class="btn btn-sm btn-mint">LANJUTKAN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT: 6 READING PASSAGES + 45 AUTHENTIC QUESTIONS + ENGINE
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       1. KONSTANTA STORAGE & FILTER TOPIK
+       ========================================================================= */
+    const STORAGE_KEY = 'asas_bing_ix_2026_v1';
+
+    const TOPIC_FILTERS = [
+      { id: 'all', label: 'Semua Soal (45)', sub: '40 PG + 5 Uraian Lengkap', badge: '45 SOAL' },
+      { id: 'report', label: 'Report Text (1–14 + U1)', sub: 'Historical Places & Structure', badge: '15 SOAL' },
+      { id: 'recount', label: 'Recount Text (15–27 + U2,U5)', sub: 'Travel & Personal Experiences', badge: '15 SOAL' },
+      { id: 'narrative', label: 'Narrative Text (28–40 + U3,U4)', sub: 'Legend & Fable Stories', badge: '15 SOAL' },
+      { id: 'essay', label: 'Khusus Uraian (41–45)', sub: 'Uraian 1–5 + Rubrik Mandiri', badge: '5 SOAL' }
+    ];
+
+    /* =========================================================================
+       2. SIX AUTHENTIC READING PASSAGES (FOR Q1–Q40)
+       ========================================================================= */
+    const PASSAGES = {
+      p1: {
+        badge: 'REPORT TEXT // HISTORICAL PLACE',
+        title: 'TEXT 1 — BOROBUDUR TEMPLE',
+        paragraphs: [
+          'Borobudur Temple is the largest Buddhist temple in the world. It is located in Magelang, Central Java, Indonesia. Constructed in the 9th century during the reign of the Sailendra Dynasty, this magnificent monument represents the Buddhist cosmology and the journey toward spiritual enlightenment.',
+          'Architecturally, Borobudur consists of nine stacked platforms—six square and three circular—topped by a grand central dome. Its walls and balustrades are decorated with 2,672 relief panels and 504 Buddha statues. Remarkably, the entire structure was built using dark volcanic stone blocks that were carefully carved and interlocked with one another without any mortar or cement.',
+          'In 1991, Borobudur Temple was officially recognized by UNESCO as a World Heritage Site. Today, it serves both as an active pilgrimage center for Buddhists, especially during the annual Vesak celebration, and as an iconic historical landmark that attracts millions of visitors from around the globe.'
+        ]
+      },
+      p2: {
+        badge: 'REPORT TEXT // HISTORICAL PLACE',
+        title: 'TEXT 2 — THE COLOSSEUM',
+        paragraphs: [
+          'The Colosseum, also known as the Flavian Amphitheatre, is an iconic oval amphitheatre situated in the center of Rome, Italy. It is the largest ancient amphitheatre ever built and remains the most recognizable architectural achievement of the Roman Empire.',
+          'Construction of the Colosseum began in 72 AD under Emperor Vespasian and was completed in 80 AD under his successor, Emperor Titus. The massive structure was built from travertine limestone, volcanic tuff, and brick-faced concrete. At its peak, the arena could accommodate between 50,000 and 80,000 spectators seated according to their social rank.',
+          'In ancient times, the Colosseum hosted gladiatorial contests, mock sea battles, animal hunts, and public dramas. Today, although partially ruined by centuries of earthquakes and stone-robbers, it remains one of Rome’s most renowned tourist attractions and a timeless symbol of Imperial Rome.'
+        ]
+      },
+      p3: {
+        badge: 'RECOUNT TEXT // TRAVEL EXPERIENCE',
+        title: 'TEXT 3 — A THREE-DAY STUDY TOUR TO YOGYAKARTA',
+        paragraphs: [
+          'Last semester, my classmates and I went on a three-day study tour to Yogyakarta to celebrate our final year of junior high school. We traveled together by tourist bus and departed from our school gate at 8 p.m. on Friday night. Everyone sang songs and shared snacks excitedly along the way.',
+          'On Saturday morning, we arrived safely in Yogyakarta and had a warm breakfast before heading to our first destination, Taman Pintar Science Park. There, we tried many interactive physics experiments and watched a short dome theater show. In the afternoon, we visited Prambanan Temple, where our tour guide explained the fascinating history behind its towering Hindu shrines.',
+          'On Sunday, we spent the morning exploring Malioboro Street to buy souvenirs such as batik shirts and boxes of fresh bakpia for our families back home. Later that night, we watched a traditional Ramayana ballet performance under the open sky with dazzling costumes and gamelan music.',
+          'Early Monday morning, we finally arrived back in our hometown. Although the long bus ride home made us exhausted, the study tour strengthened our friendship and gave us unforgettable memories.'
+        ]
+      },
+      p4: {
+        badge: 'RECOUNT TEXT // PERSONAL EXPERIENCE',
+        title: 'TEXT 4 — MY FIRST SOLO TRAIN TRIP TO BANDUNG',
+        paragraphs: [
+          'Last month, Raka traveled alone by train from Cikampek to Bandung for the very first time to visit his cousin during the school break. He felt proud and independent as he sat near the window, enjoying the green hills and rice fields passing by.',
+          'Everything went smoothly until the train pulled into Bandung Station. Stepping onto the crowded platform, Raka suddenly froze—he realized he had left his backpack on the overhead luggage rack inside the carriage. Panicking, he ran straight to a station security officer named Pak Hendra and explained what had happened.',
+          'Acting quickly, Pak Hendra contacted the train conductor via radio while the train was still preparing for its next stop. Five minutes later, the conductor stepped out holding Raka’s blue backpack. Raka was deeply relieved when they managed to retrieve his bag safely, and he promised himself to always double-check his belongings before getting off any train.'
+        ]
+      },
+      p5: {
+        badge: 'NARRATIVE TEXT // INDONESIAN LEGEND',
+        title: 'TEXT 5 — THE LEGEND OF LAKE TOBA',
+        paragraphs: [
+          'Long ago in North Sumatra, there lived a poor but hardworking young farmer named Toba. He lived alone in a small hut near a clear river and spent his days tending his crops and fishing for food.',
+          'One afternoon, Toba caught a gleaming golden fish that miraculously transformed into a graceful woman. She agreed to marry him on one strict condition: Toba must never reveal her secret origin as a fish to anyone. Toba happily promised, and before long they were blessed with a clever yet mischievous son named Samosir.',
+          'One scorching midday, Samosir’s mother asked him to deliver a lunchbox to his father working in the field. Along the path, Samosir felt terribly hungry and ate almost all of the food himself. When Toba opened the nearly empty lunchbox, he lost his temper and shouted furiously, "You greedy, cursed son of a fish!"',
+          'Heartbroken, Samosir ran home crying and repeated his father’s words to his mother. Deeply saddened because Toba had broken his vow, the mother told Samosir to climb the highest hill immediately. Moments later, dark clouds gathered and heavy rain poured nonstop, flooding the entire valley into a vast lake now known as Lake Toba, while the high hill where Samosir stood became Samosir Island.'
+        ]
+      },
+      p6: {
+        badge: 'NARRATIVE TEXT // FABLE',
+        title: 'TEXT 6 — THE ANT AND THE DOVE',
+        paragraphs: [
+          'On a scorching summer day, a tiny ant walked down to a clear river to drink some cool water. Unfortunately, the ant slipped on a wet pebble and tumbled straight into the rushing current.',
+          'Perched high on a branch overhanging the river, a gentle white dove saw the struggling ant about to drown. Without wasting a second, the dove plucked a broad green leaf with her beak and dropped it right beside the ant. The ant climbed onto the floating leaf and drifted safely to the riverbank.',
+          'Several days later, the ant spotted a hunter hiding behind the bushes, carefully aiming his large net at the sleeping dove on a low branch. Remembering the dove’s kindness, the ant crawled quickly up the hunter’s foot and bit his heel sharply. Startled by the sudden sting, the hunter yelled aloud and dropped his net.',
+          'Woken by the loud shout, the dove immediately spread her wings and flew away to safety. From that day onward, the two grateful creatures remained loyal friends who always looked out for one another.'
+        ]
+      }
+    };
+
+    /* =========================================================================
+       3. COMPLETE 45 AUTHENTIC QUESTIONS (40 PG + 5 ESSAYS)
+          100% ALIGNED WITH KISI-KISI ASAS BAHASA INGGRIS IX 2026/2027
+       ========================================================================= */
+    const QUESTIONS = [
+      // ==================== REPORT TEXT: PASSAGE 1 (Q1–Q6) ====================
+      {
+        id: 1,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Multistruktural',
+        passageId: 'p1',
+        question: 'Based on paragraph 2, what can be implied from the fact that Borobudur’s volcanic stone blocks have stayed interlocked for centuries without mortar or cement?',
+        options: [
+          'The ancient builders lacked natural volcanic stones in Central Java.',
+          'The ancient Javanese builders possessed highly advanced engineering and architectural skills.',
+          'The temple had to be rebuilt completely every ten years using cement.',
+          'Only modern UNESCO engineers were capable of stacking the stone blocks.'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersirat (implicit): Fakta bahwa blok batu vulkanik Borobudur dipahat dan saling mengunci (interlocked) selama berabad-abad tanpa adukan semen menunjukkan bahwa para arsitek dan pembangun Jawa kuno memiliki keahlian teknik dan arsitektur yang sangat maju.'
+      },
+      {
+        id: 2,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Unistruktural',
+        passageId: 'p1',
+        question: 'Where is Borobudur Temple located, and during which dynasty was it constructed?',
+        options: [
+          'In Yogyakarta, during the Majapahit Dynasty',
+          'In Magelang, Central Java, during the Sailendra Dynasty',
+          'In Solo, Central Java, during the Mataram Dynasty',
+          'In Bali, during the Sriwijaya Dynasty'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada paragraf 1: "It is located in Magelang, Central Java, Indonesia. Constructed in the 9th century during the reign of the Sailendra Dynasty..."'
+      },
+      {
+        id: 3,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Unistruktural',
+        passageId: 'p1',
+        question: 'According to the text, how many relief panels decorate the walls and balustrades of Borobudur Temple?',
+        options: [
+          '504 relief panels',
+          '1,991 relief panels',
+          '2,672 relief panels',
+          '900 relief panels'
+        ],
+        answer: 2,
+        explanation: 'Informasi tersurat pada paragraf 2: "Its walls and balustrades are decorated with 2,672 relief panels and 504 Buddha statues." (504 adalah jumlah patung Buddha, bukan panel relief).'
+      },
+      {
+        id: 4,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Unistruktural',
+        passageId: 'p1',
+        question: 'When was Borobudur Temple officially recognized as a UNESCO World Heritage Site?',
+        options: [
+          'In the 9th century',
+          'In 1981',
+          'In 1991',
+          'In 2001'
+        ],
+        answer: 2,
+        explanation: 'Informasi tersurat pada kalimat pertama paragraf 3: "In 1991, Borobudur Temple was officially recognized by UNESCO as a World Heritage Site."'
+      },
+      {
+        id: 5,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Multistruktural',
+        passageId: 'p1',
+        highlightWord: 'magnificent',
+        question: '“...this <u>magnificent</u> monument represents the Buddhist cosmology...” (Paragraph 1). The underlined word is closest in meaning to ....',
+        options: [
+          'Ordinary',
+          'Splendid',
+          'Fragile',
+          'Tiny'
+        ],
+        answer: 1,
+        explanation: 'Kata "magnificent" berarti megah, agung, atau luar biasa indah. Sinonim yang paling tepat adalah "splendid" (megah/indah). Adapun ordinary = biasa, fragile = rapuh, tiny = sangat kecil.'
+      },
+      {
+        id: 6,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Relational',
+        passageId: 'p1',
+        question: 'What is the main social function (purpose) of Text 1?',
+        options: [
+          'To entertain readers with a fictional legend about Magelang',
+          'To retell the writer’s personal vacation to Borobudur Temple',
+          'To present objective, factual information about Borobudur Temple in general',
+          'To persuade tourists to avoid visiting Borobudur during Vesak'
+        ],
+        answer: 2,
+        explanation: 'Text 1 adalah Report Text. Tujuan sosial (social function) Report Text adalah menyajikan informasi faktual dan objektif tentang suatu objek/tempat bersejarah secara umum berdasarkan fakta.'
+      },
+
+      // ==================== REPORT TEXT: STANDALONE (Q7) ====================
+      {
+        id: 7,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Multistruktural',
+        passageId: null,
+        question: 'Which set of language features and characteristics accurately defines a <strong>Report Text</strong>?',
+        options: [
+          'Uses Simple Past Tense, specific time connectors (last week, then), and focuses on personal feelings.',
+          'Uses Simple Present Tense, general nouns, factual or technical terms, and an objective tone.',
+          'Uses imperative sentences, numbered steps, and lists of ingredients or tools.',
+          'Uses imaginary characters, direct dialogue, and a moral lesson at the end of a conflict.'
+        ],
+        answer: 1,
+        explanation: 'Karakteristik utama Report Text adalah menggunakan Simple Present Tense (untuk fakta umum), general nouns (kata benda umum), istilah teknis/faktual, dan nada penyampaian yang objektif.'
+      },
+
+      // ==================== REPORT TEXT: PASSAGE 2 (Q8–Q14) ====================
+      {
+        id: 8,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Multistruktural',
+        passageId: 'p2',
+        question: 'What can be inferred about the condition and status of the Colosseum today?',
+        options: [
+          'It is completely destroyed and closed to all tourists from abroad.',
+          'It is no longer fully intact due to natural disasters and human actions, yet it still holds major historical and cultural value.',
+          'It is still used regularly for gladiatorial contests and mock sea battles.',
+          'It was never damaged by earthquakes because it was built entirely of modern steel.'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersirat pada paragraf 3: Meski sebagian rusak ("partially ruined") akibat gempa bumi (bencana alam) dan pencuri batu (aktivitas manusia), Colosseum tetap menjadi daya tarik wisata terkenal dan simbol abadi Kekaisaran Romawi.'
+      },
+      {
+        id: 9,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Relational',
+        passageId: 'p2',
+        question: 'What is the writer’s purpose in writing Text 2?',
+        options: [
+          'To describe factual information about the history, architecture, and significance of the Colosseum',
+          'To narrate an imaginary battle between two Roman gladiators',
+          'To instruct readers on how to build an amphitheatre out of limestone',
+          'To share a student’s diary entry about getting lost in Rome'
+        ],
+        answer: 0,
+        explanation: 'Text 2 adalah Report Text yang bertujuan memberikan gambaran faktual mengenai sejarah pembangunan, struktur arsitektur, kapasitas, dan peran penting The Colosseum.'
+      },
+      {
+        id: 10,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Multistruktural',
+        passageId: 'p2',
+        highlightWord: 'renowned',
+        question: '“...it remains one of Rome’s most <u>renowned</u> tourist attractions...” (Paragraph 3). What is the closest synonym of the underlined word?',
+        options: [
+          'Unknown',
+          'Dangerous',
+          'Well-known',
+          'Expensive'
+        ],
+        answer: 2,
+        explanation: 'Kata "renowned" berarti terkenal atau tersohor. Persamaan katanya (synonym) yang paling tepat adalah "well-known" (terkenal/familiar).'
+      },
+      {
+        id: 11,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Unistruktural',
+        passageId: 'p2',
+        question: 'Under which Roman emperor was the construction of the Colosseum completed?',
+        options: [
+          'Emperor Vespasian',
+          'Emperor Titus',
+          'Emperor Augustus',
+          'Emperor Flavian'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada paragraf 2: "Construction of the Colosseum began in 72 AD under Emperor Vespasian and was completed in 80 AD under his successor, Emperor Titus." (Dimulai di masa Vespasian, diselesaikan di masa Titus).'
+      },
+      {
+        id: 12,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Relational',
+        passageId: 'p2',
+        highlightWord: 'it remains',
+        question: '“Today, although partially ruined by centuries of earthquakes and stone-robbers, <u>it</u> remains one of Rome’s most renowned tourist attractions...” (Paragraph 3). The word “it” refers to ....',
+        options: [
+          'An earthquake',
+          'The Colosseum',
+          'A gladiatorial contest',
+          'Travertine limestone'
+        ],
+        answer: 1,
+        explanation: 'Kata ganti (pronoun) "it" pada kalimat tersebut merujuk kembali pada subjek utama yang sedang dibahas di paragraf dan seluruh teks, yaitu "The Colosseum".'
+      },
+      {
+        id: 13,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Relational',
+        passageId: 'p2',
+        question: 'Which of the following statements is <strong>TRUE</strong> according to Text 2?',
+        options: [
+          'The Colosseum took exactly twenty years to complete from start to finish.',
+          'Spectators were seated randomly without considering their social rank.',
+          'The Colosseum was constructed using travertine limestone, volcanic tuff, and brick-faced concrete.',
+          'The Colosseum can only accommodate fewer than 20,000 spectators at its peak.'
+        ],
+        answer: 2,
+        explanation: 'Pernyataan C benar sesuai paragraf 2: "built from travertine limestone, volcanic tuff, and brick-faced concrete." Pilihan A salah (72–80 AD = 8 tahun), B salah (duduk sesuai status sosial), dan D salah (kapasitas 50.000–80.000 penonton).'
+      },
+      {
+        id: 14,
+        type: 'pg',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Multistruktural',
+        passageId: 'p2',
+        question: 'How is the generic structure of Text 2 organized?',
+        options: [
+          'Paragraph 1 is Orientation; Paragraphs 2 and 3 are Events.',
+          'Paragraph 1 is General Classification; Paragraphs 2 and 3 are Description.',
+          'Paragraph 1 is Complication; Paragraphs 2 and 3 are Resolution.',
+          'Paragraph 1 is Description; Paragraphs 2 and 3 are General Classification.'
+        ],
+        answer: 1,
+        explanation: 'Struktur umum (Generic Structure) Report Text terdiri dari: (1) General Classification (Paragraf 1: klasifikasi & pengenalan umum The Colosseum) dan (2) Description (Paragraf 2 & 3: rincian bahan, sejarah, kapasitas, dan fungsi).'
+      },
+
+      // ==================== RECOUNT TEXT: PASSAGE 3 (Q15–Q22) ====================
+      {
+        id: 15,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Multistruktural',
+        passageId: 'p3',
+        question: 'What can be inferred about the writer’s overall feeling toward the study tour to Yogyakarta?',
+        options: [
+          'The writer regretted joining the tour because the bus trip was too tiring.',
+          'The writer felt very happy and grateful because the trip was enjoyable and meaningful despite being tired.',
+          'The writer was bored at Taman Pintar and only liked shopping at Malioboro.',
+          'The writer preferred staying at home rather than traveling with classmates.'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersirat di paragraf terakhir (Re-orientation): Meskipun lelah ("exhausted"), penulis menekankan bahwa perjalanan itu mempererat persahabatan dan memberi kenangan tak terlupakan—menandakan rasa senang dan syukur.'
+      },
+      {
+        id: 16,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Unistruktural',
+        passageId: 'p3',
+        question: 'How did the writer and classmates travel to Yogyakarta?',
+        options: [
+          'By express train',
+          'By tourist bus',
+          'By airplane',
+          'By private car'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada paragraf 1: "We traveled together by tourist bus and departed from our school gate at 8 p.m. on Friday night."'
+      },
+      {
+        id: 17,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Unistruktural',
+        passageId: 'p3',
+        question: 'What was the first destination the students visited on Saturday morning?',
+        options: [
+          'Prambanan Temple',
+          'Malioboro Street',
+          'Taman Pintar Science Park',
+          'Ramayana Open Theater'
+        ],
+        answer: 2,
+        explanation: 'Informasi tersurat pada paragraf 2: "...before heading to our first destination, Taman Pintar Science Park."'
+      },
+      {
+        id: 18,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Unistruktural',
+        passageId: 'p3',
+        question: 'What souvenirs did the students buy at Malioboro Street for their families?',
+        options: [
+          'Wooden puppets and silver rings',
+          'Batik shirts and boxes of fresh bakpia',
+          'Science kits and history books',
+          'Traditional gamelan instruments'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada paragraf 3: "...to buy souvenirs such as batik shirts and boxes of fresh bakpia for our families back home."'
+      },
+      {
+        id: 19,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Unistruktural',
+        passageId: 'p3',
+        question: 'What cultural performance did the students watch on Sunday night?',
+        options: [
+          'A shadow puppet show (Wayang Kulit)',
+          'A modern pop concert',
+          'A traditional Ramayana ballet performance',
+          'A dome theater science film'
+        ],
+        answer: 2,
+        explanation: 'Informasi tersurat pada paragraf 3: "Later that night, we watched a traditional Ramayana ballet performance under the open sky..."'
+      },
+      {
+        id: 20,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Relational',
+        passageId: 'p3',
+        highlightWord: 'exhausted',
+        question: '“Although the long bus ride home made us <u>exhausted</u>, the trip strengthened our friendship...” (Paragraph 4). The word “exhausted” has the closest meaning to ....',
+        options: [
+          'Very tired',
+          'Very excited',
+          'Very angry',
+          'Very hungry'
+        ],
+        answer: 0,
+        explanation: 'Kata "exhausted" berarti sangat lelah/kelelahan. Sinonim yang paling tepat adalah "very tired".'
+      },
+      {
+        id: 21,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Unistruktural',
+        passageId: 'p3',
+        question: 'When did the tourist bus depart from the school gate for Yogyakarta?',
+        options: [
+          'At 8 a.m. on Saturday morning',
+          'At 8 p.m. on Friday night',
+          'Early Monday morning',
+          'On Sunday afternoon'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada paragraf 1: "...and departed from our school gate at 8 p.m. on Friday night."'
+      },
+      {
+        id: 22,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Unistruktural',
+        passageId: 'p3',
+        question: 'Where did the students go on Saturday afternoon?',
+        options: [
+          'Taman Pintar Science Park',
+          'Malioboro Street',
+          'Prambanan Temple',
+          'Their hometown'
+        ],
+        answer: 2,
+        explanation: 'Informasi tersurat pada paragraf 2: "In the afternoon, we visited Prambanan Temple, where our tour guide explained the fascinating history..."'
+      },
+
+      // ==================== RECOUNT TEXT: PASSAGE 4 (Q23–Q27) ====================
+      {
+        id: 23,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Unistruktural',
+        passageId: 'p4',
+        question: 'Why did Raka travel alone to Bandung last month?',
+        options: [
+          'To join a school science competition',
+          'To visit his cousin during the school break',
+          'To buy a new blue backpack',
+          'To meet Pak Hendra at the station'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada paragraf 1: "Last month, Raka traveled alone by train from Cikampek to Bandung for the very first time to visit his cousin during the school break."'
+      },
+      {
+        id: 24,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Unistruktural',
+        passageId: 'p4',
+        question: 'What unexpected problem did Raka face right after arriving at Bandung Station?',
+        options: [
+          'He missed his train from Cikampek.',
+          'He lost his train ticket inside the waiting room.',
+          'He realized he had left his backpack on the overhead luggage rack.',
+          'His cousin forgot to pick him up at the platform.'
+        ],
+        answer: 2,
+        explanation: 'Informasi tersurat pada paragraf 2: "...he realized he had left his backpack on the overhead luggage rack inside the carriage."'
+      },
+      {
+        id: 25,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Unistruktural',
+        passageId: 'p4',
+        question: 'Who helped Raka get his blue backpack back?',
+        options: [
+          'His cousin and a taxi driver',
+          'Pak Hendra, a station security officer, with the help of the train conductor',
+          'Another passenger sitting next to him',
+          'The ticket seller at Cikampek Station'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada paragraf 2 & 3: Raka melapor kepada petugas keamanan stasiun bernama Pak Hendra, yang kemudian menghubungi kondektur kereta via radio hingga tasnya berhasil diambil kembali.'
+      },
+      {
+        id: 26,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Relational',
+        passageId: 'p4',
+        highlightWord: 'retrieve',
+        question: '“Raka was deeply relieved when they managed to <u>retrieve</u> his bag safely...” (Paragraph 3). The underlined word is closest in meaning to ....',
+        options: [
+          'Lose',
+          'Recover',
+          'Purchase',
+          'Abandon'
+        ],
+        answer: 1,
+        explanation: 'Kata "retrieve" berarti mengambil kembali atau mendapatkan kembali barang yang tertinggal/hilang. Sinonim paling tepat adalah "recover" (mendapatkan kembali). Lose = kehilangan, purchase = membeli, abandon = meninggalkan.'
+      },
+      {
+        id: 27,
+        type: 'pg',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Unistruktural',
+        passageId: 'p4',
+        question: 'What is the main purpose of Text 4?',
+        options: [
+          'To explain how railway radio systems work in general',
+          'To retell Raka’s past personal experience during his first solo train trip to Bandung',
+          'To persuade readers never to travel alone by train',
+          'To describe the architecture of Bandung Station objectively'
+        ],
+        answer: 1,
+        explanation: 'Text 4 adalah Recount Text. Tujuan utamanya adalah menceritakan kembali pengalaman nyata di masa lampau secara kronologis ("to retell past personal experiences").'
+      },
+
+      // ==================== NARRATIVE TEXT — LEGEND: PASSAGE 5 (Q28–Q34) ====================
+      {
+        id: 28,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Unistruktural',
+        passageId: 'p5',
+        question: 'What was Toba’s main occupation in the story?',
+        options: [
+          'A wealthy merchant',
+          'A village chief',
+          'A poor hardworking farmer',
+          'A royal sailor'
+        ],
+        answer: 2,
+        explanation: 'Informasi tersurat pada paragraf 1 (Orientation): "...there lived a poor but hardworking young farmer named Toba."'
+      },
+      {
+        id: 29,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Unistruktural',
+        passageId: 'p5',
+        question: 'What strict condition did the woman set before agreeing to marry Toba?',
+        options: [
+          'Toba had to build a palace on top of the highest hill.',
+          'Toba must never reveal her secret origin as a fish to anyone.',
+          'Toba had to stop farming and become a fisherman.',
+          'Toba must never scold their future children for any reason.'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada paragraf 2: "She agreed to marry him on one strict condition: Toba must never reveal her secret origin as a fish to anyone."'
+      },
+      {
+        id: 30,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Unistruktural',
+        passageId: 'p5',
+        question: 'Why did Toba become furious at Samosir one scorching midday?',
+        options: [
+          'Because Samosir broke Toba’s fishing rod at the river',
+          'Because Samosir refused to go to school in the village',
+          'Because Samosir ate almost all of the lunch meant for him',
+          'Because Samosir forgot to bring water to the rice field'
+        ],
+        answer: 2,
+        explanation: 'Informasi tersurat pada paragraf 3: Samosir merasa sangat lapar di perjalanan dan memakan hampir seluruh bekal makan siang ayahnya, sehingga Toba murka melihat kotak makan yang hampir kosong.'
+      },
+      {
+        id: 31,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Multistruktural',
+        passageId: 'p5',
+        question: 'Based on paragraph 4, what TWO events happened right after Samosir told his mother what Toba had shouted?',
+        options: [
+          'The mother forgave Toba, and they moved to another village together.',
+          'The mother told Samosir to climb the highest hill, and nonstop heavy rain flooded the valley.',
+          'The mother turned Samosir into a fish, and the river dried up completely.',
+          'Toba ran up the hill with Samosir, and a volcano erupted nearby.'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat (Multistruktural) di paragraf 4 memuat dua peristiwa beruntun: (1) Ibu menyuruh Samosir segera mendaki bukit tertinggi, lalu (2) awan gelap datang dan hujan deras turun tanpa henti membanjiri lembah.'
+      },
+      {
+        id: 32,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Multistruktural',
+        passageId: 'p5',
+        question: 'According to the legend, how were Lake Toba and Samosir Island formed?',
+        options: [
+          'An earthquake split a mountain in two and created a sea.',
+          'The flooded valley formed Lake Toba, while the high hill where Samosir stood became Samosir Island.',
+          'Toba dug a giant pond and piled up soil in the middle to make an island.',
+          'The golden fish magically built an island out of river stones.'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada kalimat terakhir paragraf 4: lembah yang tergenang banjir berubah menjadi Danau Toba (Lake Toba), sedangkan bukit tinggi tempat Samosir berdiri menjadi Pulau Samosir (Samosir Island).'
+      },
+      {
+        id: 33,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Relational',
+        passageId: 'p5',
+        question: 'What social or moral value can we learn from “The Legend of Lake Toba”?',
+        options: [
+          'Fishing in rivers always brings unexpected bad luck.',
+          'We should keep our promises and control our anger, because harsh words spoken in fury can cause irreversible regret.',
+          'Children should never help their parents deliver food to the fields.',
+          'Making promises is unnecessary when we live alone.'
+        ],
+        answer: 1,
+        explanation: 'Nilai sosial & moral (moral value) dari legenda ini: kita wajib menepati janji (keep our promises) dan mampu mengendalikan amarah, sebab ucapan menyakitkan saat emosi dapat menghancurkan kepercayaan dan menimbulkan penyesalan abadi.'
+      },
+      {
+        id: 34,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Relational',
+        passageId: 'p5',
+        highlightWord: 'vow',
+        question: '“Deeply saddened because Toba had broken his <u>vow</u>, the mother told Samosir...” (Paragraph 4). The underlined word is closest in meaning to ....',
+        options: [
+          'Harvest',
+          'Promise',
+          'Secret',
+          'Basket'
+        ],
+        answer: 1,
+        explanation: 'Kata "vow" berarti janji suci atau sumpah. Sinonim yang paling tepat adalah "promise" (janji).'
+      },
+
+      // ==================== NARRATIVE TEXT — FABLE: PASSAGE 6 (Q35–Q40) ====================
+      {
+        id: 35,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Unistruktural',
+        passageId: 'p6',
+        question: 'Why did the tiny ant walk down to the river at the beginning of the story?',
+        options: [
+          'To look for a broad green leaf',
+          'To drink some cool water on a scorching summer day',
+          'To hide from a dangerous hunter',
+          'To visit the white dove on a branch'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada paragraf 1: "On a scorching summer day, a tiny ant walked down to a clear river to drink some cool water."'
+      },
+      {
+        id: 36,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Unistruktural',
+        passageId: 'p6',
+        question: 'How did the white dove save the ant from drowning in the rushing river?',
+        options: [
+          'By diving into the river and lifting the ant with her wings',
+          'By calling other birds to pull the ant out',
+          'By plucking a broad green leaf and dropping it beside the ant to climb onto',
+          'By throwing small pebbles to stop the current'
+        ],
+        answer: 2,
+        explanation: 'Informasi tersurat pada paragraf 2: "...the dove plucked a broad green leaf with her beak and dropped it right beside the ant. The ant climbed onto the floating leaf..."'
+      },
+      {
+        id: 37,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Unistruktural',
+        passageId: 'p6',
+        question: 'What did the ant do to rescue the sleeping dove from the hunter?',
+        options: [
+          'It shouted loudly to wake the dove up.',
+          'It chewed through the hunter’s net silently.',
+          'It crawled up the hunter’s foot and bit his heel sharply so he dropped his net.',
+          'It pushed a branch onto the hunter’s head.'
+        ],
+        answer: 2,
+        explanation: 'Informasi tersurat pada paragraf 3: "...the ant crawled quickly up the hunter’s foot and bit his heel sharply. Startled by the sudden sting, the hunter yelled aloud and dropped his net."'
+      },
+      {
+        id: 38,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Unistruktural',
+        passageId: 'p6',
+        question: 'What happened to the dove right after the hunter yelled aloud?',
+        options: [
+          'She was caught inside the hunter’s net.',
+          'She woke up and immediately flew away to safety.',
+          'She fell down into the clear river.',
+          'She chased the hunter out of the forest.'
+        ],
+        answer: 1,
+        explanation: 'Informasi tersurat pada paragraf 4: "Woken by the loud shout, the dove immediately spread her wings and flew away to safety."'
+      },
+      {
+        id: 39,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Relational',
+        passageId: 'p6',
+        highlightWord: 'grateful',
+        question: '“From that day onward, the two <u>grateful</u> creatures remained loyal friends...” (Paragraph 4). The word “grateful” is closest in meaning to ....',
+        options: [
+          'Careless',
+          'Thankful',
+          'Selfish',
+          'Fearful'
+        ],
+        answer: 1,
+        explanation: 'Kata "grateful" berarti penuh rasa syukur atau berterima kasih. Sinonimnya adalah "thankful". (Catatan struktur fabel: kalimat ini berada pada bagian Resolution / Coda yang menegaskan persahabatan kedua tokoh).'
+      },
+      {
+        id: 40,
+        type: 'pg',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Relational',
+        passageId: 'p6',
+        question: 'In the generic structure of a Narrative Text, what part does Paragraph 4 (“Woken by the loud shout, the dove immediately flew away...”) represent?',
+        options: [
+          'Orientation — introducing the setting and characters',
+          'Complication — presenting the main problem with the hunter',
+          'Resolution — showing how the danger is resolved happily',
+          'General Classification — classifying ants and doves scientifically'
+        ],
+        answer: 2,
+        explanation: 'Paragraf 4 merupakan bagian <strong>Resolution</strong> karena menyelesaikan konflik bahaya dari sang pemburu dengan akhir bahagia (burung merpati selamat dan bersahabat dengan semut). Nilai sosial cerita ini: "One good turn deserves another" (kebaikan sekecil apa pun akan berbalas kebaikan).'
+      },
+
+      // ==================== 5 ESSAY QUESTIONS (URAIAN 1–5 / Q41–Q45) ====================
+      {
+        id: 41,
+        essayNum: 1,
+        type: 'essay',
+        topic: 'report',
+        topicLabel: 'Report Text',
+        solo: 'Unistruktural',
+        passageId: null,
+        question: 'Mention and explain the <strong>generic structure of a Report Text</strong>! Give a brief example of what each part contains.',
+        modelAnswer: 'The generic structure of a Report Text consists of two main parts:\n\n1. General Classification:\n   Introduces the subject or object being described in general terms (what it is, its category, or general location).\n   • Example: "Borobudur Temple is the largest Buddhist temple in the world, located in Magelang, Central Java."\n\n2. Description:\n   Provides detailed factual information about the subject, such as its physical features, parts, history, qualities, habits, or functions.\n   • Example: "It consists of nine stacked platforms decorated with 2,672 relief panels and 504 Buddha statues, built from interlocked volcanic stones."',
+        rubric: [
+          'Menyebutkan kedua bagian Generic Structure dengan benar: General Classification dan Description.',
+          'Menjelaskan fungsi General Classification (pengenalan/klasifikasi umum objek) disertai contoh singkat.',
+          'Menjelaskan fungsi Description (rincian ciri fisik, lokasi, sejarah, atau fakta pendukung) disertai contoh singkat.'
+        ]
+      },
+      {
+        id: 42,
+        essayNum: 2,
+        type: 'essay',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Multistruktural',
+        passageId: null,
+        question: 'Write a short <strong>Recount Text</strong> (at least 6–8 sentences) about an unforgettable personal experience you had with your friends or family. Make sure it includes <em>Orientation</em>, <em>Events</em>, and <em>Re-orientation</em> using <strong>Simple Past Tense</strong>!',
+        modelAnswer: 'Last holiday, my family and I went to Ciater Hot Springs in Subang for a weekend getaway. (Orientation)\n\nWe left home early at 6 a.m. by car so we could avoid the traffic jam. When we arrived, the mountain air felt fresh and cool. First, my younger brother and I swam in the warm natural sulfur pool for nearly two hours. After that, we ate grilled corn and fried rice together at a small gazebo. In the afternoon, we walked around the green tea plantation and took many family photos. (Events)\n\nAlthough we felt tired on the ride back home, it was truly the most relaxing and joyful weekend I had ever experienced. (Re-orientation)',
+        rubric: [
+          'Memiliki bagian Orientation yang jelas (menyebutkan waktu, tokoh/siapa, dan tempat).',
+          'Memiliki minimal 2 urutan Events (rangkaian kejadian) yang runtut dengan kata hubung waktu (first, then, after that, dll.).',
+          'Memiliki Re-orientation (kesan pribadi atau penutup cerita).',
+          'Menggunakan Simple Past Tense (Verb 2: went, arrived, ate, felt, dll.) secara konsisten dalam 6–8 kalimat.'
+        ]
+      },
+      {
+        id: 43,
+        essayNum: 3,
+        type: 'essay',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Relational',
+        passageId: null,
+        hasComicSvg: true,
+        starterText: 'One sunny morning in the forest, a boastful Hare challenged a quiet Tortoise to a running race. As soon as the race began, the Hare sprinted far ahead and left the Tortoise in the dust. Feeling overly confident, the Hare decided to take a quick nap under a shady tree...',
+        question: 'Look closely at the 3-panel comic illustration below, then continue the unfinished fable in <strong>4–6 sentences</strong> using <strong>Simple Past Tense</strong> and add a <strong>moral value</strong> at the end!',
+        modelAnswer: 'While the Hare was sleeping soundly under the shady tree, the Tortoise never gave up and kept walking step by step along the forest track. Slowly but steadily, the Tortoise passed right by the snoring Hare without making a sound. Moments later, the Hare suddenly woke up and realized the sun was already high in the sky. He ran as fast as he could toward the finish line, but it was far too late—the Tortoise had already crossed the ribbon and won the race! Everyone in the forest cheered loudly for the humble Tortoise.\n\nMoral Value: Slow and steady wins the race; never underestimate others or become arrogant because of your talent.',
+        rubric: [
+          'Alur lanjutan sesuai gambar komik (Kura-kura terus berjalan konsisten melewati Kelinci yang tidur menuju garis finis).',
+          'Menjelaskan Kelinci terbangun terlambat dan kalah dalam lomba.',
+          'Menggunakan Simple Past Tense (Verb 2: walked, passed, woke up, ran, won, dll.) dengan tepat dalam 4–6 kalimat.',
+          'Mencantumkan pesan moral (moral value) yang relevan di akhir cerita (misalnya: slow and steady wins the race / jangan sombong).'
+        ]
+      },
+      {
+        id: 44,
+        essayNum: 4,
+        type: 'essay',
+        topic: 'narrative',
+        topicLabel: 'Narrative Text',
+        solo: 'Unistruktural',
+        passageId: null,
+        question: 'What is the main <strong>purpose (social function) of a Narrative Text</strong>? Explain briefly!',
+        modelAnswer: 'The main purpose (social function) of a Narrative Text is to entertain or amuse the readers through an imaginative, fictional, or traditional story (such as legends, fables, or fairy tales). In addition, a Narrative Text often aims to teach a moral value or life lesson to the readers.',
+        rubric: [
+          'Menyebutkan tujuan utama Narrative Text dengan tepat: "to entertain / amuse the readers" (menghibur pembaca melalui cerita imajinatif/tradisional).',
+          'Menambahkan penjelasan singkat bahwa Narrative Text juga sering menyampaikan pesan moral atau nilai kehidupan (moral value / life lesson).'
+        ]
+      },
+      {
+        id: 45,
+        essayNum: 5,
+        type: 'essay',
+        topic: 'recount',
+        topicLabel: 'Recount Text',
+        solo: 'Multistruktural',
+        passageId: null,
+        isClozeVerb: true,
+        wordBank: ['arrived', 'enjoyed', 'packed', 'forgot', 'took', 'climbed'],
+        clozeAnswers: ['packed', 'arrived', 'took', 'enjoyed', 'forgot'],
+        clozePassage: 'Last Sunday, my family and I went for a picnic at a tea plantation in Ciater. Early in the morning, we <strong>(1) ________</strong> our food, drinks, and a big mat into the car. We <strong>(2) ________</strong> at the hill around 9 a.m. and breathed in the fresh cool air. After finding a shady spot under a pine tree, my father <strong>(3) ________</strong> many photos of the green scenery. We <strong>(4) ________</strong> delicious fried rice and warm tea together while chatting happily. Although I almost <strong>(5) ________</strong> my jacket on the grass before leaving, it was truly a wonderful weekend.',
+        question: 'Complete the following Recount Text by choosing the most suitable verbs from the <strong>Word Bank</strong> below! Fill in blanks (1) to (5) accurately (there is 1 extra verb you do not need).',
+        modelAnswer: 'Correct Answers for Blanks (1)–(5):\n(1) packed  — "we packed our food, drinks, and a big mat into the car."\n(2) arrived — "We arrived at the hill around 9 a.m."\n(3) took    — "my father took many photos of the green scenery."\n(4) enjoyed — "We enjoyed delicious fried rice and warm tea together."\n(5) forgot  — "Although I almost forgot my jacket on the grass..."\n\n(Distractor / kata pengecoh yang tidak dipakai: climbed)',
+        rubric: [
+          'Blank (1) benar: packed (mengemas makanan, minuman, dan tikar ke mobil).',
+          'Blank (2) benar: arrived (tiba di bukit sekitar pukul 9 pagi).',
+          'Blank (3) benar: took (mengambil banyak foto — kolokasi "took photos").',
+          'Blank (4) benar: enjoyed (menikmati nasi goreng lezat dan teh hangat).',
+          'Blank (5) benar: forgot (hampir melupakan jaket di atas rumput).'
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       4. WEB AUDIO API — GENTLE ARCADE CHIMES (NO EXTERNAL AUDIO FILES)
+       ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      init() {
+        try {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      play(freq, dur, type = 'triangle', vol = 0.03, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      },
+      click() {
+        this.play(430, 0.055, 'sine', 0.022);
+      },
+      correct(streak) {
+        const lift = Math.min(streak * 20, 140);
+        this.play(500 + lift, 0.1, 'triangle', 0.03, 0);
+        this.play(630 + lift, 0.12, 'triangle', 0.03, 0.065);
+        this.play(780 + lift, 0.16, 'sine', 0.028, 0.13);
+      },
+      wrong() {
+        this.play(260, 0.13, 'sine', 0.028, 0);
+        this.play(205, 0.19, 'sine', 0.026, 0.09);
+      },
+      victory() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          this.play(f, 0.22, 'triangle', 0.032, idx * 0.09);
+        });
+      }
+    };
+
+    /* =========================================================================
+       5. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE (`asas_bing_ix_2026_v1`)
+       ========================================================================= */
+    const state = {
+      view: 'lobby',            // 'lobby' | 'quiz' | 'report'
+      theme: 'night',           // 'night' | 'paper'
+      fontScale: 'md',          // 'sm' | 'md' | 'lg'
+      soundOn: true,
+      studentName: '',
+      selectedFilter: 'all',
+      mode: 'training',         // 'training' | 'boss'
+      isReviewMode: false,
+      isRetryWrong: false,
+      passageCollapsed: false,
+      activeIds: QUESTIONS.map(q => q.id),
+      currentIdx: 0,
+      answers: {},              // PG: { [id]: 0..3 }
+      essayTexts: {},           // Essay: { [id]: string }
+      clozeValues: ['', '', '', '', ''], // Specifically for Q45
+      rubricChecks: {},         // { [id]: { [idx]: boolean } }
+      rubricRevealed: {},       // { [id]: boolean }
+      flags: {},                // { [id]: boolean } (ragu-ragu)
+      streak: 0,
+      maxStreak: 0,
+      timerRemaining: 90 * 60,
+      timerHandle: null,
+      finished: false
+    };
+
+    function saveState() {
+      try {
+        const hasProgress = state.view !== 'lobby' ||
+          Object.keys(state.answers).length > 0 ||
+          Object.values(state.essayTexts).some(v => v && v.trim().length > 0) ||
+          state.clozeValues.some(v => v && v.trim().length > 0);
+
+        const payload = {
+          theme: state.theme,
+          fontScale: state.fontScale,
+          soundOn: state.soundOn,
+          studentName: state.studentName,
+          selectedFilter: state.selectedFilter,
+          mode: state.mode,
+          isReviewMode: state.isReviewMode,
+          isRetryWrong: state.isRetryWrong,
+          activeIds: state.activeIds,
+          currentIdx: state.currentIdx,
+          answers: state.answers,
+          essayTexts: state.essayTexts,
+          clozeValues: state.clozeValues,
+          rubricChecks: state.rubricChecks,
+          rubricRevealed: state.rubricRevealed,
+          flags: state.flags,
+          streak: state.streak,
+          maxStreak: state.maxStreak,
+          timerRemaining: state.timerRemaining,
+          finished: state.finished,
+          hasProgress
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getIdsForFilter(filterId) {
+      if (filterId === 'report') return QUESTIONS.filter(q => q.topic === 'report').map(q => q.id);
+      if (filterId === 'recount') return QUESTIONS.filter(q => q.topic === 'recount').map(q => q.id);
+      if (filterId === 'narrative') return QUESTIONS.filter(q => q.topic === 'narrative').map(q => q.id);
+      if (filterId === 'essay') return QUESTIONS.filter(q => q.type === 'essay').map(q => q.id);
+      return QUESTIONS.map(q => q.id);
+    }
+
+    /* =========================================================================
+       6. TEMA, FONT SCALE, AUDIO, TOAST & COMIC SFX
+       ========================================================================= */
+    function applyTheme(t) {
+      state.theme = t === 'paper' ? 'paper' : 'night';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeIcon').textContent = state.theme === 'night' ? '🌙' : '📜';
+      document.getElementById('themeLabel').textContent = state.theme === 'night' ? 'NIGHT INK' : 'MANGA PAPER';
+      saveState();
+    }
+
+    function toggleTheme() {
+      SoundFX.click();
+      applyTheme(state.theme === 'night' ? 'paper' : 'night');
+      showToast(state.theme === 'night' ? '🌙 Tema: Lo-Fi Night Ink' : '📜 Tema: Warm Manga Paper');
+    }
+
+    function setFontScale(scale) {
+      SoundFX.click();
+      state.fontScale = ['sm', 'md', 'lg'].includes(scale) ? scale : 'md';
+      document.documentElement.setAttribute('data-scale', state.fontScale);
+      ['sm', 'md', 'lg'].forEach(s => {
+        const el = document.getElementById(`scale-${s}`);
+        if (el) el.classList.toggle('active', s === state.fontScale);
+      });
+      saveState();
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      SoundFX.enabled = state.soundOn;
+      document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+      if (state.soundOn) SoundFX.click();
+      saveState();
+    }
+
+    function showToast(message) {
+      const layer = document.getElementById('toastLayer');
+      const item = document.createElement('div');
+      item.className = 'toast-item';
+      item.textContent = message;
+      layer.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => item.remove(), 260);
+      }, 2400);
+    }
+
+    function triggerComicSfx(text, bgVar) {
+      const layer = document.getElementById('sfxLayer');
+      layer.innerHTML = '';
+      const el = document.createElement('div');
+      el.className = 'sfx-pop';
+      el.style.backgroundColor = bgVar;
+      el.style.color = 'var(--ink-on-accent)';
+      el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(() => {
+        if (el.parentNode) el.remove();
+      }, 1200);
+    }
+
+    /* =========================================================================
+       7. LOBBY RENDERING & RESUME
+       ========================================================================= */
+    function renderTopicFilters() {
+      const grid = document.getElementById('topicFilterGrid');
+      grid.innerHTML = '';
+
+      TOPIC_FILTERS.forEach(item => {
+        const selected = state.selectedFilter === item.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `filter-pill${selected ? ' selected' : ''}`;
+        btn.innerHTML = `
+          <div style="min-width:0;">
+            <div class="font-mono" style="font-size:0.75rem; font-weight:800; text-transform:uppercase;">${item.label}</div>
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">${item.sub}</div>
+          </div>
+          <span class="badge-chip" style="flex-shrink:0; background-color:${selected ? 'var(--accent-cyan)' : 'var(--bg-card)'}; color:${selected ? 'var(--ink-on-accent)' : 'var(--text-main)'};">
+            ${item.badge}
+          </span>
+        `;
+        btn.onclick = () => {
+          SoundFX.click();
+          state.selectedFilter = item.id;
+          renderTopicFilters();
+          saveState();
+        };
+        grid.appendChild(btn);
+      });
+
+      const count = getIdsForFilter(state.selectedFilter).length;
+      document.getElementById('lobbyCountTag').textContent = `${count} SOAL TERPILIH`;
+    }
+
+    function selectLobbyMode(mode) {
+      SoundFX.click();
+      state.mode = mode;
+      const tCard = document.getElementById('modeCardTraining');
+      const bCard = document.getElementById('modeCardBoss');
+      tCard.classList.toggle('selected-training', mode === 'training');
+      bCard.classList.toggle('selected-boss', mode === 'boss');
+
+      document.getElementById('trainingPickedText').textContent = mode === 'training' ? '● MODE DIPILIH' : '○ KLIK UNTUK MEMILIH';
+      document.getElementById('trainingPickedText').style.color = mode === 'training' ? 'var(--accent-mint)' : 'var(--text-muted)';
+
+      document.getElementById('bossPickedText').textContent = mode === 'boss' ? '● MODE DIPILIH' : '○ KLIK UNTUK MEMILIH';
+      document.getElementById('bossPickedText').style.color = mode === 'boss' ? 'var(--accent-rose)' : 'var(--text-muted)';
+      saveState();
+    }
+
+    function refreshResumeBar() {
+      const saved = loadSaved();
+      const bar = document.getElementById('resumeBar');
+      if (saved && saved.hasProgress && Array.isArray(saved.activeIds) && saved.activeIds.length > 0) {
+        const pgDone = Object.keys(saved.answers || {}).filter(id => typeof saved.answers[id] === 'number').length;
+        const esDone = Object.keys(saved.essayTexts || {}).filter(id => saved.essayTexts[id] && saved.essayTexts[id].trim().length > 0).length;
+        const clozeFilled = (saved.clozeValues || []).some(v => v && v.trim().length > 0) && !(saved.essayTexts && saved.essayTexts[45] && saved.essayTexts[45].trim().length > 0) ? 1 : 0;
+        const totalDone = pgDone + esDone + clozeFilled;
+        const modeTxt = saved.mode === 'boss' ? 'Boss Battle (90m)' : 'Training Arc';
+        document.getElementById('resumeDetail').textContent =
+          `${modeTxt} • ${Math.min(totalDone, saved.activeIds.length)}/${saved.activeIds.length} soal terisi${saved.finished ? ' • Sesi selesai (siap review)' : ''}.`;
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function resumeSavedProgress() {
+      const saved = loadSaved();
+      if (!saved || !Array.isArray(saved.activeIds)) return;
+      SoundFX.click();
+
+      state.studentName = saved.studentName || document.getElementById('studentNameInput').value.trim();
+      state.mode = saved.mode || 'training';
+      state.isReviewMode = !!saved.isReviewMode;
+      state.isRetryWrong = !!saved.isRetryWrong;
+      state.activeIds = saved.activeIds;
+      state.currentIdx = Math.min(saved.currentIdx || 0, saved.activeIds.length - 1);
+      state.answers = saved.answers || {};
+      state.essayTexts = saved.essayTexts || {};
+      state.clozeValues = Array.isArray(saved.clozeValues) && saved.clozeValues.length === 5 ? saved.clozeValues : ['', '', '', '', ''];
+      state.rubricChecks = saved.rubricChecks || {};
+      state.rubricRevealed = saved.rubricRevealed || {};
+      state.flags = saved.flags || {};
+      state.streak = saved.streak || 0;
+      state.maxStreak = saved.maxStreak || 0;
+      state.timerRemaining = typeof saved.timerRemaining === 'number' ? saved.timerRemaining : 90 * 60;
+      state.finished = !!saved.finished;
+
+      if (state.finished && !state.isReviewMode) {
+        openBattleReport();
+      } else {
+        enterArenaView();
+      }
+    }
+
+    function confirmResetSaved() {
+      SoundFX.click();
+      openModal({
+        emoji: '🗑️',
+        title: 'Reset Progres Tersimpan?',
+        body: 'Semua jawaban, isian uraian, rubrik, dan waktu tersisa pada sesi sebelumnya akan dihapus dari browser. Lanjutkan?',
+        confirmText: 'YA, RESET',
+        confirmClass: 'btn-rose',
+        onConfirm: () => {
+          stopTimer();
+          state.answers = {};
+          state.essayTexts = {};
+          state.clozeValues = ['', '', '', '', ''];
+          state.rubricChecks = {};
+          state.rubricRevealed = {};
+          state.flags = {};
+          state.streak = 0;
+          state.maxStreak = 0;
+          state.finished = false;
+          state.isReviewMode = false;
+          state.isRetryWrong = false;
+          localStorage.removeItem(STORAGE_KEY);
+          saveState();
+          refreshResumeBar();
+          showToast('🗑️ Progres berhasil direset!');
+        }
+      });
+    }
+
+    /* =========================================================================
+       8. START SESSION, TIMER & VIEW SWITCHING
+       ========================================================================= */
+    function startArenaSession() {
+      SoundFX.click();
+      stopTimer();
+
+      state.studentName = document.getElementById('studentNameInput').value.trim();
+      state.isReviewMode = false;
+      state.isRetryWrong = false;
+      state.passageCollapsed = false;
+      state.activeIds = getIdsForFilter(state.selectedFilter);
+      state.currentIdx = 0;
+      state.answers = {};
+      state.essayTexts = {};
+      state.clozeValues = ['', '', '', '', ''];
+      state.rubricChecks = {};
+      state.rubricRevealed = {};
+      state.flags = {};
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.timerRemaining = 90 * 60;
+      state.finished = false;
+
+      enterArenaView();
+      saveState();
+      showToast(state.mode === 'boss' ? '⏱️ Boss Battle dimulai! 90 menit berjalan.' : '🌿 Training Arc dimulai! Selamat berlatih!');
+    }
+
+    function enterArenaView() {
+      switchView('quiz');
+      if (state.mode === 'boss' && !state.isReviewMode && !state.finished) {
+        startTimer();
+      } else {
+        stopTimer();
+      }
+      renderCurrentQuestion();
+      updateTopbarProgress();
+      renderMapGrid();
+    }
+
+    function switchView(view) {
+      state.view = view;
+      document.getElementById('lobbyView').classList.toggle('hidden', view !== 'lobby');
+      document.getElementById('quizView').classList.toggle('hidden', view !== 'quiz');
+      document.getElementById('reportView').classList.toggle('hidden', view !== 'report');
+
+      const inQuiz = view === 'quiz';
+      document.getElementById('topQuizHud').classList.toggle('hidden', !inQuiz);
+      document.getElementById('mobileProgressRow').classList.toggle('hidden', !inQuiz);
+      document.getElementById('mapBtn').classList.toggle('hidden', !inQuiz);
+
+      document.getElementById('homeBtnIcon').textContent = view === 'lobby' ? '◈' : '◄';
+      document.getElementById('homeBtnText').textContent = view === 'lobby' ? 'ARENA' : 'LOBBY';
+
+      if (view === 'lobby') {
+        document.getElementById('topSubLabel').textContent = 'EYE-CARE MANGA ARENA';
+        refreshResumeBar();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHomeFromTopbar() {
+      if (state.view === 'lobby') return;
+      SoundFX.click();
+      stopTimer();
+      saveState();
+      switchView('lobby');
+    }
+
+    function returnToLobby() {
+      SoundFX.click();
+      stopTimer();
+      saveState();
+      switchView('lobby');
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerHandle = setInterval(() => {
+        state.timerRemaining--;
+        updateLivePill();
+        if (state.timerRemaining % 10 === 0) saveState();
+        if (state.timerRemaining <= 0) {
+          stopTimer();
+          showToast('⏱️ Waktu habis! Membuka Battle Report...');
+          finishAndShowReport();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerHandle) {
+        clearInterval(state.timerHandle);
+        state.timerHandle = null;
+      }
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function isQuestionAnswered(q) {
+      if (q.type === 'pg') return typeof state.answers[q.id] === 'number';
+      if (q.isClozeVerb) {
+        return state.clozeValues.some(v => v && v.trim().length > 0) ||
+          (state.essayTexts[q.id] && state.essayTexts[q.id].trim().length > 0);
+      }
+      return !!(state.essayTexts[q.id] && state.essayTexts[q.id].trim().length > 0);
+    }
+
+    function updateLivePill() {
+      const pill = document.getElementById('topLivePill');
+      const icon = document.getElementById('topLiveIcon');
+      const txt = document.getElementById('topLiveText');
+
+      if (state.isReviewMode) {
+        icon.textContent = '📖';
+        txt.textContent = 'REVIEW';
+        pill.style.backgroundColor = 'var(--accent-cyan-soft)';
+        return;
+      }
+      if (state.mode === 'boss') {
+        icon.textContent = '⏱️';
+        txt.textContent = formatMMSS(state.timerRemaining);
+        pill.style.backgroundColor = state.timerRemaining < 300 ? 'var(--accent-rose-soft)' : 'var(--accent-amber-soft)';
+      } else {
+        icon.textContent = '🔥';
+        txt.textContent = `STREAK ${state.streak}`;
+        pill.style.backgroundColor = state.streak >= 3 ? 'var(--accent-mint-soft)' : 'var(--bg-card-alt)';
+      }
+    }
+
+    function updateTopbarProgress() {
+      const activeQs = state.activeIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const done = activeQs.filter(q => isQuestionAnswered(q)).length;
+      const total = activeQs.length || 1;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('topProgCount').textContent = `${done} / ${total} SOAL`;
+      document.getElementById('topProgPct').textContent = `${pct}%`;
+      document.getElementById('topProgFill').style.width = `${pct}%`;
+
+      document.getElementById('mobProgCount').textContent = `${done} / ${total} SOAL`;
+      document.getElementById('mobProgPct').textContent = `${pct}%`;
+      document.getElementById('mobProgFill').style.width = `${pct}%`;
+
+      updateLivePill();
+    }
+
+    /* =========================================================================
+       9. PASSAGE HIGHLIGHTING & COLLAPSIBLE READING BOX
+       ========================================================================= */
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightInParagraph(text, target) {
+      if (!target) return text;
+      const re = new RegExp(`\\b(${escapeRegex(target)})\\b`, 'i');
+      return text.replace(re, '<mark class="passage-mark">$1</mark>');
+    }
+
+    function renderPassageForQuestion(q) {
+      const card = document.getElementById('passageCard');
+      if (!q.passageId || !PASSAGES[q.passageId]) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      const p = PASSAGES[q.passageId];
+      card.classList.remove('hidden');
+      document.getElementById('passageBadge').textContent = p.badge;
+      document.getElementById('passageTitle').textContent = p.title;
+
+      const body = document.getElementById('passageBody');
+      body.innerHTML = p.paragraphs.map(par => {
+        const rendered = q.highlightWord ? highlightInParagraph(par, q.highlightWord) : par;
+        return `<p>${rendered}</p>`;
+      }).join('');
+
+      body.classList.toggle('hidden', state.passageCollapsed);
+      document.getElementById('togglePassageBtn').innerHTML = state.passageCollapsed
+        ? '<span>▼ TAMPILKAN TEKS</span>'
+        : '<span>▲ SEMBUNYIKAN TEKS</span>';
+    }
+
+    function togglePassageVisibility() {
+      SoundFX.click();
+      state.passageCollapsed = !state.passageCollapsed;
+      const body = document.getElementById('passageBody');
+      body.classList.toggle('hidden', state.passageCollapsed);
+      document.getElementById('togglePassageBtn').innerHTML = state.passageCollapsed
+        ? '<span>▼ TAMPILKAN TEKS</span>'
+        : '<span>▲ SEMBUNYIKAN TEKS</span>';
+    }
+
+    /* =========================================================================
+       10. INLINE 3-PANEL MANGA SVG FOR ESSAY 3 (Q43 — TORTOISE & HARE)
+       ========================================================================= */
+    function getTortoiseHareSvg() {
+      return `
+        <div class="comic-svg-wrap" aria-label="3-Panel Comic Illustration: The Tortoise and the Hare">
+          <svg viewBox="0 0 900 295" xmlns="http://www.w3.org/2000/svg" role="img">
+            <!-- Background Frame -->
+            <rect x="0" y="0" width="900" height="295" fill="#F2EDE2" />
+
+            <!-- ================= PANEL 1: ARROGANT HARE SPRINTS AHEAD ================= -->
+            <g transform="translate(14,14)">
+              <rect x="0" y="0" width="280" height="267" rx="4" fill="#D5ECF4" stroke="#2B2D38" stroke-width="4" />
+              <!-- Ground Track -->
+              <rect x="0" y="188" width="280" height="79" fill="#D7EFE2" stroke="#2B2D38" stroke-width="3" />
+              <line x1="0" y1="215" x2="280" y2="215" stroke="#2B2D38" stroke-width="2" stroke-dasharray="10 8" />
+              <!-- Speed lines -->
+              <line x1="110" y1="150" x2="155" y2="150" stroke="#2B2D38" stroke-width="2.5" />
+              <line x1="95" y1="165" x2="145" y2="165" stroke="#2B2D38" stroke-width="2.5" />
+              <line x1="120" y1="180" x2="160" y2="180" stroke="#2B2D38" stroke-width="2.5" />
+
+              <!-- Panel Tag -->
+              <rect x="8" y="8" width="78" height="22" rx="3" fill="#F7E8C5" stroke="#2B2D38" stroke-width="2.5" />
+              <text x="47" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#232530">PANEL 1</text>
+
+              <!-- Speech Bubble -->
+              <rect x="108" y="18" width="158" height="44" rx="8" fill="#FBF8F1" stroke="#2B2D38" stroke-width="3" />
+              <polygon points="182,62 195,78 202,62" fill="#FBF8F1" stroke="#2B2D38" stroke-width="3" />
+              <text x="187" y="38" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="11" fill="#B8436A">SEE YA,</text>
+              <text x="187" y="53" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="11" fill="#232530">SLOWPOKE!</text>
+
+              <!-- Tortoise (Left, Small & Steady) -->
+              <g transform="translate(26,184)">
+                <ellipse cx="32" cy="24" rx="24" ry="16" fill="#2A7B56" stroke="#2B2D38" stroke-width="3" />
+                <path d="M16,22 Q32,10 48,22" fill="none" stroke="#FBF8F1" stroke-width="2" />
+                <circle cx="58" cy="22" r="9" fill="#8BE0A4" stroke="#2B2D38" stroke-width="2.8" />
+                <circle cx="61" cy="20" r="1.8" fill="#2B2D38" />
+                <rect x="14" y="35" width="9" height="9" rx="3" fill="#8BE0A4" stroke="#2B2D38" stroke-width="2.5" />
+                <rect x="40" y="35" width="9" height="9" rx="3" fill="#8BE0A4" stroke="#2B2D38" stroke-width="2.5" />
+              </g>
+
+              <!-- Hare (Right, Sprinting Fast) -->
+              <g transform="translate(172,118)">
+                <!-- Ears -->
+                <ellipse cx="28" cy="14" rx="6" ry="20" transform="rotate(-18 28 14)" fill="#FBF8F1" stroke="#2B2D38" stroke-width="3" />
+                <ellipse cx="42" cy="14" rx="6" ry="20" transform="rotate(8 42 14)" fill="#FBF8F1" stroke="#2B2D38" stroke-width="3" />
+                <!-- Body & Head -->
+                <ellipse cx="34" cy="64" rx="22" ry="15" transform="rotate(-15 34 64)" fill="#FBF8F1" stroke="#2B2D38" stroke-width="3" />
+                <circle cx="48" cy="40" r="15" fill="#FBF8F1" stroke="#2B2D38" stroke-width="3" />
+                <circle cx="54" cy="38" r="2.2" fill="#2B2D38" />
+                <path d="M49,45 Q55,48 59,44" fill="none" stroke="#2B2D38" stroke-width="2.2" />
+                <!-- Running Legs -->
+                <path d="M18,74 L4,88" stroke="#2B2D38" stroke-width="5" stroke-linecap="round" />
+                <path d="M46,72 L66,86" stroke="#2B2D38" stroke-width="5" stroke-linecap="round" />
+                <circle cx="11" cy="66" r="6" fill="#FBF8F1" stroke="#2B2D38" stroke-width="2.5" />
+              </g>
+
+              <text x="140" y="254" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" fill="#232530">Hare sprints far ahead on the forest track</text>
+            </g>
+
+            <!-- ================= PANEL 2: HARE NAPS, TORTOISE PASSES ================= -->
+            <g transform="translate(310,14)">
+              <rect x="0" y="0" width="280" height="267" rx="4" fill="#F7E8C5" stroke="#2B2D38" stroke-width="4" />
+              <!-- Shady Tree -->
+              <rect x="24" y="90" width="28" height="106" fill="#B57C1F" stroke="#2B2D38" stroke-width="3" />
+              <circle cx="42" cy="70" r="46" fill="#2A7B56" stroke="#2B2D38" stroke-width="3.5" />
+              <circle cx="84" cy="78" r="32" fill="#2A7B56" stroke="#2B2D38" stroke-width="3.5" />
+              <!-- Ground -->
+              <rect x="0" y="188" width="280" height="79" fill="#D7EFE2" stroke="#2B2D38" stroke-width="3" />
+              <line x1="0" y1="215" x2="280" y2="215" stroke="#2B2D38" stroke-width="2" stroke-dasharray="10 8" />
+
+              <!-- Panel Tag -->
+              <rect x="8" y="8" width="78" height="22" rx="3" fill="#FBF8F1" stroke="#2B2D38" stroke-width="2.5" />
+              <text x="47" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#232530">PANEL 2</text>
+
+              <!-- Sleep Bubble -->
+              <rect x="112" y="22" width="154" height="44" rx="8" fill="#FBF8F1" stroke="#2B2D38" stroke-width="3" />
+              <text x="189" y="40" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="11" fill="#1F6F8B">ZZZ... PLENTY</text>
+              <text x="189" y="55" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="11" fill="#232530">OF TIME!</text>
+
+              <!-- Sleeping Hare under Tree -->
+              <g transform="translate(52,150)">
+                <ellipse cx="32" cy="30" rx="26" ry="14" fill="#FBF8F1" stroke="#2B2D38" stroke-width="3" />
+                <circle cx="52" cy="22" r="13" fill="#FBF8F1" stroke="#2B2D38" stroke-width="3" />
+                <ellipse cx="44" cy="10" rx="14" ry="5" transform="rotate(-12 44 10)" fill="#FBF8F1" stroke="#2B2D38" stroke-width="2.8" />
+                <path d="M48,22 Q53,26 58,22" fill="none" stroke="#2B2D38" stroke-width="2.2" />
+                <text x="68" y="10" font-family="Archivo Black, sans-serif" font-size="13" fill="#1F6F8B">Zzz</text>
+              </g>
+
+              <!-- Tortoise steadily walking past -->
+              <g transform="translate(178,186)">
+                <ellipse cx="32" cy="24" rx="25" ry="16" fill="#2A7B56" stroke="#2B2D38" stroke-width="3" />
+                <path d="M16,22 Q32,10 48,22" fill="none" stroke="#FBF8F1" stroke-width="2" />
+                <circle cx="59" cy="21" r="9" fill="#8BE0A4" stroke="#2B2D38" stroke-width="2.8" />
+                <circle cx="62" cy="19" r="1.8" fill="#2B2D38" />
+                <rect x="14" y="35" width="9" height="9" rx="3" fill="#8BE0A4" stroke="#2B2D38" stroke-width="2.5" />
+                <rect x="40" y="35" width="9" height="9" rx="3" fill="#8BE0A4" stroke="#2B2D38" stroke-width="2.5" />
+              </g>
+
+              <text x="140" y="254" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" fill="#232530">Hare naps while Tortoise walks past steadily</text>
+            </g>
+
+            <!-- ================= PANEL 3: FINISH LINE — WHAT HAPPENS NEXT? ================= -->
+            <g transform="translate(606,14)">
+              <rect x="0" y="0" width="280" height="267" rx="4" fill="#F7DCE5" stroke="#2B2D38" stroke-width="4" />
+              <!-- Ground -->
+              <rect x="0" y="188" width="280" height="79" fill="#D7EFE2" stroke="#2B2D38" stroke-width="3" />
+              <line x1="0" y1="215" x2="280" y2="215" stroke="#2B2D38" stroke-width="2" stroke-dasharray="10 8" />
+
+              <!-- Panel Tag -->
+              <rect x="8" y="8" width="78" height="22" rx="3" fill="#F7E8C5" stroke="#2B2D38" stroke-width="2.5" />
+              <text x="47" y="23" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#232530">PANEL 3</text>
+
+              <!-- Finish Line Poles & Banner -->
+              <rect x="172" y="72" width="10" height="128" fill="#2B2D38" />
+              <rect x="252" y="72" width="10" height="128" fill="#2B2D38" />
+              <rect x="166" y="72" width="102" height="30" rx="3" fill="#B8436A" stroke="#2B2D38" stroke-width="3" />
+              <text x="217" y="92" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="13" fill="#FBF8F1">FINISH</text>
+              <!-- Ribbon -->
+              <line x1="182" y1="168" x2="252" y2="168" stroke="#B8436A" stroke-width="5" />
+
+              <!-- Big Question Mark Stamp -->
+              <circle cx="82" cy="96" r="44" fill="#FBF8F1" stroke="#2B2D38" stroke-width="3.5" />
+              <text x="82" y="114" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="56" fill="#B8436A">?</text>
+
+              <!-- Tortoise Approaching Finish -->
+              <g transform="translate(88,184)">
+                <ellipse cx="32" cy="24" rx="25" ry="16" fill="#2A7B56" stroke="#2B2D38" stroke-width="3" />
+                <path d="M16,22 Q32,10 48,22" fill="none" stroke="#FBF8F1" stroke-width="2" />
+                <circle cx="59" cy="21" r="9" fill="#8BE0A4" stroke="#2B2D38" stroke-width="2.8" />
+                <circle cx="62" cy="19" r="1.8" fill="#2B2D38" />
+                <rect x="14" y="35" width="9" height="9" rx="3" fill="#8BE0A4" stroke="#2B2D38" stroke-width="2.5" />
+                <rect x="40" y="35" width="9" height="9" rx="3" fill="#8BE0A4" stroke="#2B2D38" stroke-width="2.5" />
+              </g>
+
+              <text x="140" y="254" text-anchor="middle" font-family="Archivo Black, sans-serif" font-size="11.5" fill="#B8436A">WHAT HAPPENS NEXT?</text>
+            </g>
+          </svg>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       11. RENDER QUESTION CARD (PG & ESSAY)
+       ========================================================================= */
+    function getCurrentQuestion() {
+      const id = state.activeIds[state.currentIdx];
+      return QUESTIONS.find(q => q.id === id) || QUESTIONS[0];
+    }
+
+    function getTopicColorVar(topic) {
+      if (topic === 'report') return 'var(--accent-cyan-soft)';
+      if (topic === 'recount') return 'var(--accent-amber-soft)';
+      return 'var(--accent-rose-soft)';
+    }
+
+    function renderCurrentQuestion() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      document.getElementById('topSubLabel').textContent = `${q.topicLabel.toUpperCase()} • ${q.type === 'essay' ? 'URAIAN ' + q.essayNum : 'NO. ' + q.id}`;
+
+      // Special Banner (Review / Retry)
+      const spBar = document.getElementById('specialModeBar');
+      if (state.isReviewMode || state.isRetryWrong) {
+        spBar.classList.remove('hidden');
+        document.getElementById('specialModeMsg').textContent = state.isReviewMode
+          ? '📖 MODE REVIEW: SEMUA PEMBAHASAN & RUBRIK URAIAN TERBUKA'
+          : `🎯 REMATCH MODE: ULANGI ${state.activeIds.length} SOAL YANG SALAH`;
+      } else {
+        spBar.classList.add('hidden');
+      }
+
+      // Reading Passage Box
+      renderPassageForQuestion(q);
+
+      // Re-trigger subtle enter animation
+      const card = document.getElementById('questionCard');
+      card.classList.remove('anim-in');
+      void card.offsetWidth;
+      card.classList.add('anim-in');
+
+      // Meta Header Badges
+      const numLabel = q.type === 'essay' ? `URAIAN ${q.essayNum} (#${q.id})` : `NO. ${String(q.id).padStart(2, '0')}`;
+      const soloBg = q.solo === 'Relational' ? 'var(--accent-rose-soft)' : (q.solo === 'Multistruktural' ? 'var(--accent-amber-soft)' : 'var(--accent-mint-soft)');
+      document.getElementById('qMetaRow').innerHTML = `
+        <span class="sticker" style="background-color:var(--accent-cyan-soft); color:var(--text-main);">${numLabel}</span>
+        <span class="badge-chip" style="background-color:${getTopicColorVar(q.topic)};">${q.topicLabel}</span>
+        <span class="sticker tilt-r" style="background-color:${soloBg}; color:var(--text-main);">SOLO: ${q.solo}</span>
+      `;
+
+      // Ragu-ragu button
+      const flagged = !!state.flags[q.id];
+      const flagBtn = document.getElementById('flagBtn');
+      flagBtn.style.backgroundColor = flagged ? 'var(--accent-amber)' : 'var(--bg-card-alt)';
+      flagBtn.style.color = flagged ? 'var(--ink-on-accent)' : 'var(--text-main)';
+      document.getElementById('flagBtnLabel').textContent = flagged ? 'DITANDAI RAGU' : 'RAGU-RAGU';
+
+      // Prompt Area
+      const promptWrap = document.getElementById('qPromptArea');
+      let promptHtml = `<div class="text-question" style="font-weight:600;">${q.question}</div>`;
+
+      // Special Visual for Essay 3 (No. 43 — Comic SVG + Starter Text)
+      if (q.hasComicSvg) {
+        promptHtml += getTortoiseHareSvg();
+        promptHtml += `
+          <div style="padding:14px 16px; border:2px dashed var(--border-strong); border-radius:6px; background-color:var(--bg-passage);">
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--accent-cyan); margin-bottom:6px; text-transform:uppercase;">
+              STORY STARTER (LANJUTKAN CERITA INI):
+            </div>
+            <p class="text-passage" style="font-style:italic; color:var(--text-main);">${q.starterText}</p>
+          </div>
+        `;
+      }
+
+      // Special Visual for Essay 5 (No. 45 — Word Bank + Cloze Passage)
+      if (q.isClozeVerb) {
+        promptHtml += `
+          <div class="word-bank-box">
+            <div class="font-mono" style="font-size:0.72rem; font-weight:800; color:var(--accent-amber); text-transform:uppercase;">
+              📦 WORD BANK (KLIK KATA UNTUK MENGISI KOLOM KOSONG BERIKUTNYA):
+            </div>
+            <div class="word-bank-chips">
+              ${q.wordBank.map(w => `<button type="button" class="word-chip" onclick="fillNextCloze('${w}')">[ ${w} ]</button>`).join('')}
+            </div>
+          </div>
+          <div style="padding:16px 18px; border:2.5px solid var(--border-main); border-radius:6px; background-color:var(--bg-passage);">
+            <p class="text-passage">${q.clozePassage}</p>
+          </div>
+        `;
+      }
+
+      promptWrap.innerHTML = promptHtml;
+
+      // Render Answer Area & Explanation
+      const ansArea = document.getElementById('qAnswerArea');
+      const expBox = document.getElementById('qExplainBox');
+
+      if (q.type === 'pg') {
+        renderPGOptions(q, ansArea, expBox);
+      } else {
+        renderEssayWorkspace(q, ansArea, expBox);
+      }
+
+      // Bottom Nav Controls
+      document.getElementById('prevBtn').disabled = state.currentIdx === 0;
+      const isLast = state.currentIdx === state.activeIds.length - 1;
+      document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+      document.getElementById('finishBtnText').textContent = state.isReviewMode ? 'KE BATTLE REPORT' : 'SELESAI & NILAI';
+      document.getElementById('qCounterFooter').textContent = `SOAL ${state.currentIdx + 1} / ${state.activeIds.length}`;
+    }
+
+    function renderPGOptions(q, ansArea, expBox) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const chosen = state.answers[q.id];
+      const hasAnswered = typeof chosen === 'number';
+      const showKey = state.isReviewMode || (state.mode === 'training' && hasAnswered);
+
+      const list = document.createElement('div');
+      list.className = 'options-list';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        let tagHtml = '';
+        if (showKey) {
+          if (idx === q.answer) {
+            btn.classList.add('correct');
+            tagHtml = `<span class="opt-tag" style="background:var(--accent-mint); color:var(--ink-on-accent);">✓ KUNCI</span>`;
+          } else if (idx === chosen && chosen !== q.answer) {
+            btn.classList.add('wrong');
+            tagHtml = `<span class="opt-tag" style="background:var(--accent-rose); color:var(--ink-on-accent);">✕ SALAH</span>`;
+          }
+          btn.disabled = true;
+        } else if (idx === chosen) {
+          btn.classList.add('selected');
+        }
+
+        btn.innerHTML = `
+          <span class="opt-key">${letters[idx]}</span>
+          <span class="text-option" style="flex:1; font-weight:500; padding-top:2px;">${optText}</span>
+          ${tagHtml}
+        `;
+        btn.onclick = () => selectPGOption(q, idx);
+        list.appendChild(btn);
+      });
+
+      ansArea.innerHTML = '';
+      ansArea.appendChild(list);
+
+      if (showKey) {
+        const isCorrect = chosen === q.answer;
+        const badgeBg = isCorrect ? 'var(--accent-mint-soft)' : (hasAnswered ? 'var(--accent-rose-soft)' : 'var(--accent-amber-soft)');
+        const title = isCorrect
+          ? '✓ TEPAT SEKALI! JAWABANMU BENAR'
+          : (hasAnswered ? `✕ KURANG TEPAT — KUNCI JAWABAN: ${letters[q.answer]}` : `BELUM DIJAWAB — KUNCI: ${letters[q.answer]}`);
+
+        expBox.classList.remove('hidden');
+        expBox.innerHTML = `
+          <div class="stack-md" style="gap:10px;">
+            <div><span class="sticker" style="background-color:${badgeBg}; color:var(--text-main);">${title}</span></div>
+            <p class="text-explain" style="color:var(--text-main);">
+              <strong class="font-mono" style="color:var(--accent-cyan);">// PEMBAHASAN:</strong> ${q.explanation}
+            </p>
+          </div>
+        `;
+      } else {
+        expBox.classList.add('hidden');
+        expBox.innerHTML = '';
+      }
+    }
+
+    function selectPGOption(q, idx) {
+      if (state.isReviewMode) return;
+      if (state.mode === 'training' && typeof state.answers[q.id] === 'number') return;
+
+      state.answers[q.id] = idx;
+
+      if (state.mode === 'training') {
+        if (idx === q.answer) {
+          state.streak++;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+          SoundFX.correct(state.streak);
+
+          if (state.streak >= 3) {
+            triggerComicSfx(`COMBO x${state.streak}! 🔥`, 'var(--accent-mint)');
+          } else if (q.solo === 'Relational') {
+            triggerComicSfx('CRITICAL! ⚡', 'var(--accent-cyan)');
+          } else {
+            triggerComicSfx('NICE! ✓', 'var(--accent-mint)');
+          }
+        } else {
+          state.streak = 0;
+          SoundFX.wrong();
+          triggerComicSfx('COBA LAGI!', 'var(--accent-rose)');
+        }
+      } else {
+        SoundFX.click();
+      }
+
+      saveState();
+      renderCurrentQuestion();
+      updateTopbarProgress();
+      renderMapGrid();
+    }
+
+    /* =========================================================================
+       12. ESSAY WORKSPACE (URAIAN 1–5) + CLOZE INPUTS + SELF-GRADING RUBRIC
+       ========================================================================= */
+    function getEssayRubricPct(q) {
+      const checks = state.rubricChecks[q.id] || {};
+      const count = q.rubric.filter((_, i) => !!checks[i]).length;
+      return Math.round((count / q.rubric.length) * 100);
+    }
+
+    function fillNextCloze(word) {
+      SoundFX.click();
+      const emptyIdx = state.clozeValues.findIndex(v => !v || v.trim() === '');
+      const targetIdx = emptyIdx !== -1 ? emptyIdx : 4;
+      state.clozeValues[targetIdx] = word;
+      syncClozeToEssayText();
+      saveState();
+      renderCurrentQuestion();
+      updateTopbarProgress();
+      renderMapGrid();
+    }
+
+    function syncClozeToEssayText() {
+      const formatted = state.clozeValues.map((v, i) => `(${i + 1}) ${v || '...'}`).join('  |  ');
+      if (state.clozeValues.some(v => v && v.trim().length > 0)) {
+        state.essayTexts[45] = formatted;
+      }
+    }
+
+    function autoGradeCloze45() {
+      const q = QUESTIONS.find(item => item.id === 45);
+      if (!q || !q.clozeAnswers) return;
+      SoundFX.click();
+      if (!state.rubricChecks[45]) state.rubricChecks[45] = {};
+      let correctCount = 0;
+      q.clozeAnswers.forEach((ans, i) => {
+        const val = (state.clozeValues[i] || '').trim().toLowerCase();
+        const ok = val === ans.toLowerCase();
+        state.rubricChecks[45][i] = ok;
+        if (ok) correctCount++;
+      });
+      state.rubricRevealed[45] = true;
+      saveState();
+      renderCurrentQuestion();
+      renderMapGrid();
+      showToast(`✅ Auto-cek Uraian 5: ${correctCount}/5 kata tepat!`);
+    }
+
+    function renderEssayWorkspace(q, ansArea, expBox) {
+      const canShowKey = state.mode === 'training' || state.isReviewMode;
+      const revealed = state.isReviewMode || !!state.rubricRevealed[q.id];
+      const checks = state.rubricChecks[q.id] || {};
+      const checkedCount = q.rubric.filter((_, i) => !!checks[i]).length;
+      const pct = Math.round((checkedCount / q.rubric.length) * 100);
+
+      let html = '<div class="stack-md" style="margin-top:16px;">';
+
+      if (q.isClozeVerb) {
+        html += `
+          <div>
+            <div class="font-mono" style="font-size:0.72rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">
+              ✍️ ISIAN KATA KERJA (1) – (5):
+            </div>
+            <div class="cloze-inputs-grid">
+              ${[0, 1, 2, 3, 4].map(i => `
+                <div class="cloze-field-wrap">
+                  <span>(${i + 1})</span>
+                  <input type="text" id="clozeInput-${i}" value="${(state.clozeValues[i] || '').replace(/"/g, '&quot;')}"
+                         placeholder="verb ${i + 1}..." oninput="onClozeInput(${i}, this.value)" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const savedVal = state.essayTexts[q.id] || '';
+        html += `
+          <div>
+            <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:800; color:var(--text-muted); margin-bottom:6px;">
+              <label for="essayBox-${q.id}">✍️ KETIK JAWABAN BAHASA INGGRISMU:</label>
+              <span id="essayChars-${q.id}">${savedVal.length} KARAKTER</span>
+            </div>
+            <textarea id="essayBox-${q.id}" class="essay-textarea text-option"
+                      placeholder="Write your answer clearly in English here before checking the model answer & rubric...">${savedVal}</textarea>
+          </div>
+        `;
+      }
+
+      html += `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            ${canShowKey ? `
+              <button type="button" class="btn btn-sm btn-amber" onclick="toggleEssayRubric(${q.id})">
+                <span>📋</span>
+                <span>${revealed ? 'SEMBUNYIKAN KUNCI & RUBRIK' : 'LIHAT KUNCI & RUBRIK PENILAIAN'}</span>
+              </button>
+              ${q.isClozeVerb ? `
+                <button type="button" class="btn btn-sm btn-mint" onclick="autoGradeCloze45()">
+                  <span>⚡ CEK OTOMATIS (1–5)</span>
+                </button>
+              ` : ''}
+            ` : `
+              <div class="badge-chip" style="padding:8px 12px; color:var(--text-muted);">
+                🔒 BOSS BATTLE: KUNCI &amp; RUBRIK TERBUKA SETELAH SUBMIT
+              </div>
+            `}
+          </div>
+          ${revealed ? `
+            <span class="badge-chip" style="background-color:var(--accent-mint-soft);">
+              SKOR RUBRIK: ${pct}% (${checkedCount}/${q.rubric.length})
+            </span>
+          ` : ''}
+        </div>
+      </div>`;
+
+      ansArea.innerHTML = html;
+
+      if (!q.isClozeVerb) {
+        const ta = document.getElementById(`essayBox-${q.id}`);
+        if (ta) {
+          ta.addEventListener('input', e => {
+            state.essayTexts[q.id] = e.target.value;
+            const ch = document.getElementById(`essayChars-${q.id}`);
+            if (ch) ch.textContent = `${e.target.value.length} KARAKTER`;
+            updateTopbarProgress();
+            renderMapGrid();
+            saveState();
+          });
+        }
+      }
+
+      if (revealed) {
+        expBox.classList.remove('hidden');
+        expBox.innerHTML = `
+          <div class="stack-md">
+            <div>
+              <span class="sticker" style="background-color:var(--accent-cyan-soft); color:var(--text-main);">📘 MODEL ANSWER (KUNCI IDEAL)</span>
+              <div class="text-explain" style="margin-top:10px; padding:12px 14px; border:2px solid var(--border-main); border-radius:5px; background-color:var(--bg-card); white-space:pre-line;">${q.modelAnswer}</div>
+            </div>
+
+            <div class="stack-md" style="gap:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span class="font-mono" style="font-size:0.74rem; font-weight:800; text-transform:uppercase;">✅ RUBRIK PENILAIAN MANDIRI (CENTANG POIN YANG TERPENUHI):</span>
+                <span class="font-mono" style="font-size:0.78rem; font-weight:800; color:var(--accent-mint);">${pct} / 100</span>
+              </div>
+              ${q.rubric.map((pt, rIdx) => {
+                const isChecked = !!checks[rIdx];
+                return `
+                  <label class="rubric-item${isChecked ? ' checked' : ''}">
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRubricPoint(${q.id}, ${rIdx}, this.checked)" />
+                    <span class="text-explain" style="font-weight:500;">${pt}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        expBox.classList.add('hidden');
+        expBox.innerHTML = '';
+      }
+    }
+
+    function onClozeInput(idx, val) {
+      state.clozeValues[idx] = val;
+      syncClozeToEssayText();
+      updateTopbarProgress();
+      renderMapGrid();
+      saveState();
+    }
+
+    function toggleEssayRubric(qId) {
+      SoundFX.click();
+      state.rubricRevealed[qId] = !state.rubricRevealed[qId];
+      saveState();
+      renderCurrentQuestion();
+      renderMapGrid();
+    }
+
+    function toggleRubricPoint(qId, idx, checked) {
+      SoundFX.click();
+      if (!state.rubricChecks[qId]) state.rubricChecks[qId] = {};
+      state.rubricChecks[qId][idx] = checked;
+      saveState();
+      renderCurrentQuestion();
+      renderMapGrid();
+    }
+
+    /* =========================================================================
+       13. NAVIGATION, RAGU-RAGU FLAG & QUESTION MAP DRAWER
+       ========================================================================= */
+    function toggleFlagCurrent() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      SoundFX.click();
+      state.flags[q.id] = !state.flags[q.id];
+      saveState();
+      renderCurrentQuestion();
+      renderMapGrid();
+    }
+
+    function stepQuestion(delta) {
+      const next = state.currentIdx + delta;
+      if (next >= 0 && next < state.activeIds.length) {
+        SoundFX.click();
+        state.currentIdx = next;
+        saveState();
+        renderCurrentQuestion();
+        renderMapGrid();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToIndex(idx) {
+      SoundFX.click();
+      state.currentIdx = idx;
+      saveState();
+      renderCurrentQuestion();
+      renderMapGrid();
+      closeMapDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMapDrawer() {
+      SoundFX.click();
+      renderMapGrid();
+      document.getElementById('mapBackdrop').classList.remove('hidden');
+      requestAnimationFrame(() => document.getElementById('mapDrawer').classList.add('open'));
+    }
+
+    function closeMapDrawer() {
+      document.getElementById('mapDrawer').classList.remove('open');
+      setTimeout(() => document.getElementById('mapBackdrop').classList.add('hidden'), 210);
+    }
+
+    function renderMapGrid() {
+      const wrap = document.getElementById('mapScrollBody');
+      const items = state.activeIds.map((id, idx) => ({ q: QUESTIONS.find(x => x.id === id), idx })).filter(x => x.q);
+      const pgItems = items.filter(x => x.q.type === 'pg');
+      const essayItems = items.filter(x => x.q.type === 'essay');
+
+      const buildCell = ({ q, idx }) => {
+        const isCurrent = idx === state.currentIdx;
+        const done = isQuestionAnswered(q);
+        const flagged = !!state.flags[q.id];
+        const showEval = state.isReviewMode || (state.mode === 'training' && done);
+
+        let bg = 'var(--bg-card-alt)';
+        let color = 'var(--text-main)';
+
+        if (flagged && !state.isReviewMode) {
+          bg = 'var(--accent-amber)';
+          color = 'var(--ink-on-accent)';
+        } else if (q.type === 'essay') {
+          if (done || state.rubricRevealed[q.id]) {
+            bg = 'var(--accent-cyan-soft)';
+            color = 'var(--text-main)';
+          }
+        } else if (showEval && done) {
+          if (state.answers[q.id] === q.answer) {
+            bg = 'var(--accent-mint)';
+            color = 'var(--ink-on-accent)';
+          } else {
+            bg = 'var(--accent-rose)';
+            color = 'var(--ink-on-accent)';
+          }
+        } else if (done) {
+          bg = 'var(--accent-cyan)';
+          color = 'var(--ink-on-accent)';
+        }
+
+        const label = q.type === 'essay' ? `U${q.essayNum}` : q.id;
+        return `
+          <button type="button" class="map-cell${isCurrent ? ' current' : ''}"
+                  style="background-color:${bg}; color:${color};"
+                  onclick="jumpToIndex(${idx})">${label}</button>
+        `;
+      };
+
+      let html = '';
+      if (pgItems.length > 0) {
+        html += `
+          <div>
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted); margin-bottom:7px;">
+              PILIHAN GANDA (${pgItems.length} SOAL)
+            </div>
+            <div class="map-grid">${pgItems.map(buildCell).join('')}</div>
+          </div>
+        `;
+      }
+      if (essayItems.length > 0) {
+        html += `
+          <div>
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted); margin-bottom:7px;">
+              URAIAN (${essayItems.length} SOAL)
+            </div>
+            <div class="map-grid">${essayItems.map(buildCell).join('')}</div>
+          </div>
+        `;
+      }
+
+      wrap.innerHTML = html;
+      document.getElementById('mapSubtitle').textContent = `${items.length} SOAL AKTIF`;
+    }
+
+    /* =========================================================================
+       14. CUSTOM MODAL
+       ========================================================================= */
+    function openModal({ emoji, title, body, confirmText, confirmClass, onConfirm }) {
+      document.getElementById('modalEmoji').textContent = emoji || '📋';
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = body;
+      const btn = document.getElementById('modalConfirmBtn');
+      btn.textContent = confirmText || 'LANJUTKAN';
+      btn.className = `btn btn-sm ${confirmClass || 'btn-mint'}`;
+      btn.onclick = () => {
+        closeModal();
+        if (onConfirm) onConfirm();
+      };
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    function confirmFinishArena() {
+      SoundFX.click();
+      if (state.isReviewMode) {
+        openBattleReport();
+        return;
+      }
+
+      const activeQs = state.activeIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const emptyCount = activeQs.filter(q => !isQuestionAnswered(q)).length;
+      const flagCount = activeQs.filter(q => !!state.flags[q.id]).length;
+
+      const msg = (emptyCount > 0 || flagCount > 0)
+        ? `Masih ada <strong>${emptyCount} soal belum dijawab</strong> dan <strong>${flagCount} soal ditandai ragu-ragu</strong>. Yakin ingin mengumpulkan sekarang dan membuka Battle Report?`
+        : 'Semua soal sudah terisi! Siap mengumpulkan jawaban dan melihat peringkat akhirmu di Battle Report?';
+
+      openModal({
+        emoji: '🏁',
+        title: 'Selesaikan Arena?',
+        body: msg,
+        confirmText: 'SELESAI & NILAI',
+        confirmClass: 'btn-mint',
+        onConfirm: () => finishAndShowReport()
+      });
+    }
+
+    /* =========================================================================
+       15. BATTLE REPORT, SCORING (70% PG + 30% URAIAN) & WHATSAPP COPY
+       ========================================================================= */
+    function computeReportStats() {
+      const activeQs = state.activeIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const pgQs = activeQs.filter(q => q.type === 'pg');
+      const essayQs = activeQs.filter(q => q.type === 'essay');
+
+      let pgCorrect = 0;
+      let runStreak = 0;
+      let best = state.maxStreak;
+
+      pgQs.forEach(q => {
+        if (state.answers[q.id] === q.answer) {
+          pgCorrect++;
+          runStreak++;
+          if (runStreak > best) best = runStreak;
+        } else {
+          runStreak = 0;
+        }
+      });
+
+      const pgPct = pgQs.length > 0 ? (pgCorrect / pgQs.length) * 100 : 0;
+      const essayPct = essayQs.length > 0
+        ? Math.round(essayQs.reduce((acc, q) => acc + getEssayRubricPct(q), 0) / essayQs.length)
+        : 0;
+
+      // Proportional combined score (PG 70% + Uraian 30% when both present)
+      let finalScore = 0;
+      if (pgQs.length > 0 && essayQs.length > 0) {
+        finalScore = Math.round(pgPct * 0.7 + essayPct * 0.3);
+      } else if (pgQs.length > 0) {
+        finalScore = Math.round(pgPct);
+      } else {
+        finalScore = essayPct;
+      }
+
+      // Rank Stamp
+      let rank = 'RANK C // NEED TRAINING ARC';
+      let rankColor = 'var(--accent-rose)';
+      let feedback = 'Jangan menyerah! Baca kembali pembahasan soal yang keliru dan ulangi soal salah agar pemahamanmu makin tajam sebelum ASAS.';
+      if (finalScore >= 92) {
+        rank = 'RANK S+ // FLUENT LEGEND';
+        rankColor = 'var(--accent-mint)';
+        feedback = 'Luar biasa! Pemahaman Report, Recount, Narrative Text, sinonim, dan uraian Bahasa Inggrismu sudah siap mencetak nilai tertinggi di ASAS!';
+      } else if (finalScore >= 82) {
+        rank = 'RANK S // ENGLISH ACE';
+        rankColor = 'var(--accent-mint)';
+        feedback = 'Mantap banget! Hampir seluruh indikator kisi-kisi sudah dikuasai. Tinggal poles sedikit detail pada teks dan rubrik uraian untuk tembus Rank S+!';
+      } else if (finalScore >= 72) {
+        rank = 'RANK A // SHARP READER';
+        rankColor = 'var(--accent-cyan)';
+        feedback = 'Bagus! Kemampuan membacamu sudah tajam. Tinjau soal yang terlewat dan pastikan semua rubrik uraian sudah dicentang ya.';
+      } else if (finalScore >= 60) {
+        rank = 'RANK B // RISING CHALLENGER';
+        rankColor = 'var(--accent-amber)';
+        feedback = 'Progres yang baik! Fokus pelajari kembali kosakata (synonym) serta struktur teks yang masih kurang lewat tombol "Ulangi Soal yang Salah".';
+      }
+
+      // Per-Topic Mastery (Report, Recount, Narrative, Uraian)
+      const topicGroups = [
+        { key: 'report', label: 'Report Text (Historical Places)', qs: pgQs.filter(q => q.topic === 'report'), isEssay: false },
+        { key: 'recount', label: 'Recount Text (Travel & Experience)', qs: pgQs.filter(q => q.topic === 'recount'), isEssay: false },
+        { key: 'narrative', label: 'Narrative Text (Legend & Fable)', qs: pgQs.filter(q => q.topic === 'narrative'), isEssay: false },
+        { key: 'essay', label: 'Soal Uraian (Self-Grading Rubric)', qs: essayQs, isEssay: true }
+      ].filter(g => g.qs.length > 0).map(g => {
+        if (g.isEssay) {
+          return {
+            label: g.label,
+            detail: `${g.qs.length} Soal Uraian`,
+            pct: essayPct
+          };
+        }
+        const right = g.qs.filter(q => state.answers[q.id] === q.answer).length;
+        return {
+          label: g.label,
+          detail: `${right}/${g.qs.length} PG Benar`,
+          pct: Math.round((right / g.qs.length) * 100)
+        };
+      });
+
+      const wrongPGs = pgQs.filter(q => state.answers[q.id] !== q.answer);
+
+      return {
+        finalScore,
+        pgCorrect,
+        pgTotal: pgQs.length,
+        essayTotal: essayQs.length,
+        essayPct,
+        maxStreak: best,
+        rank,
+        rankColor,
+        feedback,
+        topicGroups,
+        wrongPGs
+      };
+    }
+
+    function finishAndShowReport() {
+      stopTimer();
+      state.finished = true;
+      state.isReviewMode = true;
+
+      // Auto-grade Q45 if user filled cloze inputs during Boss Battle
+      if (state.activeIds.includes(45) && state.clozeValues.some(v => v && v.trim().length > 0)) {
+        const q45 = QUESTIONS.find(x => x.id === 45);
+        if (q45 && !state.rubricChecks[45]) {
+          state.rubricChecks[45] = {};
+          q45.clozeAnswers.forEach((ans, i) => {
+            state.rubricChecks[45][i] = (state.clozeValues[i] || '').trim().toLowerCase() === ans;
+          });
+        }
+      }
+
+      saveState();
+      SoundFX.victory();
+      openBattleReport();
+    }
+
+    function openBattleReport() {
+      const r = computeReportStats();
+      state.maxStreak = r.maxStreak;
+
+      const displayName = state.studentName || 'Challenger';
+      document.getElementById('repStudentChip').textContent = `CHALLENGER: ${displayName.toUpperCase()}`;
+
+      const rankEl = document.getElementById('repRankTitle');
+      rankEl.textContent = r.rank;
+      rankEl.style.color = r.rankColor;
+      document.getElementById('repFeedbackText').textContent = r.feedback;
+      document.getElementById('repFinalScore').textContent = r.finalScore;
+
+      document.getElementById('repPgStat').textContent = r.pgTotal > 0 ? `${r.pgCorrect}/${r.pgTotal}` : '—';
+      document.getElementById('repEssayStat').textContent = r.essayTotal > 0 ? `${r.essayPct}%` : '—';
+      document.getElementById('repStreakStat').textContent = `x${r.maxStreak}`;
+      document.getElementById('repModeStat').textContent = state.mode === 'boss' ? 'BOSS BATTLE' : 'TRAINING';
+
+      // Per-Topic Mastery Bars
+      document.getElementById('topicMasteryBars').innerHTML = r.topicGroups.map(g => {
+        let color = 'var(--accent-mint)';
+        if (g.pct < 60) color = 'var(--accent-rose)';
+        else if (g.pct < 80) color = 'var(--accent-amber)';
+
+        return `
+          <div class="mastery-row">
+            <div class="mastery-head">
+              <span>${g.label}</span>
+              <span style="color:var(--text-muted);">${g.detail} &bull; <strong style="color:var(--text-main);">${g.pct}%</strong></span>
+            </div>
+            <div class="mastery-bar-track">
+              <div class="mastery-bar-fill" style="width:${g.pct}%; background-color:${color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Retry Wrong Button visibility
+      document.getElementById('retryWrongBtn').classList.toggle('hidden', r.wrongPGs.length === 0);
+
+      // Missed Questions & Essay Rubric Reminder
+      let evalHtml = '';
+      if (r.essayTotal > 0) {
+        const firstEssayIdx = state.activeIds.findIndex(id => id >= 41);
+        evalHtml += `
+          <div class="missed-item" style="background-color:var(--accent-cyan-soft); border-color:var(--accent-cyan);">
+            <div style="font-size:0.84rem;">
+              <strong>📝 Penilaian Mandiri Uraian (U1–U5):</strong> Skor rubrik uraian saat ini <strong>${r.essayPct}%</strong>. Pastikan kamu membuka kunci jawaban dan mencentang poin rubrik di soal uraian agar nilai akhirmu akurat!
+            </div>
+            ${firstEssayIdx !== -1 ? `<button class="btn btn-sm btn-cyan" onclick="reviewFromReport(${firstEssayIdx})">NILAI URAIAN →</button>` : ''}
+          </div>
+        `;
+      }
+
+      if (r.wrongPGs.length === 0 && r.pgTotal > 0) {
+        evalHtml += `
+          <div class="missed-item" style="background-color:var(--accent-mint-soft); border-color:var(--accent-mint);">
+            <strong class="font-mono" style="font-size:0.82rem;">🏆 PERFECT CLEAR! Semua soal Pilihan Ganda pada sesi ini berhasil dijawab benar!</strong>
+          </div>
+        `;
+      } else {
+        const letters = ['A', 'B', 'C', 'D'];
+        evalHtml += r.wrongPGs.map(q => {
+          const u = state.answers[q.id];
+          const uText = typeof u === 'number' ? letters[u] : 'KOSONG';
+          const idx = state.activeIds.indexOf(q.id);
+          return `
+            <div class="missed-item">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <span class="badge-chip" style="background-color:var(--accent-rose-soft);">NO. ${q.id}</span>
+                  <span class="font-mono" style="font-size:0.74rem; font-weight:800;">${q.topicLabel.toUpperCase()} • ${q.solo}</span>
+                </div>
+                <div class="font-mono" style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">
+                  Pilihanmu: <strong style="color:var(--accent-rose);">${uText}</strong> &nbsp;|&nbsp; Kunci: <strong style="color:var(--accent-mint);">${letters[q.answer]}</strong>
+                </div>
+              </div>
+              <button class="btn btn-sm" onclick="reviewFromReport(${idx})">LIHAT PEMBAHASAN →</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('missedQuestionsList').innerHTML = evalHtml;
+      switchView('report');
+    }
+
+    function reviewFromReport(idx) {
+      SoundFX.click();
+      state.isReviewMode = true;
+      state.currentIdx = idx;
+      enterArenaView();
+    }
+
+    function startRetryWrongSession() {
+      const r = computeReportStats();
+      if (r.wrongPGs.length === 0) return;
+      SoundFX.click();
+      stopTimer();
+
+      const wrongIds = r.wrongPGs.map(q => q.id);
+      state.mode = 'training';
+      state.isReviewMode = false;
+      state.isRetryWrong = true;
+      state.finished = false;
+      state.activeIds = wrongIds;
+      state.currentIdx = 0;
+      state.streak = 0;
+      wrongIds.forEach(id => {
+        delete state.answers[id];
+        delete state.flags[id];
+      });
+
+      saveState();
+      enterArenaView();
+      showToast(`🎯 Rematch dimulai! ${wrongIds.length} soal salah siap ditaklukkan!`);
+    }
+
+    function copyReportToWhatsApp() {
+      SoundFX.click();
+      const r = computeReportStats();
+      const name = state.studentName || 'Challenger';
+      const modeName = state.mode === 'boss' ? 'Boss Battle (90m)' : 'Training Arc';
+      const lines = r.topicGroups.map(g => `• ${g.label}: ${g.pct}% (${g.detail})`).join('\n');
+
+      const summary = [
+        `📘 *BATTLE REPORT — ASAS BAHASA INGGRIS IX (2026/2027)*`,
+        `👤 Nama: *${name}*`,
+        `🎮 Mode: ${modeName}`,
+        `🏆 Peringkat: *${r.rank}*`,
+        `⭐ Skor Akhir: *${r.finalScore}/100*`,
+        `✅ PG Benar: ${r.pgTotal > 0 ? `${r.pgCorrect}/${r.pgTotal}` : '-'} | 📝 Uraian: ${r.essayTotal > 0 ? `${r.essayPct}%` : '-'}`,
+        `🔥 Max Streak: x${r.maxStreak}`,
+        ``,
+        `*Penguasaan Materi:*`,
+        lines,
+        ``,
+        `Yuk latihan bareng di *ASAS B. Inggris IX // Eye-Care Arena*! 🚀`
+      ].join('\n');
+
+      let ok = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+
+      if (ok) {
+        showToast('📲 Tersalin! Siap paste ke grup WhatsApp!');
+      } else {
+        showToast('⚠️ Gagal menyalin otomatis, coba ulangi.');
+      }
+    }
+
+    /* =========================================================================
+       16. KEYBOARD SHORTCUTS (A–D / 1–4 & LEFT / RIGHT ARROWS)
+       ========================================================================= */
+    window.addEventListener('keydown', e => {
+      if (state.view !== 'quiz') return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepQuestion(-1);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepQuestion(1);
+        return;
+      }
+
+      const q = getCurrentQuestion();
+      if (!q || q.type !== 'pg') return;
+
+      const keyMap = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+      const k = e.key.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(keyMap, k)) {
+        e.preventDefault();
+        selectPGOption(q, keyMap[k]);
+      }
+    });
+
+    /* =========================================================================
+       17. INITIALIZATION ON PAGE LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = loadSaved();
+      if (saved) {
+        state.theme = saved.theme === 'paper' ? 'paper' : 'night';
+        state.fontScale = ['sm', 'md', 'lg'].includes(saved.fontScale) ? saved.fontScale : 'md';
+        state.soundOn = typeof saved.soundOn === 'boolean' ? saved.soundOn : true;
+        state.studentName = saved.studentName || '';
+        state.selectedFilter = saved.selectedFilter || 'all';
+        state.mode = saved.mode === 'boss' ? 'boss' : 'training';
+      }
+
+      SoundFX.enabled = state.soundOn;
+      document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+
+      const nameEl = document.getElementById('studentNameInput');
+      nameEl.value = state.studentName;
+      nameEl.addEventListener('input', e => {
+        state.studentName = e.target.value.trim();
+        saveState();
+      });
+
+      applyTheme(state.theme);
+      setFontScale(state.fontScale);
+      renderTopicFilters();
+      selectLobbyMode(state.mode);
+      refreshResumeBar();
+      switchView('lobby');
+    });
+  </script>
+</body>
+</html>
+```
