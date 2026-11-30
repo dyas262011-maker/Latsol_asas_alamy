@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="night" data-scale="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSAS IPA IX // MANGA BRUTALIST ARENA (EYE-CARE EDITION)</title>
+  <meta name="description" content="Latihan Soal Prediksi PSAS Ganjil IPA Kelas IX SMPIT ’Alamy Subang 2026/2027 — 35 PG &amp; 5 Uraian, desain Manga Brutalist ramah mata." />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono & Amiri (Harakaat Jernih) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. EYE-CARE DESIGN TOKENS (LOW-GLARE MANGA BRUTALIST)
+          - Bebas #000000 pekat & bebas #FFFFFF silau di seluruh elemen.
+          - Tersinkron dengan portal melalui localStorage `asas_portal_theme`.
+       ========================================================================= */
+    :root,
+    [data-theme="night"] {
+      --bg-page: #171920;
+      --bg-card: #21242E;
+      --bg-elevated: #2A2E3B;
+      --bg-arabic: #1C1F29;
+      --bg-input: #1A1D26;
+      --text-main: #E9EDF5;
+      --text-muted: #A5AFC4;
+      --border-main: #3B4254;
+      --shadow-hard: #0D0F14;
+      --ink-on-accent: #171920;
+
+      /* Soft Pastel-Phosphor Accents */
+      --ac-sage: #B6DE6A;
+      --ac-sage-soft: rgba(182, 222, 106, 0.16);
+      --ac-cyan: #76D4D8;
+      --ac-cyan-soft: rgba(118, 212, 216, 0.16);
+      --ac-rose: #E87B9C;
+      --ac-rose-soft: rgba(232, 123, 156, 0.16);
+      --ac-amber: #EAC06E;
+      --ac-amber-soft: rgba(234, 192, 110, 0.17);
+
+      --halftone-dot: rgba(233, 237, 245, 0.045);
+      --speedline-tint: rgba(182, 222, 106, 0.05);
+      --overlay-bg: rgba(13, 15, 20, 0.76);
+      --highlight-underline: #EAC06E;
+    }
+
+    [data-theme="paper"] {
+      --bg-page: #F2EDE2;
+      --bg-card: #FAF7F0;
+      --bg-elevated: #EFE9DC;
+      --bg-arabic: #F5EFE3;
+      --bg-input: #FBF9F4;
+      --text-main: #232630;
+      --text-muted: #5A6070;
+      --border-main: #232630;
+      --shadow-hard: #232630;
+      --ink-on-accent: #FAF7F0;
+
+      /* Risograph Muted Accents */
+      --ac-sage: #5D8A3A;
+      --ac-sage-soft: rgba(93, 138, 58, 0.15);
+      --ac-cyan: #1F8A8C;
+      --ac-cyan-soft: rgba(31, 138, 140, 0.14);
+      --ac-rose: #C95B48;
+      --ac-rose-soft: rgba(201, 91, 72, 0.15);
+      --ac-amber: #C98A2C;
+      --ac-amber-soft: rgba(201, 138, 44, 0.16);
+
+      --halftone-dot: rgba(35, 38, 48, 0.055);
+      --speedline-tint: rgba(35, 38, 48, 0.04);
+      --overlay-bg: rgba(35, 38, 48, 0.56);
+      --highlight-underline: #C95B48;
+    }
+
+    /* Dynamic Font Scaling (A- / A / A+) untuk teks Latin & Arab sekaligus */
+    [data-scale="sm"] { --font-scale: 0.9; }
+    [data-scale="md"] { --font-scale: 1; }
+    [data-scale="lg"] { --font-scale: 1.15; }
+
+    /* =========================================================================
+       2. RESET, BASE TYPOGRAPHY & HALFTONE TEXTURE
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-image: radial-gradient(var(--halftone-dot) 1.35px, transparent 1.35px);
+      background-size: 16px 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; color: inherit; }
+
+    .font-head {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       3. ARABIC TYPOGRAPHY (CRITICAL — SYAKAL & HARAKAT SUPER JELAS)
+       ========================================================================= */
+    .ar-stem {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: calc(1.45rem * var(--font-scale));
+      line-height: 2.25;
+      letter-spacing: 0;
+      word-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .ar-opt {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: calc(1.3rem * var(--font-scale));
+      line-height: 2.25;
+      letter-spacing: 0;
+      word-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    .ar-inline {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: calc(1.25rem * var(--font-scale));
+      line-height: 2.1;
+      font-weight: 700;
+      display: inline-block;
+      padding: 0 3px;
+    }
+
+    .ar-ul {
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 7px;
+      text-decoration-color: var(--highlight-underline);
+      padding: 0 4px;
+      border-radius: 3px;
+      background-color: var(--ac-amber-soft);
+    }
+
+    .text-q {
+      font-size: calc(1.02rem * var(--font-scale));
+      line-height: 1.68;
+    }
+
+    .text-opt-id {
+      font-size: calc(0.95rem * var(--font-scale));
+      line-height: 1.6;
+    }
+
+    .text-exp {
+      font-size: calc(0.92rem * var(--font-scale));
+      line-height: 1.68;
+    }
+
+    /* =========================================================================
+       4. LAYOUT & MANGA BRUTALIST PRIMITIVES
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 22px; }
+    }
+
+    .main-wrap {
+      padding-top: 22px;
+      padding-bottom: 52px;
+    }
+
+    .stack-lg { display: flex; flex-direction: column; gap: 20px; }
+    .stack-md { display: flex; flex-direction: column; gap: 14px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 740px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .grid-lobby-cfg {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .grid-lobby-cfg { grid-template-columns: 5fr 7fr; }
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 2.5px solid var(--border-main);
+      box-shadow: 5px 5px 0 var(--shadow-hard);
+      border-radius: 8px;
+      padding: 18px;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    @media (min-width: 640px) {
+      .panel { padding: 24px; }
+    }
+
+    .speedlines {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .speedlines::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: repeating-conic-gradient(
+        from 12deg at 92% 14%,
+        var(--speedline-tint) 0deg 2.2deg,
+        transparent 2.2deg 11deg
+      );
+      z-index: 0;
+    }
+
+    .speedlines > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Tilted Manga Sticker */
+    .sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+      border-radius: 5px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      transform: rotate(-1.4deg);
+      line-height: 1.2;
+    }
+
+    .sticker.tilt-r { transform: rotate(1.4deg); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-elevated);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    /* Tactile Brutalist Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.16s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--shadow-hard);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--shadow-hard);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.7rem;
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+    }
+
+    .btn-lg {
+      padding: 14px 20px;
+      font-size: 0.88rem;
+    }
+
+    .btn-sage { background-color: var(--ac-sage); color: var(--ink-on-accent); }
+    .btn-cyan { background-color: var(--ac-cyan); color: var(--ink-on-accent); }
+    .btn-rose { background-color: var(--ac-rose); color: var(--ink-on-accent); }
+    .btn-amber { background-color: var(--ac-amber); color: var(--ink-on-accent); }
+
+    /* =========================================================================
+       5. STICKY TOPBAR
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background-color: var(--bg-card);
+      border-bottom: 3px solid var(--border-main);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .scale-group {
+      display: inline-flex;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--bg-elevated);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+    }
+
+    .scale-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+
+    .scale-btn + .scale-btn {
+      border-left: 2px solid var(--border-main);
+    }
+
+    .scale-btn.active {
+      background-color: var(--ac-sage);
+      color: var(--ink-on-accent);
+    }
+
+    .hide-xs { display: none; }
+    @media (min-width: 580px) { .hide-xs { display: inline; } }
+
+    .hide-md { display: none; }
+    @media (min-width: 820px) { .hide-md { display: inline; } }
+
+    /* =========================================================================
+       6. LOBBY COMPONENTS
+       ========================================================================= */
+    .hero-title {
+      font-size: clamp(1.75rem, 4.5vw, 2.85rem);
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin: 12px 0 8px;
+    }
+
+    .hero-tag-hl {
+      display: inline-block;
+      padding: 1px 10px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--ac-sage-soft);
+      color: var(--ac-sage);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 13px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .input-field:focus { border-color: var(--ac-cyan); }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mini-stat {
+      padding: 10px 6px;
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-elevated);
+      text-align: center;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 540px) {
+      .filter-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .filter-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      text-align: left;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-elevated);
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .filter-pill:hover { transform: translate(-1px, -1px); }
+
+    .filter-pill.selected {
+      background-color: var(--ac-cyan-soft);
+      border-color: var(--ac-cyan);
+    }
+
+    .mode-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mode-card.pick-training {
+      border-color: var(--ac-sage);
+      box-shadow: 5px 5px 0 var(--ac-sage);
+    }
+
+    .mode-card.pick-boss {
+      border-color: var(--ac-rose);
+      box-shadow: 5px 5px 0 var(--ac-rose);
+    }
+
+    .resume-banner {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 2.5px solid var(--ac-cyan);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       7. QUIZ ARENA COMPONENTS
+       ========================================================================= */
+    .arena-status-bar {
+      background-color: var(--bg-card);
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .arena-status-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prog-track {
+      height: 11px;
+      width: 100%;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      background-color: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--ac-sage);
+      transition: width 0.3s ease;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-elevated);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    /* Arabic Passage & Sentence Box */
+    .arabic-box {
+      padding: 18px 20px;
+      border: 2.5px solid var(--border-main);
+      border-right: 6px solid var(--ac-cyan);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-arabic);
+      text-align: right;
+    }
+
+    .qiraah-box {
+      padding: 18px 20px;
+      border: 2.5px solid var(--border-main);
+      border-right: 6px solid var(--ac-sage);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-arabic);
+    }
+
+    /* Word Chips for PG 35 (Scrambled Arabic Words) */
+    .word-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 14px;
+      border: 2.5px dashed var(--border-main);
+      border-radius: 7px;
+      background-color: var(--bg-arabic);
+      direction: rtl;
+    }
+
+    .word-chip-ar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-card);
+    }
+
+    .word-chip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      background-color: var(--ac-amber);
+      color: var(--ink-on-accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    /* Option Buttons */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      border-color: var(--ac-cyan);
+      box-shadow: 5px 5px 0 var(--ac-cyan);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--shadow-hard);
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-btn.selected {
+      background-color: var(--ac-cyan-soft);
+      border-color: var(--ac-cyan);
+    }
+
+    .opt-btn.correct {
+      background-color: var(--ac-sage-soft);
+      border-color: var(--ac-sage);
+    }
+
+    .opt-btn.wrong {
+      background-color: var(--ac-rose-soft);
+      border-color: var(--ac-rose);
+    }
+
+    .opt-key {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-card);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .opt-btn.selected .opt-key { background-color: var(--ac-cyan); color: var(--ink-on-accent); }
+    .opt-btn.correct .opt-key { background-color: var(--ac-sage); color: var(--ink-on-accent); }
+    .opt-btn.wrong .opt-key { background-color: var(--ac-rose); color: var(--ink-on-accent); }
+
+    .opt-tag {
+      margin-left: auto;
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
+    }
+
+    /* Essay & Tasrif Table */
+    .essay-textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 14px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 7px;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      resize: vertical;
+      outline: none;
+    }
+
+    .essay-textarea:focus { border-color: var(--ac-cyan); }
+
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rubric-item.checked {
+      background-color: var(--ac-sage-soft);
+      border-color: var(--ac-sage);
+    }
+
+    .rubric-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--ac-sage);
+    }
+
+    /* Interactive 3x5 Tasrif Lughawi Table (Horizontal Scroll on Mobile) */
+    .tasrif-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 2.5px solid var(--border-main);
+      border-radius: 7px;
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      background-color: var(--bg-arabic);
+    }
+
+    .tasrif-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      direction: rtl;
+    }
+
+    .tasrif-table th,
+    .tasrif-table td {
+      border: 2px solid var(--border-main);
+      padding: 10px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .tasrif-table thead th {
+      background-color: var(--ac-amber-soft);
+      color: var(--text-main);
+    }
+
+    .tasrif-row-head {
+      background-color: var(--bg-elevated);
+      min-width: 115px;
+    }
+
+    .tasrif-input {
+      width: 100%;
+      min-width: 98px;
+      padding: 6px 8px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: calc(1.25rem * var(--font-scale));
+      line-height: 1.9;
+      text-align: center;
+      direction: rtl;
+      outline: none;
+    }
+
+    .tasrif-input:focus { border-color: var(--ac-cyan); }
+
+    .tasrif-reveal-btn {
+      margin-top: 5px;
+      padding: 3px 7px;
+      border: 1.5px solid var(--border-main);
+      border-radius: 4px;
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 800;
+      cursor: pointer;
+      direction: ltr;
+    }
+
+    .tasrif-answer-pill {
+      margin-top: 6px;
+      padding: 3px 8px;
+      border: 2px solid var(--ac-sage);
+      border-radius: 5px;
+      background-color: var(--ac-sage-soft);
+      color: var(--text-main);
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: calc(1.25rem * var(--font-scale));
+      line-height: 2;
+      font-weight: 700;
+      direction: rtl;
+    }
+
+    /* =========================================================================
+       8. BATTLE REPORT, CHEAT SHEET MODAL & MAP DRAWER
+       ========================================================================= */
+    .report-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .report-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .score-stamp {
+      padding: 18px 26px;
+      border: 3px solid var(--border-main);
+      box-shadow: 5px 5px 0 var(--shadow-hard);
+      border-radius: 8px;
+      background-color: var(--ac-amber-soft);
+      text-align: center;
+      min-width: 175px;
+    }
+
+    .report-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .report-stats { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .report-stat-box {
+      padding: 13px 14px;
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-elevated);
+    }
+
+    .mastery-bar-track {
+      height: 15px;
+      width: 100%;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      background-color: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .mastery-bar-fill {
+      height: 100%;
+      transition: width 0.45s ease;
+    }
+
+    /* Drawer Peta Soal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background-color: var(--overlay-bg);
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 56;
+      width: 92%;
+      max-width: 420px;
+      background-color: var(--bg-card);
+      border-left: 3px solid var(--border-main);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+
+    .drawer-panel.open { transform: translateX(0); }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .map-cell {
+      height: 39px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .map-cell.current {
+      outline: 3px solid var(--ac-amber);
+      outline-offset: 2px;
+    }
+
+    /* Modal (Confirm + Rumus Kilat Cheat Sheet) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background-color: var(--overlay-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .cheat-modal-box {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cheat-scroll {
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--border-main);
+      font-size: 0.84rem;
+    }
+
+    .cheat-table th,
+    .cheat-table td {
+      border: 1.5px solid var(--border-main);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .cheat-table th {
+      background-color: var(--bg-elevated);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ac-cyan);
+    }
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .month-card {
+      padding: 8px 10px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-arabic);
+      text-align: center;
+    }
+
+    /* SFX Balloon & Toasts */
+    .sfx-layer {
+      position: fixed;
+      top: 74px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+    }
+
+    .sfx-pop {
+      padding: 7px 18px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.18rem;
+      text-transform: uppercase;
+      animation: sfxBurst 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .toast-layer {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 75;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      padding: 11px 14px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      animation: gentleIn 0.22s ease forwards;
+    }
+
+    @keyframes gentleIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sfxBurst {
+      0% { opacity: 0; transform: scale(0.75) rotate(-6deg) translateY(10px); }
+      26% { opacity: 1; transform: scale(1.06) rotate(-2deg) translateY(0); }
+      72% { opacity: 1; transform: scale(1) rotate(-2.5deg) translateY(-4px); }
+      100% { opacity: 0; transform: scale(1.02) rotate(-1deg) translateY(-16px); }
+    }
+
+    .anim-in { animation: gentleIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-page); }
+    ::-webkit-scrollbar-thumb { background: var(--border-main); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- OVERLAY BALON SFX KOMIK -->
+  <div id="sfxLayer" class="sfx-layer" aria-live="polite"></div>
+
+  <!-- TOAST LAYER -->
+  <div id="toastLayer" class="toast-layer" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       STICKY TOPBAR
+       ========================================================================= -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <!-- Kiri: Kembali ke Portal + Lobby -->
+        <div class="topbar-left">
+          <a href="https://latsolasas.vercel.app/" target="_blank" rel="noopener" class="btn btn-sm btn-amber" onclick="SoundFX.click()" title="Kembali ke Portal Mapel">
+            ← PORTAL
+          </a>
+          <button id="topLobbyBtn" class="btn btn-sm hidden" onclick="goBackLobby()" title="Kembali ke Lobby IPA">
+            ◈ LOBBY
+          </button>
+          <div class="hide-md">
+            <div class="font-head" style="font-size:0.88rem; line-height:1.1;">IPA IX</div>
+            <div class="font-mono" style="font-size:0.62rem; font-weight:700; color:var(--text-muted);">PSAS GANJIL 2026/2027</div>
+          </div>
+        </div>
+
+        <!-- Kanan: Rumus Kilat, Font Scale, Theme, Sound, Peta Soal -->
+        <div class="topbar-right">
+          <!-- Tombol Rumus Kilat (Aktif di Lobby & Training Arc; terkunci di Boss Battle) -->
+          <button id="cheatBtn" class="btn btn-sm btn-cyan" onclick="openCheatSheet()" title="Buka Rumus Kilat IPA">
+            <span>📘</span>
+            <span class="hide-xs">RUMUS KILAT</span>
+          </button>
+
+          <!-- Font Size Stepper (A- / A / A+) -->
+          <div class="scale-group" role="group" aria-label="Ukuran Teks">
+            <button id="scale-sm" class="scale-btn" onclick="setFontScale('sm')" title="Teks Kecil">A-</button>
+            <button id="scale-md" class="scale-btn" onclick="setFontScale('md')" title="Teks Normal">A</button>
+            <button id="scale-lg" class="scale-btn" onclick="setFontScale('lg')" title="Teks Besar">A+</button>
+          </div>
+
+          <!-- Theme Toggle (Sync dengan `asas_portal_theme`) -->
+          <button id="themeBtn" class="btn btn-sm" onclick="toggleTheme()" title="Ganti Tema Ramah Mata">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel" class="hide-md">NIGHT INK</span>
+          </button>
+
+          <!-- Sound Toggle -->
+          <button id="soundBtn" class="btn btn-sm" onclick="toggleSound()" title="Suara Arcade Lembut" aria-label="Toggle Suara">
+            <span id="soundIcon">🔊</span>
+          </button>
+
+          <!-- Question Map Drawer Button (Muncul di Arena) -->
+          <button id="topMapBtn" class="btn btn-sm btn-sage hidden" onclick="openMapDrawer()" title="Buka Peta Soal 1–40">
+            <span>🗺️</span>
+            <span class="hide-xs">PETA</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       KONTEN UTAMA
+       ========================================================================= -->
+  <main class="container main-wrap">
+
+    <!-- =======================================================================
+         VIEW 1: LOBBY / START SCREEN
+         ======================================================================= -->
+    <section id="lobbyView" class="stack-lg anim-in">
+      <!-- HERO BANNER -->
+      <div class="panel speedlines">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="sticker" style="background-color:var(--ac-sage-soft); color:var(--ac-sage);">★ SMPIT 'ALAMY SUBANG • PSAS GANJIL 2026/2027</span>
+          <span class="sticker tilt-r" style="background-color:var(--ac-cyan-soft); color:var(--ac-cyan);">EYE-CARE MANGA EDITION</span>
+        </div>
+
+        <h1 class="font-head hero-title">
+          IPA <span class="hero-tag-hl">IX</span>
+        </h1>
+        <div class="font-mono" style="font-size:0.78rem; font-weight:800; color:var(--ac-amber); margin-bottom:10px;">
+          40 SOAL PREDIKSI SESUAI KISI-KISI (35 PG + 5 URAIAN)
+        </div>
+
+        <p style="font-size:0.92rem; color:var(--text-muted); max-width:660px;">
+          Latih <strong>Tumbuh Kembang &amp; Homeostasis</strong>, <strong>Sistem Reproduksi</strong>, <strong>Saraf &amp; Hormon</strong>, <strong>Pewarisan Sifat</strong>, hingga <strong>Bioteknologi</strong>. Soal mengikuti kisi-kisi, lengkap dengan pembahasan dan rubrik uraian yang nyaman di mata.
+        </p>
+
+        <!-- Resume Banner jika ada progres tersimpan di `asas_barab_ix_2026_v1` -->
+        <div id="resumeBanner" class="resume-banner hidden">
+          <div>
+            <div class="font-mono" style="font-size:0.74rem; font-weight:800; color:var(--ac-cyan);">💾 PROGRES TERSIMPAN DITEMUKAN</div>
+            <div id="resumeText" style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-sm btn-sage" onclick="resumeSavedSession()">▶ LANJUTKAN PROGRES</button>
+            <button class="btn btn-sm btn-rose" onclick="confirmResetProgress()">✕ RESET PROGRES</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFIL SISWA + FILTER BAB -->
+      <div class="grid-lobby-cfg">
+        <div class="panel stack-md">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 class="font-head" style="font-size:0.95rem; text-transform:uppercase;">01 // PROFIL PELAJAR</h2>
+            <span class="chip">OPSIONAL</span>
+          </div>
+
+          <div>
+            <label for="studentNameInput" class="font-mono" style="display:block; font-size:0.68rem; font-weight:800; color:var(--text-muted); margin-bottom:6px;">
+              NAMA SISWA (UNTUK BATTLE REPORT &amp; WHATSAPP)
+            </label>
+            <input id="studentNameInput" class="input-field" type="text" maxlength="32" placeholder="Contoh: Raka IX-A / Salma..." />
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <div class="font-mono" style="font-size:1.2rem; font-weight:800; color:var(--ac-sage);">35</div>
+              <div class="font-mono" style="font-size:0.62rem; font-weight:700; color:var(--text-muted);">PG (70 PT)</div>
+            </div>
+            <div class="mini-stat">
+              <div class="font-mono" style="font-size:1.2rem; font-weight:800; color:var(--ac-cyan);">05</div>
+              <div class="font-mono" style="font-size:0.62rem; font-weight:700; color:var(--text-muted);">URAIAN (30 PT)</div>
+            </div>
+            <div class="mini-stat">
+              <div class="font-mono" style="font-size:1.2rem; font-weight:800; color:var(--ac-amber);">90m</div>
+              <div class="font-mono" style="font-size:0.62rem; font-weight:700; color:var(--text-muted);">SIMULASI</div>
+            </div>
+          </div>
+
+          <button class="btn btn-sm btn-cyan" style="width:100%;" onclick="openCheatSheet()">
+            📘 BUKA RUMUS KILAT IPA
+          </button>
+        </div>
+
+        <div class="panel stack-md">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 class="font-head" style="font-size:0.95rem; text-transform:uppercase;">02 // PILIH FILTER MATERI</h2>
+            <span id="lobbyCountPill" class="chip" style="background-color:var(--ac-amber-soft);">40 SOAL TERPILIH</span>
+          </div>
+          <div id="filterGrid" class="filter-grid"></div>
+        </div>
+      </div>
+
+      <!-- MODE SELECTOR -->
+      <div class="grid-2">
+        <div id="cardTraining" class="panel mode-card pick-training" onclick="selectMode('training')">
+          <div class="stack-sm">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="sticker" style="background-color:var(--ac-sage-soft); color:var(--ac-sage);">🌿 TRAINING ARC</span>
+              <span class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted);">SANTAI • TANPA TIMER</span>
+            </div>
+            <h3 class="font-head" style="font-size:1.15rem; margin-top:4px;">LATIHAN + PEMBAHASAN INSTAN</h3>
+            <p style="font-size:0.87rem; color:var(--text-muted);">
+              Cocok untuk memahami konsep IPA! Begitu memilih jawaban, kunci, penjelasan konsep, streak 🔥, dan balon SFX langsung muncul. Rumus Kilat aktif!
+            </p>
+          </div>
+          <div id="trainingPickLabel" class="font-mono" style="font-size:0.74rem; font-weight:800; color:var(--ac-sage);">
+            ● MODE DIPILIH
+          </div>
+        </div>
+
+        <div id="cardBoss" class="panel mode-card" onclick="selectMode('boss')">
+          <div class="stack-sm">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="sticker tilt-r" style="background-color:var(--ac-rose-soft); color:var(--ac-rose);">⏱️ BOSS BATTLE</span>
+              <span class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--ac-amber);">SIMULASI 90 MENIT</span>
+            </div>
+            <h3 class="font-head" style="font-size:1.15rem; margin-top:4px;">SIMULASI UJIAN PSAS ASLI</h3>
+            <p style="font-size:0.87rem; color:var(--text-muted);">
+              Timer mundur 90:00 berjalan, Rumus Kilat terkunci, tersedia tombol <strong>Tandai Ragu-Ragu</strong>, dan seluruh kunci serta pembahasan lengkap baru terbuka saat selesai.
+            </p>
+          </div>
+          <div id="bossPickLabel" class="font-mono" style="font-size:0.74rem; font-weight:800; color:var(--text-muted);">
+            ○ KLIK UNTUK MEMILIH
+          </div>
+        </div>
+      </div>
+
+      <!-- TOMBOL MULAI -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <button class="btn btn-lg btn-sage" style="width:100%; max-width:440px;" onclick="startNewSession()">
+          ⚔️ MULAI ARENA IPA
+        </button>
+        <p class="font-mono" style="font-size:0.68rem; font-weight:700; color:var(--text-muted); text-align:center;">
+          ⌨️ SHORTCUT KEYBOARD: [A–D] ATAU [1–4] JAWAB PG &bull; [← / →] PINDAH SOAL
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 2: QUIZ ARENA
+         ======================================================================= -->
+    <section id="quizView" class="stack-md anim-in hidden">
+      <!-- Banner Mode Review / Retry Salah -->
+      <div id="specialBar" class="hidden" style="padding:12px 16px; border:2.5px solid var(--border-main); box-shadow:4px 4px 0 var(--shadow-hard); border-radius:7px; background-color:var(--ac-amber-soft); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <span id="specialBarText" class="font-mono" style="font-size:0.75rem; font-weight:800;"></span>
+        <button class="btn btn-sm" onclick="renderBattleReport()">📊 KE BATTLE REPORT</button>
+      </div>
+
+      <!-- Arena Top Status Bar -->
+      <div class="arena-status-bar">
+        <div class="arena-status-top">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px;">
+            <span id="arenaBabPill" class="chip" style="background-color:var(--ac-cyan-soft); color:var(--ac-cyan);">MATERI 1</span>
+            <span id="arenaSoloPill" class="chip">SOLO: UNISTRUCTURAL</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div id="arenaLivePill" class="live-pill">
+              <span id="arenaLiveIcon">🔥</span>
+              <span id="arenaLiveText">STREAK 0</span>
+            </div>
+            <button class="btn btn-sm" onclick="openMapDrawer()">🗺️ 1–40</button>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:0.66rem; font-weight:800; color:var(--text-muted); margin-bottom:4px;">
+            <span id="arenaProgLabel">0 / 40 TERJAWAB</span>
+            <span id="arenaProgPct">0%</span>
+          </div>
+          <div class="prog-track">
+            <div id="arenaProgFill" class="prog-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Soal Utama -->
+      <article id="questionCard" class="panel anim-in">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:14px; margin-bottom:18px; border-bottom:2.5px solid var(--border-main);">
+          <div id="qHeaderBadges" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;"></div>
+          <button id="flagBtn" class="btn btn-sm" onclick="toggleFlag()">
+            <span>🚩</span>
+            <span id="flagBtnText">RAGU-RAGU</span>
+          </button>
+        </div>
+
+        <!-- Prompt Soal + Kotak Arab / Naskah Qiraah / Word Chips -->
+        <div id="qPromptWrap" class="stack-md"></div>
+
+        <!-- Area Jawaban (PG / Uraian / Tabel Tasrif) -->
+        <div id="qAnswerWrap"></div>
+
+        <!-- Kotak Pembahasan / Rubrik -->
+        <div id="qExplainWrap" class="explain-box hidden"></div>
+      </article>
+
+      <!-- Navigasi Bawah -->
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <button id="prevBtn" class="btn" onclick="stepQuestion(-1)">◄ SEBELUMNYA</button>
+        <div id="footerPos" class="font-mono hide-xs" style="font-size:0.76rem; font-weight:800; color:var(--text-muted);">SOAL 1 / 40</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="nextBtn" class="btn btn-cyan" onclick="stepQuestion(1)">SELANJUTNYA ►</button>
+          <button id="finishBtn" class="btn btn-sage" onclick="confirmFinish()">🏁 <span id="finishBtnText">SELESAI &amp; NILAI</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 3: BATTLE REPORT (HASIL & ANALISIS)
+         ======================================================================= -->
+    <section id="reportView" class="stack-lg anim-in hidden">
+      <div class="panel speedlines">
+        <div class="report-hero">
+          <div class="stack-sm" style="max-width:600px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="sticker" style="background-color:var(--ac-amber-soft); color:var(--ac-amber);">🏁 BATTLE REPORT</span>
+              <span id="repNameChip" class="sticker tilt-r" style="background-color:var(--ac-cyan-soft); color:var(--ac-cyan);">PELAJAR IX</span>
+            </div>
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted); margin-top:6px;">PERINGKAT MANGA // TAQDIR</div>
+            <h2 id="repRankTitle" class="font-head" style="font-size:clamp(1.5rem, 3.8vw, 2.3rem); line-height:1.12; color:var(--ac-sage);">
+              RANK S+ // SENSEI SAINS
+            </h2>
+            <p id="repMsg" style="font-size:0.9rem; color:var(--text-muted);"></p>
+          </div>
+
+          <div class="score-stamp">
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted);">SKOR AKHIR</div>
+            <div id="repScoreVal" class="font-head" style="font-size:3.4rem; line-height:1; margin:4px 0;">0</div>
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted);">DARI 100 POIN</div>
+          </div>
+        </div>
+
+        <div class="report-stats">
+          <div class="report-stat-box">
+            <div class="font-mono" style="font-size:0.65rem; font-weight:800; color:var(--text-muted);">PG BENAR</div>
+            <div id="repPgVal" class="font-mono" style="font-size:1.3rem; font-weight:800; color:var(--ac-sage); margin-top:3px;">0/35</div>
+          </div>
+          <div class="report-stat-box">
+            <div class="font-mono" style="font-size:0.65rem; font-weight:800; color:var(--text-muted);">POIN URAIAN</div>
+            <div id="repEssayVal" class="font-mono" style="font-size:1.3rem; font-weight:800; color:var(--ac-cyan); margin-top:3px;">0/30</div>
+          </div>
+          <div class="report-stat-box">
+            <div class="font-mono" style="font-size:0.65rem; font-weight:800; color:var(--text-muted);">MAX STREAK</div>
+            <div id="repStreakVal" class="font-mono" style="font-size:1.3rem; font-weight:800; color:var(--ac-amber); margin-top:3px;">x0</div>
+          </div>
+          <div class="report-stat-box">
+            <div class="font-mono" style="font-size:0.65rem; font-weight:800; color:var(--text-muted);">MODE ARENA</div>
+            <div id="repModeVal" class="font-mono" style="font-size:1rem; font-weight:800; color:var(--ac-rose); margin-top:6px;">TRAINING</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;">
+          <button class="btn btn-sage" onclick="copyReportToWhatsApp()">📲 SALIN LAPORAN KE WHATSAPP</button>
+          <button id="retryWrongBtn" class="btn btn-rose" onclick="startRetryWrong()">🎯 ULANGI SOAL YANG SALAH</button>
+          <button class="btn btn-cyan" onclick="reviewFromReport(0)">📖 REVIEW SEMUA PEMBAHASAN</button>
+          <button class="btn" onclick="goBackLobby()">🏠 KEMBALI KE LOBBY</button>
+          <a href="https://latsolasas.vercel.app/" target="_blank" rel="noopener" class="btn btn-amber" onclick="SoundFX.click()">← PORTAL MAPEL</a>
+        </div>
+      </div>
+
+      <!-- Penguasaan per Bab -->
+      <div class="panel stack-md">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 class="font-head" style="font-size:1.05rem; text-transform:uppercase;">📊 PENGUASAAN PER MATERI</h3>
+          <span class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted);">AKURASI &amp; EVALUASI</span>
+        </div>
+        <div id="babMasteryWrap" class="stack-md"></div>
+      </div>
+
+      <!-- Daftar Evaluasi Soal Salah & Pengingat Rubrik Uraian -->
+      <div class="panel stack-md">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 class="font-head" style="font-size:1.05rem; text-transform:uppercase;">⚡ EVALUASI SOAL &amp; RUBRIK URAIAN</h3>
+          <span class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted);">KLIK UNTUK BUKA PEMBAHASAN</span>
+        </div>
+        <div id="missedListWrap" class="stack-sm"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       DRAWER PETA SOAL (1–40)
+       ========================================================================= -->
+  <div id="mapBackdrop" class="drawer-backdrop hidden" onclick="closeMapDrawer()"></div>
+  <aside id="mapDrawer" class="drawer-panel" aria-label="Peta Soal 1 sampai 40">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:2.5px solid var(--border-main);">
+      <div>
+        <div class="font-head" style="font-size:0.96rem;">🗺️ PETA SOAL (1–40)</div>
+        <div id="mapSub" class="font-mono" style="font-size:0.68rem; font-weight:700; color:var(--text-muted);">40 SOAL AKTIF</div>
+      </div>
+      <button class="btn btn-sm btn-rose" onclick="closeMapDrawer()">✕</button>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; font-family:'JetBrains Mono',monospace; font-size:0.63rem; font-weight:800; color:var(--text-muted);">
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--bg-elevated);vertical-align:middle;margin-right:4px;"></span>BELUM</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--ac-cyan);vertical-align:middle;margin-right:4px;"></span>DIJAWAB</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--ac-sage);vertical-align:middle;margin-right:4px;"></span>BENAR</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--ac-rose);vertical-align:middle;margin-right:4px;"></span>SALAH</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--ac-amber);vertical-align:middle;margin-right:4px;"></span>RAGU</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--ac-cyan-soft);vertical-align:middle;margin-right:4px;"></span>URAIAN</div>
+    </div>
+
+    <div id="mapBody" style="flex:1; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:14px;"></div>
+
+    <div style="padding-top:12px; border-top:2.5px solid var(--border-main);">
+      <button class="btn btn-sage" style="width:100%;" onclick="closeMapDrawer(); confirmFinish();">
+        🏁 SELESAI &amp; LIHAT HASIL
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       MODAL RUMUS KILAT (NAHWU & SHARAF MINI CHEAT SHEET)
+       ========================================================================= -->
+  <div id="cheatModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCheatSheet();">
+    <div class="panel cheat-modal-box anim-in">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:2.5px solid var(--border-main);">
+        <div>
+          <div class="font-head" style="font-size:1.05rem;">📘 RUMUS KILAT IPA IX</div>
+          <div class="font-mono" style="font-size:0.68rem; font-weight:700; color:var(--text-muted);">RINGKASAN CEPAT UNTUK PERSIAPAN PSAS</div>
+        </div>
+        <button class="btn btn-sm btn-rose" onclick="closeCheatSheet()">✕ TUTUP</button>
+      </div>
+
+      <div class="cheat-scroll"><div class="stack-sm"><div class="sticker" style="background-color:var(--ac-sage-soft); color:var(--ac-sage); align-self:flex-start;">01 // TUMBUH KEMBANG &amp; HOMEOSTASIS</div><div style="overflow-x:auto;"><table class="cheat-table"><thead><tr><th>Topik</th><th>Rumus Kilat</th></tr></thead><tbody><tr><td>Pertumbuhan</td><td>Kuantitatif (ukuran/massa, bisa diukur): tinggi dan berat badan naik</td></tr><tr><td>Perkembangan</td><td>Kualitatif (kematangan fungsi): suara berubah, haid pertama, berpikir abstrak</td></tr><tr><td>Faktor</td><td>Internal: gen, hormon • Eksternal: gizi, aktivitas, tidur, lingkungan</td></tr><tr><td>Suhu panas</td><td>Berkeringat + pembuluh darah kulit melebar → panas dilepas</td></tr><tr><td>Suhu dingin</td><td>Menggigil + pembuluh darah kulit menyempit → panas dipertahankan</td></tr></tbody></table></div></div><div class="stack-sm"><div class="sticker tilt-r" style="background-color:var(--ac-cyan-soft); color:var(--ac-cyan); align-self:flex-start;">02 // SISTEM REPRODUKSI</div><div style="overflow-x:auto;"><table class="cheat-table"><thead><tr><th>Topik</th><th>Rumus Kilat</th></tr></thead><tbody><tr><td>Spermatogenesis</td><td>1 spermatogonium → 1 spermatosit primer → 2 sekunder → 4 spermatid → 4 sperma</td></tr><tr><td>Oogenesis</td><td>1 oogonium → 1 ovum + 3 badan kutub</td></tr><tr><td>Fertilisasi</td><td>Tuba falopi → zigot → morula → blastosis → implantasi di rahim</td></tr><tr><td>Siklus 28 hari</td><td>1–5 menstruasi • 6–13 folikular (estrogen naik) • ±14 ovulasi (LH melonjak) • 15–28 luteal (progesteron naik)</td></tr></tbody></table></div></div><div class="stack-sm"><div class="sticker" style="background-color:var(--ac-rose-soft); color:var(--ac-rose); align-self:flex-start;">03 // SARAF &amp; HORMON</div><div style="overflow-x:auto;"><table class="cheat-table"><thead><tr><th>Topik</th><th>Rumus Kilat</th></tr></thead><tbody><tr><td>Neuron</td><td>Dendrit → badan sel → akson (mielin mempercepat)</td></tr><tr><td>Refleks</td><td>Reseptor → sensorik → sumsum tulang belakang → motorik → efektor</td></tr><tr><td>Insulin vs glukagon</td><td>Insulin menurunkan gula darah, glukagon menaikkan (pankreas)</td></tr><tr><td>Hormon penting</td><td>GH: tumbuh (hipofisis) • tiroksin: metabolisme (tiroid) • adrenalin: darurat (adrenal)</td></tr></tbody></table></div></div><div class="stack-sm"><div class="sticker tilt-r" style="background-color:var(--ac-amber-soft); color:var(--ac-amber); align-self:flex-start;">04 // GENETIKA &amp; BIOTEKNOLOGI</div><div style="overflow-x:auto;"><table class="cheat-table"><thead><tr><th>Topik</th><th>Rumus Kilat</th></tr></thead><tbody><tr><td>Gen–DNA–kromosom</td><td>Gen ⊂ DNA ⊂ kromosom (di dalam inti sel)</td></tr><tr><td>Mitosis vs meiosis</td><td>Mitosis: tumbuh/perbaikan, 2 sel diploid • Meiosis: gamet, 4 sel haploid</td></tr><tr><td>Golongan darah</td><td>A = I<sup>A</sup>I<sup>A</sup>/I<sup>A</sup>I<sup>O</sup> • B = I<sup>B</sup>I<sup>B</sup>/I<sup>B</sup>I<sup>O</sup> • AB = I<sup>A</sup>I<sup>B</sup> • O = I<sup>O</sup>I<sup>O</sup></td></tr><tr><td>Buta warna</td><td>X<sup>b</sup>Y buta • XX<sup>b</sup> pembawa • XY × XX<sup>b</sup> → 25% anak buta warna</td></tr><tr><td>Bioteknologi</td><td>Konvensional: tempe (<em>Rhizopus</em>), tape (<em>Saccharomyces</em>), yoghurt (<em>Lactobacillus</em>) • Modern: rekayasa genetika, kultur jaringan, antibodi monoklonal</td></tr></tbody></table></div></div></div></div></div>
+
+  <!-- =========================================================================
+       MODAL KONFIRMASI KUSTOM (PENGGANTI ALERT / CONFIRM)
+       ========================================================================= -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="panel stack-md anim-in" style="width:100%; max-width:440px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span id="cModalEmoji" style="font-size:1.5rem;">📋</span>
+        <h3 id="cModalTitle" class="font-head" style="font-size:1rem;">KONFIRMASI</h3>
+      </div>
+      <p id="cModalBody" style="font-size:0.9rem; color:var(--text-muted); line-height:1.6;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-sm" onclick="closeConfirmModal()">BATAL</button>
+        <button id="cModalOkBtn" class="btn btn-sm btn-sage">LANJUTKAN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT ENGINE: 40 SOAL BERHARAKAT + TASRIF TABLE + AUDIO + PERSISTENCE
+       ========================================================================= -->
+  <script>
+(function(){try{localStorage.getItem('x')}catch(e){var m={};Object.defineProperty(window,'localStorage',{value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})}})();
+    /* =========================================================================
+       1. KONFIGURASI STORAGE & BAB
+       ========================================================================= */
+    const STORAGE_KEY = 'asas_ipa_ix_2026_v1';
+    const PORTAL_URL = 'https://latsolasas.vercel.app/';
+
+    const BAB_META = {
+      1: { label: 'Materi 1: Pertumbuhan, Perkembangan, Homeostasis', short: 'MATERI 1 • TUMBUH KEMBANG' },
+      2: { label: 'Materi 2: Sistem Reproduksi Manusia', short: 'MATERI 2 • REPRODUKSI' },
+      3: { label: 'Materi 3: Sistem Koordinasi dan Endokrin', short: 'MATERI 3 • SARAF & HORMON' },
+      4: { label: 'Materi 4: Pewarisan Sifat pada Manusia', short: 'MATERI 4 • PEWARISAN SIFAT' },
+      5: { label: 'Materi 5: Bioteknologi', short: 'MATERI 5 • BIOTEKNOLOGI' }
+    };
+    const FILTER_OPTIONS = [
+      { id: 'all', title: 'Semua (40)', sub: '35 PG + 5 Uraian Lengkap', badge: '40 SOAL' },
+      { id: 'bab1', title: 'Materi 1: Tumbuh Kembang', sub: 'Pertumbuhan, Perkembangan, Homeostasis', badge: '10 SOAL' },
+      { id: 'bab2', title: 'Materi 2: Reproduksi', sub: 'Organ, Gametogenesis, Menstruasi, Kesehatan', badge: '9 SOAL' },
+      { id: 'bab3', title: 'Materi 3: Saraf & Hormon', sub: 'Neuron, Refleks, Kelenjar Endokrin', badge: '6 SOAL' },
+      { id: 'bab4', title: 'Materi 4: Pewarisan Sifat', sub: 'Gen, Mitosis-Meiosis, ABO, Buta Warna', badge: '7 SOAL' },
+      { id: 'bab5', title: 'Materi 5: Bioteknologi', sub: 'Fermentasi, Konvensional vs Modern', badge: '8 SOAL' },
+      { id: 'essay', title: 'Uraian Saja (5)', sub: 'Uraian 1–5 + Rubrik Penilaian Mandiri', badge: '5 SOAL' }
+    ];
+    const P=(id,bab,solo,question,opts,answer,explanation)=>({id,type:'pg',bab,solo,question,options:opts.map(text=>({text,isArabic:false})),answer,explanation});
+    const E=(id,essayNum,bab,solo,question,modelAnswer,rubric)=>({id,essayNum,type:'essay',bab,solo,question,modelAnswer,rubric});
+    const QUESTIONS = [
+P(1,1,'Unistructural','Berikut yang merupakan <strong>ciri pertumbuhan</strong> pada manusia adalah ....',['Bertambahnya tinggi badan dari 150 cm menjadi 158 cm','Mampu berpikir secara abstrak','Matangnya organ reproduksi','Mulai mampu mengendalikan emosi'],0,'Pertumbuhan = perubahan <strong>kuantitatif</strong> (ukuran/massa) yang dapat diukur. B, C, D adalah perkembangan (kualitatif).'),
+P(2,1,'Unistructural','Pernyataan yang tepat tentang <strong>perkembangan</strong> manusia adalah ....',['Bertambahnya berat badan yang dapat ditimbang','Bertambahnya jumlah dan ukuran sel tubuh','Meningkatnya kematangan fungsi organ dan kemampuan (kualitatif)','Bertambahnya massa otot karena olahraga'],2,'Perkembangan = peningkatan kematangan fungsi yang bersifat <strong>kualitatif</strong>. A, B, D bersifat kuantitatif (pertumbuhan).'),
+P(3,1,'Unistructural','Yang termasuk <strong>faktor internal</strong> pertumbuhan manusia adalah ....',['Asupan gizi','Hormon pertumbuhan','Aktivitas fisik','Kualitas lingkungan'],1,'Faktor internal: gen dan hormon. Gizi, aktivitas fisik, dan lingkungan adalah faktor eksternal.'),
+P(4,2,'Unistructural','Organ reproduksi laki-laki yang berfungsi <strong>menghasilkan sperma</strong> dan hormon testosteron adalah ....',['Vas deferens','Prostat','Uretra','Testis'],3,'Testis (tubulus seminiferus) membentuk sperma dan testosteron. Vas deferens mengangkut sperma, prostat menghasilkan cairan semen.'),
+P(5,2,'Unistructural','Organ reproduksi perempuan yang <strong>menghasilkan ovum</strong>, estrogen, dan progesteron adalah ....',['Tuba falopi','Rahim (uterus)','Ovarium','Vagina'],2,'Ovarium = tempat pembentukan ovum dan hormon estrogen-progesteron. Tuba falopi = tempat fertilisasi, rahim = tempat janin berkembang.'),
+P(6,3,'Unistructural','Pada ilustrasi neuron, bagian yang berfungsi <strong>menerima rangsangan</strong> dan meneruskannya ke badan sel adalah ....',['Dendrit','Akson','Selubung mielin','Badan sel'],0,'Dendrit menerima impuls menuju badan sel; akson membawa impuls keluar dari badan sel; mielin mempercepat hantaran.'),
+P(7,3,'Unistructural','Hormon yang berperan <strong>menurunkan kadar gula darah</strong> adalah ....',['Adrenalin','Insulin','Tiroksin','Glukagon'],1,'Insulin (pankreas) menurunkan gula darah. Glukagon justru menaikkannya.'),
+P(8,4,'Unistructural','Hubungan yang benar antara <strong>gen, DNA, dan kromosom</strong> adalah ....',['Kromosom terdapat di dalam gen','Gen terdapat di kromosom yang tersusun dari protein saja','DNA adalah bagian kromosom yang tidak membawa sifat','Gen adalah bagian DNA pembawa sifat, dan DNA terkemas dalam kromosom'],3,'Urutan kecil ke besar: gen (potongan DNA pembawa sifat) → DNA → kromosom di inti sel.'),
+P(9,5,'Unistructural','Pembuatan tempe dan yoghurt dengan bantuan mikroorganisme menunjukkan bahwa <strong>bioteknologi</strong> adalah ....',['Penggunaan mesin otomatis di industri pangan','Pemakaian bahan kimia untuk mengawetkan makanan','Pemanfaatan makhluk hidup atau bagiannya untuk menghasilkan produk yang bermanfaat','Penggunaan teknologi nuklir untuk mengolah pangan'],2,'Bioteknologi = pemanfaatan makhluk hidup (misalnya kapang dan bakteri) atau bagiannya untuk menghasilkan barang/jasa bermanfaat.'),
+P(10,1,'Relational','Dina berjalan di bawah terik matahari dan berkeringat banyak. Respons tubuh ini bertujuan untuk ....',['Menjaga suhu tetap stabil dengan melepas panas lewat penguapan keringat','Menaikkan suhu tubuh agar tidak kedinginan','Mengurangi kerja jantung','Menyimpan panas di bawah kulit'],0,'Suhu naik → hipotalamus memerintahkan kelenjar keringat bekerja dan pembuluh darah kulit melebar. Penguapan melepas panas sehingga suhu tetap ±37°C (homeostasis).'),
+P(11,1,'Relational','Data dua remaja (14 tahun) selama 1 tahun:<br /><strong>Rani:</strong> makan teratur (sayur, ikan, susu), tidur 8 jam, olahraga rutin → tinggi bertambah 6 cm.<br /><strong>Sari:</strong> sering skip sarapan, banyak mi instan dan minuman manis, tidur 5 jam, jarang bergerak → tinggi bertambah 2 cm.<br />Penyebab utama perbedaan pertumbuhan keduanya adalah ....',['Perbedaan usia keduanya','Perbedaan gizi seimbang, kecukupan tidur, dan aktivitas fisik','Perbedaan golongan darah','Perbedaan warna kulit'],1,'Usia keduanya sama. Yang berbeda adalah faktor eksternal: gizi, tidur (hormon pertumbuhan aktif saat tidur), dan aktivitas.'),
+P(12,1,'Multistructural','Tahap kehidupan: bayi → anak → <strong>remaja (pubertas)</strong> → dewasa → lansia. Ciri perkembangan pada <strong>masa pubertas</strong> adalah ....',['Mulai belajar berjalan dan berbicara','Tumbuh gigi susu dan mulai mengenal angka','Kekuatan otot dan fungsi organ mulai menurun','Suara membesar pada laki-laki dan haid pertama pada perempuan'],3,'Pubertas = matangnya organ reproduksi dan muncul ciri kelamin sekunder. A dan B masa bayi/anak, C masa lansia.'),
+P(13,2,'Relational','Urutan <strong>spermatogenesis</strong> dan jumlah sel kelamin dari satu spermatogonium adalah ....',['Spermatogonium → spermatid → spermatosit primer → sperma; 4 sperma','Spermatogonium → spermatosit sekunder → spermatosit primer → spermatid; 1 sperma','Spermatogonium → spermatosit primer → spermatosit sekunder → spermatid → sperma; 4 sperma','Spermatogonium → spermatosit primer → spermatid → sperma; 2 sperma'],2,'Spermatosit primer (2n) → meiosis I → 2 spermatosit sekunder (n) → meiosis II → 4 spermatid → 4 sperma. Oogenesis hanya menghasilkan 1 ovum.'),
+P(14,2,'Relational','Grafik siklus menstruasi 28 hari menunjukkan endometrium <strong>menebal bertahap pada hari ke-6 sampai ke-14</strong>. Fase dan penyebabnya adalah ....',['Menstruasi, karena dinding rahim luruh','Folikular (proliferasi), karena estrogen merangsang penebalan endometrium','Luteal, karena progesteron menurun drastis','Ovulasi, karena ovum keluar dari folikel'],1,'Hari 6–14: folikel tumbuh, estrogen naik dan menebalkan endometrium. Hari 1–5 menstruasi, ±14 ovulasi, 15–28 luteal.'),
+P(15,2,'Relational','Ovum bergerak dari ovarium → fimbria → tuba falopi → rahim. <strong>Fertilisasi</strong> terjadi di ..., dan tahap awal perkembangan embrionya adalah ....',['Tuba falopi; zigot membelah menjadi morula lalu blastosis sebelum menempel di rahim','Ovarium; zigot langsung menjadi janin','Vagina; zigot langsung membentuk plasenta','Rahim; zigot berubah menjadi tali pusat'],0,'Pembuahan terjadi di tuba falopi. Zigot membelah (morula → blastosis), lalu implantasi di dinding rahim.'),
+P(16,2,'Relational','Nadia sedang haid dan ingin menjaga kesehatan organ reproduksinya. Tindakan yang <strong>tepat</strong> adalah ....',['Memakai pakaian dalam yang sama selama beberapa hari','Membersihkan area kewanitaan dengan sabun pewangi keras berkali-kali','Menahan buang air kecil agar tidak sering ke toilet','Mengganti pembalut teratur dan membasuh dengan air bersih dari depan ke belakang'],3,'Ganti pembalut teratur, pakai pakaian dalam bersih/katun, dan basuh dari depan ke belakang untuk mencegah infeksi.'),
+P(17,3,'Multistructural','Tangan Raka menyentuh setrika panas dan langsung ditarik. <strong>Jalur impuls refleks</strong> tersebut adalah ....',['Reseptor → neuron sensorik → otak → neuron motorik → efektor','Reseptor → neuron motorik → sumsum tulang belakang → neuron sensorik → efektor','Reseptor → neuron sensorik → sumsum tulang belakang → neuron motorik → efektor','Efektor → neuron motorik → sumsum tulang belakang → neuron sensorik → reseptor'],2,'Pada refleks, impuls diolah di sumsum tulang belakang (tidak lewat otak): reseptor → sensorik → sumsum tulang belakang → motorik → efektor.'),
+P(18,3,'Relational','Budi terkejut dan menoleh saat mendengar klakson. Keterkaitan <strong>reseptor, saraf, dan efektor</strong> pada peristiwa itu adalah ....',['Otot leher menerima suara, saraf motorik membawanya ke telinga','Telinga menerima suara, saraf sensorik ke otak, saraf motorik ke otot leher yang menoleh','Otak menerima suara, telinga menggerakkan leher','Saraf motorik menerima suara, otot leher membawanya ke otak'],1,'Reseptor = telinga → neuron sensorik → otak (pusat pengolah) → neuron motorik → efektor = otot leher.'),
+P(19,3,'Relational','Seorang anak bertubuh sangat pendek (kerdil) padahal gizinya cukup. Gangguan ini berkaitan dengan kekurangan ....',['Hormon pertumbuhan dari kelenjar hipofisis','Tiroksin dari kelenjar tiroid','Insulin dari pankreas','Adrenalin dari kelenjar adrenal'],0,'Hormon pertumbuhan (GH) dari hipofisis. Kekurangannya pada masa anak menyebabkan kerdil; kelebihannya menyebabkan raksasa (gigantisme).'),
+P(20,4,'Multistructural','Pernyataan yang benar tentang peran <strong>mitosis dan meiosis</strong> pada manusia adalah ....',['Mitosis membentuk gamet, meiosis untuk pertumbuhan','Keduanya menghasilkan sel anak diploid','Meiosis terjadi pada sel tubuh untuk mengganti sel rusak','Mitosis untuk pertumbuhan dan perbaikan sel, meiosis membentuk gamet berkromosom setengahnya'],3,'Mitosis: 1 sel (2n) → 2 sel (2n). Meiosis: sel kelamin → 4 gamet (n) agar kromosom tetap 46 setelah pembuahan.'),
+P(21,4,'Relational','Rambut keriting (K) dominan terhadap lurus (k). Ayah dan ibu sama-sama berambut keriting bergenotipe <strong>Kk</strong>. Kemungkinan keturunannya adalah ....',['100% Kk berambut keriting','KK : kk = 1 : 1, fenotipe keriting : lurus = 1 : 1','KK : Kk : kk = 1 : 2 : 1, fenotipe keriting : lurus = 3 : 1','Kk : kk = 3 : 1, semuanya berambut keriting'],2,'Kk × Kk → KK, Kk, Kk, kk (1 : 2 : 1). Fenotipe: 3 keriting : 1 lurus.'),
+P(22,4,'Relational','Ayah bergolongan darah A (I<sup>A</sup>I<sup>O</sup>) dan ibu golongan darah B (I<sup>B</sup>I<sup>O</sup>). Golongan darah yang mungkin dimiliki anaknya adalah ....',['Hanya A dan B','A, B, AB, dan O','Hanya AB','Hanya O'],1,'I<sup>A</sup>I<sup>O</sup> × I<sup>B</sup>I<sup>O</sup> → I<sup>A</sup>I<sup>B</sup> (AB), I<sup>A</sup>I<sup>O</sup> (A), I<sup>B</sup>I<sup>O</sup> (B), I<sup>O</sup>I<sup>O</sup> (O).'),
+P(23,4,'Relational','Seorang laki-laki normal menikah dengan perempuan <strong>pembawa</strong> buta warna (X<sup>b</sup> = gen buta warna). Dari seluruh anak laki-laki mereka, peluang yang buta warna adalah ....',['0%','25%','50%','100%'],2,'XY × XX<sup>b</sup>: anak laki-laki menerima Y dari ayah dan X atau X<sup>b</sup> dari ibu → 50% X<sup>b</sup>Y (buta warna).'),
+P(24,5,'Relational','Tempe dibuat dengan merebus kedelai, mengupas kulitnya, menambah ragi, lalu membungkus dan menyimpannya 1–2 hari. Mikroorganisme dan perannya adalah ....',['<em>Rhizopus oligosporus</em> yang menguraikan protein kedelai sehingga terbentuk miselium putih dan tekstur padat','<em>Saccharomyces cerevisiae</em> yang mengubah gula menjadi alkohol','<em>Lactobacillus bulgaricus</em> yang membentuk asam laktat','<em>Acetobacter xylinum</em> yang membentuk lapisan nata'],0,'Ragi tempe mengandung kapang <em>Rhizopus oligosporus</em>; miseliumnya mengikat biji kedelai dan membuat protein lebih mudah dicerna.'),
+P(25,5,'Relational','Susu segar berubah menjadi yoghurt: rasa asam, tekstur kental, aroma khas. Perubahan itu terjadi karena ....',['Susu dipanaskan sampai mendidih','Ragi mengubah gula susu menjadi alkohol','Garam membunuh kuman dalam susu','Bakteri asam laktat mengubah laktosa menjadi asam laktat'],3,'Bakteri asam laktat memfermentasi laktosa → asam laktat; pH turun sehingga susu mengental dan terasa asam.'),
+P(26,5,'Multistructural','Kelompok produk yang <strong>semuanya</strong> dihasilkan dengan bioteknologi modern adalah ....',['Tempe, tape, dan yoghurt','Insulin rekayasa genetika, tanaman transgenik, dan antibodi monoklonal','Oncom, kecap, dan keju','Tempe, insulin rekayasa, dan nata de coco'],1,'Modern = memanipulasi materi genetik/sel (rekayasa genetika, kultur jaringan, antibodi monoklonal). Tempe, tape, yoghurt, oncom, kecap, keju = konvensional (fermentasi).'),
+P(27,5,'Relational','Jagung transgenik tahan hama ditanam luas. <strong>Manfaat dan potensi dampaknya</strong> adalah ....',['Hasil panen naik dan pestisida berkurang, namun perlu diuji agar tidak mengganggu keanekaragaman hayati atau memicu alergi','Pasti aman sehingga tidak perlu diuji','Menurunkan hasil panen dan merugikan petani','Hanya bermanfaat bagi industri, bukan konsumen'],0,'Evaluasi seimbang: manfaat (produktivitas, hemat pestisida) tetapi ada risiko (alergi, gen berpindah ke tanaman liar) → perlu uji keamanan.'),
+P(28,1,'Relational','Data pasien: glukosa darah puasa <strong>220 mg/dL</strong>, 2 jam setelah makan <strong>340 mg/dL</strong>, sering haus dan sering buang air kecil. Mekanisme umpan balik yang terganggu dan dampaknya adalah ....',['Hati terlalu banyak menyimpan glukosa sehingga gula darah turun','Glukagon berlebih sehingga glukosa terlalu rendah','Insulin kurang/tidak efektif sehingga glukosa tidak turun; sel kekurangan energi (diabetes melitus)','Ginjal tidak menyaring glukosa sehingga urin bebas gula'],2,'Normalnya insulin menurunkan glukosa (umpan balik negatif). Bila insulin kurang, glukosa tetap tinggi → diabetes melitus.'),
+P(29,1,'Extended Abstract','Tiga remaja 14 tahun: <strong>Aldi</strong> 165 cm (gizi seimbang, olahraga, tidur 8 jam); <strong>Beni</strong> 152 cm (gizi cukup, tidur 4–5 jam); <strong>Cika</strong> 148 cm (gizi kurang, jarang bergerak). Evaluasi paling tepat adalah ....',['Hanya gizi yang menentukan tumbuh kembang','Hanya keturunan yang menentukan tinggi badan','Tidur tidak berpengaruh karena hormon bekerja sepanjang hari','Tumbuh kembang optimal butuh gizi seimbang, tidur cukup (hormon pertumbuhan aktif saat tidur), dan aktivitas fisik'],3,'Tumbuh kembang dipengaruhi banyak faktor sekaligus: gizi, hormon, istirahat, dan aktivitas. Aldi memenuhi semuanya.'),
+P(30,2,'Relational','Seorang remaja putri mengalami keputihan berbau, gatal, dan nyeri di area kewanitaan. Kemungkinan gangguan dan <strong>pencegahannya</strong> adalah ....',['Diabetes melitus; dicegah dengan membatasi gula','Infeksi organ reproduksi (vaginitis); dicegah dengan menjaga kebersihan, pakaian dalam katun yang kering, dan tidak bertukar handuk','Gondok; dicegah dengan garam beryodium','Hepatitis; dicegah dengan vaksin'],1,'Gejala tersebut khas infeksi jamur/bakteri pada organ reproduksi. Cegah dengan menjaga kebersihan, menghindari lembap, dan tidak berbagi barang pribadi.'),
+P(31,2,'Extended Abstract','Grafik hormon siklus 28 hari: <strong>LH melonjak</strong> sekitar hari ke-14, lalu <strong>progesteron naik</strong>, kemudian estrogen dan progesteron <strong>turun</strong> menjelang hari ke-28. Kesimpulan yang tepat adalah ....',['Lonjakan FSH memicu menstruasi, progesteron memicu ovulasi','Lonjakan LH meluruhkan endometrium, progesteron memulai pertumbuhan folikel','Lonjakan LH memicu ovulasi, progesteron memelihara endometrium, turunnya estrogen-progesteron memicu menstruasi','Estrogen dan progesteron naik terus sampai hari ke-28 sehingga tidak ada menstruasi'],2,'LH memicu ovulasi; korpus luteum menghasilkan progesteron untuk menjaga endometrium; bila tidak ada pembuahan hormon turun → endometrium luruh.'),
+P(32,3,'Extended Abstract','Saat dikejar anjing, jantung Tia berdebar, napas cepat, dan pupil melebar. Kerja sama <strong>saraf dan hormon</strong> yang menghasilkan respons itu adalah ....',['Saraf (simpatik) cepat memicu respons sekaligus merangsang kelenjar adrenal melepas adrenalin yang memperkuat dan memperpanjang respons','Hanya hormon yang bekerja, saraf tidak terlibat','Hormon bekerja lebih cepat daripada saraf sehingga memulai respons','Insulin dilepas untuk mempercepat denyut jantung'],0,'Saraf bekerja cepat dan singkat; adrenalin bekerja lebih lambat tetapi lebih lama → respons “lawan atau lari”.'),
+P(33,4,'Extended Abstract','Ayah berambut keriting heterozigot (Kk) bergolongan darah A heterozigot (I<sup>A</sup>I<sup>O</sup>); ibu berambut lurus (kk) bergolongan darah B heterozigot (I<sup>B</sup>I<sup>O</sup>). Peluang anak <strong>berambut keriting dan golongan darah AB</strong> adalah ....',['6,25%','12,5%','25%','50%'],1,'Keriting: Kk × kk → ½ Kk. Golongan AB: I<sup>A</sup>I<sup>O</sup> × I<sup>B</sup>I<sup>O</sup> → ¼. Peluang bersama = ½ × ¼ = ⅛ = 12,5%.'),
+P(34,5,'Extended Abstract','Petani anggrek memperbanyak bibit dengan <strong>kultur jaringan</strong> sehingga diperoleh ribuan bibit seragam dalam waktu singkat. Evaluasi yang tepat adalah ....',['Prinsipnya perkawinan silang sehingga variasi genetik tinggi','Prinsipnya pemindahan gen bakteri ke tanaman','Tidak punya keterbatasan dan tidak perlu lingkungan steril','Prinsipnya totipotensi sel; bibit identik dan cepat, tetapi butuh biaya/keahlian tinggi dan keragaman genetiknya rendah'],3,'Kultur jaringan memakai sifat totipotensi sel tumbuhan. Manfaat: cepat, seragam, banyak. Keterbatasan: biaya, steril, keragaman genetik rendah (rentan penyakit yang sama).'),
+P(35,5,'Extended Abstract','Pasar tradisional menghasilkan berton-ton limbah sayur dan buah tiap hari. Rancangan pemanfaatan mikroorganisme yang <strong>paling tepat</strong> adalah ....',['Dibakar agar cepat hilang','Dibuang ke sungai agar terurai alami','Dikomposkan dengan bakteri dan jamur pengurai (misalnya EM4) menjadi pupuk organik','Dicampur pengawet kimia agar awet'],2,'Kompos memanfaatkan dekomposer untuk menguraikan bahan organik → sampah berkurang, tanah subur, ramah lingkungan. Membakar atau membuang ke sungai mencemari.'),
+E(36,1,1,'Multistructural','Jelaskan <strong>perbedaan pertumbuhan dan perkembangan</strong> manusia berdasarkan pengamatan pada masa remaja, lengkap dengan 2 contoh masing-masing!','Pertumbuhan: perubahan <strong>kuantitatif</strong> berupa pertambahan ukuran/massa tubuh yang dapat diukur (contoh: tinggi badan bertambah 5 cm, berat badan naik).\nPerkembangan: peningkatan <strong>kematangan fungsi</strong> yang bersifat <strong>kualitatif</strong> (contoh: suara laki-laki membesar, haid pertama pada perempuan, mampu berpikir abstrak).\nPerbedaan inti: pertumbuhan diukur dengan angka, perkembangan dinilai dari kualitas/kemampuan.',['Menjelaskan pertumbuhan (kuantitatif/ukuran-massa) + minimal 1 contoh tepat (2 poin).','Menjelaskan perkembangan (kualitatif/kematangan fungsi) + minimal 1 contoh tepat (2 poin).','Menyebut perbedaan inti: dapat diukur dengan angka vs tidak (2 poin).']),
+E(37,2,1,'Relational','Jelaskan <strong>cara kerja tubuh menjaga suhu tetap stabil</strong> saat seseorang berolahraga di lingkungan panas berdasarkan peran kulit, kelenjar keringat, dan respons tubuh!','Olahraga + lingkungan panas → suhu tubuh naik.\n1. Termoreseptor kulit dan hipotalamus mendeteksi kenaikan suhu.\n2. Kelenjar keringat mengeluarkan keringat; penguapannya menyerap panas sehingga tubuh mendingin.\n3. Pembuluh darah kulit melebar (vasodilatasi) sehingga panas lebih banyak dilepas; wajah tampak memerah.\n4. Napas dan denyut jantung meningkat; perlu minum untuk mengganti cairan.\n5. Lewat umpan balik negatif suhu kembali normal (±37°C) = homeostasis.',['Menyebut deteksi suhu naik oleh reseptor kulit/hipotalamus (2 poin).','Menjelaskan peran kelenjar keringat (penguapan) dan kulit/pembuluh darah melebar (2 poin).','Menjelaskan umpan balik hingga suhu kembali stabil/homeostasis (2 poin).']),
+E(38,3,2,'Relational','Analisislah <strong>hubungan hormon FSH, LH, estrogen, dan progesteron</strong> dalam siklus menstruasi serta kaitannya dengan ovulasi dan perubahan dinding rahim!','• <strong>FSH</strong> merangsang pertumbuhan folikel; folikel menghasilkan <strong>estrogen</strong> yang menebalkan dinding rahim (endometrium).\n• Estrogen tinggi memicu lonjakan <strong>LH</strong> → <strong>ovulasi</strong> (±hari ke-14).\n• Setelah ovulasi, folikel menjadi korpus luteum yang menghasilkan <strong>progesteron</strong> (dan estrogen) untuk memelihara endometrium.\n• Bila tidak ada pembuahan, korpus luteum mengecil, estrogen dan progesteron turun, endometrium luruh = menstruasi, lalu siklus berulang.',['FSH merangsang folikel dan estrogen menebalkan endometrium (2 poin).','LH melonjak dan memicu ovulasi (2 poin).','Progesteron memelihara endometrium; penurunan hormon menyebabkan menstruasi (2 poin).']),
+E(39,4,4,'Extended Abstract','Seorang laki-laki normal menikah dengan perempuan <strong>pembawa sifat buta warna</strong>. Tentukan genotipe dan fenotipe keturunannya menggunakan diagram persilangan!','P: XY (laki-laki normal) × XX<sup>b</sup> (perempuan pembawa)\nGamet: X, Y | X, X<sup>b</sup>\nF1:\n• XX → perempuan normal\n• XX<sup>b</sup> → perempuan pembawa (normal)\n• XY → laki-laki normal\n• X<sup>b</sup>Y → laki-laki buta warna\nRasio 1 : 1 : 1 : 1. Peluang anak buta warna = 25% (semuanya laki-laki); dari anak laki-laki, 50% buta warna.',['Genotipe orang tua dan gamet benar: XY × XXᵇ; X, Y | X, Xᵇ (2 poin).','Diagram/papan Punnett dan keempat genotipe keturunan benar (2 poin).','Fenotipe dan peluang buta warna dijelaskan benar (2 poin).']),
+E(40,5,5,'Extended Abstract','Evaluasilah <strong>satu produk bioteknologi tradisional</strong> (tempe, tape, atau yoghurt) dari segi bahan, mikroorganisme, tahapan fermentasi, perubahan yang terjadi, manfaat, serta cara menjaga keberhasilan dan keamanan prosesnya!','Contoh: <strong>Tempe</strong>.\n• Bahan: kedelai + ragi tempe (<em>Rhizopus oligosporus</em>).\n• Tahapan: rendam → rebus → kupas → tiriskan → beri ragi → bungkus berlubang → inkubasi 24–48 jam pada suhu ruang.\n• Perubahan: terbentuk miselium putih yang mengikat biji, tekstur padat, aroma khas, protein lebih mudah dicerna.\n• Manfaat: sumber protein nabati yang murah dan mudah dicerna.\n• Keberhasilan dan keamanan: alat dan tangan bersih, kedelai ditiriskan (tidak terlalu basah), bungkus diberi lubang udara, suhu 25–37°C; tempe berbau busuk, berlendir, atau berbercak hitam/hijau tidak boleh dimakan.',['Menyebut bahan, mikroorganisme, dan tahapan fermentasi secara runtut (2 poin).','Menjelaskan perubahan yang terjadi dan manfaat produk (2 poin).','Menjelaskan cara menjaga keberhasilan dan keamanan proses (2 poin).'])
+    ];
+
+    /* =========================================================================
+       3. WEB AUDIO API — GENTLE ARCADE CHIMES
+       ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      init() {
+        try {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      play(freq, dur, type = 'triangle', vol = 0.028, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const t = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(vol, t + 0.014);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        } catch (e) {}
+      },
+      click() { this.play(440, 0.055, 'sine', 0.022); },
+      correct(streak) {
+        const boost = Math.min(streak * 20, 140);
+        this.play(510 + boost, 0.1, 'triangle', 0.03, 0);
+        this.play(640 + boost, 0.12, 'triangle', 0.03, 0.065);
+        this.play(790 + boost, 0.16, 'sine', 0.028, 0.13);
+      },
+      wrong() {
+        this.play(265, 0.13, 'sine', 0.028, 0);
+        this.play(205, 0.19, 'sine', 0.026, 0.09);
+      },
+      victory() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          this.play(f, 0.22, 'triangle', 0.032, i * 0.09);
+        });
+      }
+    };
+
+    /* =========================================================================
+       4. APPLICATION STATE & LOCALSTORAGE SYNC
+       ========================================================================= */
+    const state = {
+      view: 'lobby',            // 'lobby' | 'quiz' | 'report'
+      theme: 'night',           // 'night' | 'paper' (synced with asas_portal_theme)
+      scale: 'md',              // 'sm' | 'md' | 'lg' (synced with asas_portal_scale)
+      sound: true,
+      studentName: '',
+      selectedFilter: 'all',
+      mode: 'training',         // 'training' | 'boss'
+      isReviewMode: false,
+      isRetryWrong: false,
+      activeIds: QUESTIONS.map(q => q.id),
+      currentIdx: 0,
+      answers: {},              // PG: { [id]: 0..3 }
+      essayTexts: {},           // Essay: { [id]: string }
+      tasrifInputs: {},         // { 'r0_0': '...', ... }
+      tasrifCellRevealed: {},   // { 'r0_0': true, ... }
+      tasrifAllRevealed: false,
+      rubricChecks: {},         // { [id]: { [idx]: boolean } }
+      rubricRevealed: {},       // { [id]: boolean }
+      flags: {},                // { [id]: boolean }
+      streak: 0,
+      maxStreak: 0,
+      timerSeconds: 90 * 60,
+      timerId: null,
+      finished: false
+    };
+
+    function saveProgress() {
+      try {
+        const hasSession = state.view !== 'lobby' ||
+          Object.keys(state.answers).length > 0 ||
+          Object.values(state.essayTexts).some(v => v && v.trim().length > 0) ||
+          Object.values(state.tasrifInputs).some(v => v && v.trim().length > 0);
+
+        const payload = {
+          studentName: state.studentName,
+          selectedFilter: state.selectedFilter,
+          mode: state.mode,
+          isReviewMode: state.isReviewMode,
+          isRetryWrong: state.isRetryWrong,
+          activeIds: state.activeIds,
+          currentIdx: state.currentIdx,
+          answers: state.answers,
+          essayTexts: state.essayTexts,
+          tasrifInputs: state.tasrifInputs,
+          tasrifCellRevealed: state.tasrifCellRevealed,
+          tasrifAllRevealed: state.tasrifAllRevealed,
+          rubricChecks: state.rubricChecks,
+          rubricRevealed: state.rubricRevealed,
+          flags: state.flags,
+          streak: state.streak,
+          maxStreak: state.maxStreak,
+          timerSeconds: state.timerSeconds,
+          finished: state.finished,
+          hasSession
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        if (state.studentName) localStorage.setItem('asas_student_name', state.studentName);
+      } catch (e) {}
+    }
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function getIdsByFilter(fId) {
+      if (fId === 'bab1') return QUESTIONS.filter(q => q.bab === 1).map(q => q.id);
+      if (fId === 'bab2') return QUESTIONS.filter(q => q.bab === 2).map(q => q.id);
+      if (fId === 'bab3') return QUESTIONS.filter(q => q.bab === 3).map(q => q.id);
+      if (fId === 'bab4') return QUESTIONS.filter(q => q.bab === 4).map(q => q.id);
+      if (fId === 'bab5') return QUESTIONS.filter(q => q.bab === 5).map(q => q.id);
+      if (fId === 'essay') return QUESTIONS.filter(q => q.type === 'essay').map(q => q.id);
+      return QUESTIONS.map(q => q.id);
+    }
+
+    /* =========================================================================
+       5. THEME, FONT SCALE, AUDIO, SFX BALLOONS & CHEAT SHEET
+       ========================================================================= */
+    function applyTheme(t) {
+      state.theme = t === 'paper' ? 'paper' : 'night';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeIcon').textContent = state.theme === 'night' ? '🌙' : '📜';
+      document.getElementById('themeLabel').textContent = state.theme === 'night' ? 'NIGHT INK' : 'MANGA PAPER';
+      try { localStorage.setItem('asas_portal_theme', state.theme); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      SoundFX.click();
+      applyTheme(state.theme === 'night' ? 'paper' : 'night');
+      showToast(state.theme === 'night' ? '🌙 Tema: Lo-Fi Night Ink' : '📜 Tema: Warm Manga Paper');
+    }
+
+    function setFontScale(sc) {
+      SoundFX.click();
+      state.scale = ['sm', 'md', 'lg'].includes(sc) ? sc : 'md';
+      document.documentElement.setAttribute('data-scale', state.scale);
+      ['sm', 'md', 'lg'].forEach(s => {
+        const el = document.getElementById(`scale-${s}`);
+        if (el) el.classList.toggle('active', s === state.scale);
+      });
+      try { localStorage.setItem('asas_portal_scale', state.scale); } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      SoundFX.enabled = state.sound;
+      document.getElementById('soundIcon').textContent = state.sound ? '🔊' : '🔇';
+      if (state.sound) SoundFX.click();
+      try { localStorage.setItem('asas_portal_audio', state.sound ? '1' : '0'); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const layer = document.getElementById('toastLayer');
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.textContent = msg;
+      layer.appendChild(el);
+      while (layer.children.length > 3) layer.removeChild(layer.firstChild);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.24s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 2400);
+    }
+
+    function popComicSFX(label, bgVar) {
+      const layer = document.getElementById('sfxLayer');
+      layer.innerHTML = '';
+      const el = document.createElement('div');
+      el.className = 'sfx-pop';
+      el.style.backgroundColor = bgVar;
+      el.style.color = 'var(--ink-on-accent)';
+      el.textContent = label;
+      layer.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 1200);
+    }
+
+    function updateCheatButtonVisibility() {
+      const lockedInBoss = state.view === 'quiz' && state.mode === 'boss' && !state.isReviewMode;
+      document.getElementById('cheatBtn').classList.toggle('hidden', lockedInBoss);
+    }
+
+    function openCheatSheet() {
+      if (state.view === 'quiz' && state.mode === 'boss' && !state.isReviewMode) {
+        showToast('🔒 Rumus Kilat dikunci selama Boss Battle!');
+        return;
+      }
+      SoundFX.click();
+      document.getElementById('cheatModal').classList.remove('hidden');
+    }
+
+    function closeCheatSheet() {
+      SoundFX.click();
+      document.getElementById('cheatModal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       6. LOBBY RENDER & RESUME
+       ========================================================================= */
+    function renderLobbyFilters() {
+      const grid = document.getElementById('filterGrid');
+      grid.innerHTML = '';
+      FILTER_OPTIONS.forEach(opt => {
+        const picked = state.selectedFilter === opt.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `filter-pill${picked ? ' selected' : ''}`;
+        btn.innerHTML = `
+          <div style="min-width:0;">
+            <div class="font-mono" style="font-size:0.74rem; font-weight:800;">${opt.title}</div>
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">${opt.sub}</div>
+          </div>
+          <span class="chip" style="flex-shrink:0; background-color:${picked ? 'var(--ac-cyan)' : 'var(--bg-card)'}; color:${picked ? 'var(--ink-on-accent)' : 'var(--text-main)'};">
+            ${opt.badge}
+          </span>
+        `;
+        btn.onclick = () => {
+          SoundFX.click();
+          state.selectedFilter = opt.id;
+          renderLobbyFilters();
+          saveProgress();
+        };
+        grid.appendChild(btn);
+      });
+      document.getElementById('lobbyCountPill').textContent = `${getIdsByFilter(state.selectedFilter).length} SOAL TERPILIH`;
+    }
+
+    function selectMode(mode) {
+      SoundFX.click();
+      state.mode = mode;
+      document.getElementById('cardTraining').classList.toggle('pick-training', mode === 'training');
+      document.getElementById('cardBoss').classList.toggle('pick-boss', mode === 'boss');
+
+      const tLbl = document.getElementById('trainingPickLabel');
+      const bLbl = document.getElementById('bossPickLabel');
+      tLbl.textContent = mode === 'training' ? '● MODE DIPILIH' : '○ KLIK UNTUK MEMILIH';
+      tLbl.style.color = mode === 'training' ? 'var(--ac-sage)' : 'var(--text-muted)';
+      bLbl.textContent = mode === 'boss' ? '● MODE DIPILIH' : '○ KLIK UNTUK MEMILIH';
+      bLbl.style.color = mode === 'boss' ? 'var(--ac-rose)' : 'var(--text-muted)';
+      saveProgress();
+    }
+
+    function refreshResumeBanner() {
+      const saved = loadSaved();
+      const el = document.getElementById('resumeBanner');
+      if (saved && saved.hasSession && Array.isArray(saved.activeIds) && saved.activeIds.length > 0) {
+        const pgDone = Object.values(saved.answers || {}).filter(v => typeof v === 'number').length;
+        const esDone = Object.values(saved.essayTexts || {}).filter(v => v && v.trim().length > 0).length;
+        const tasrifDone = Object.values(saved.tasrifInputs || {}).some(v => v && v.trim().length > 0) &&
+          !(saved.essayTexts && saved.essayTexts[40] && saved.essayTexts[40].trim().length > 0) ? 1 : 0;
+        const done = Math.min(pgDone + esDone + tasrifDone, saved.activeIds.length);
+        const modeTxt = saved.mode === 'boss' ? 'Boss Battle (90m)' : 'Training Arc';
+        document.getElementById('resumeText').textContent =
+          `${modeTxt} • ${done}/${saved.activeIds.length} soal terisi${saved.finished ? ' • Sesi selesai (siap tinjau)' : ''}.`;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function resumeSavedSession() {
+      const saved = loadSaved();
+      if (!saved || !Array.isArray(saved.activeIds)) return;
+      SoundFX.click();
+
+      state.studentName = saved.studentName || document.getElementById('studentNameInput').value.trim();
+      state.mode = saved.mode === 'boss' ? 'boss' : 'training';
+      state.isReviewMode = !!saved.isReviewMode;
+      state.isRetryWrong = !!saved.isRetryWrong;
+      state.activeIds = saved.activeIds;
+      state.currentIdx = Math.min(saved.currentIdx || 0, saved.activeIds.length - 1);
+      state.answers = saved.answers || {};
+      state.essayTexts = saved.essayTexts || {};
+      state.tasrifInputs = saved.tasrifInputs || {};
+      state.tasrifCellRevealed = saved.tasrifCellRevealed || {};
+      state.tasrifAllRevealed = !!saved.tasrifAllRevealed;
+      state.rubricChecks = saved.rubricChecks || {};
+      state.rubricRevealed = saved.rubricRevealed || {};
+      state.flags = saved.flags || {};
+      state.streak = saved.streak || 0;
+      state.maxStreak = saved.maxStreak || 0;
+      state.timerSeconds = typeof saved.timerSeconds === 'number' ? saved.timerSeconds : 90 * 60;
+      state.finished = !!saved.finished;
+
+      if (state.finished && !state.isReviewMode) {
+        renderBattleReport();
+      } else {
+        enterQuizArena();
+      }
+    }
+
+    function confirmResetProgress() {
+      SoundFX.click();
+      openConfirmModal({
+        emoji: '🗑️',
+        title: 'Reset Progres IPA?',
+        body: 'Seluruh jawaban PG, isian uraian, dan rubrik tersimpan akan dihapus dari browser ini. Lanjutkan?',
+        okText: 'YA, RESET',
+        okClass: 'btn-rose',
+        onOk: () => {
+          stopTimer();
+          state.answers = {};
+          state.essayTexts = {};
+          state.tasrifInputs = {};
+          state.tasrifCellRevealed = {};
+          state.tasrifAllRevealed = false;
+          state.rubricChecks = {};
+          state.rubricRevealed = {};
+          state.flags = {};
+          state.streak = 0;
+          state.maxStreak = 0;
+          state.finished = false;
+          state.isReviewMode = false;
+          state.isRetryWrong = false;
+          localStorage.removeItem(STORAGE_KEY);
+          refreshResumeBanner();
+          showToast('🗑️ Progres IPA direset!');
+        }
+      });
+    }
+
+    /* =========================================================================
+       7. START SESSION, TIMER & VIEW SWITCHING
+       ========================================================================= */
+    function startNewSession() {
+      SoundFX.click();
+      stopTimer();
+
+      state.studentName = document.getElementById('studentNameInput').value.trim();
+      state.isReviewMode = false;
+      state.isRetryWrong = false;
+      state.activeIds = getIdsByFilter(state.selectedFilter);
+      state.currentIdx = 0;
+      state.answers = {};
+      state.essayTexts = {};
+      state.tasrifInputs = {};
+      state.tasrifCellRevealed = {};
+      state.tasrifAllRevealed = false;
+      state.rubricChecks = {};
+      state.rubricRevealed = {};
+      state.flags = {};
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.timerSeconds = 90 * 60;
+      state.finished = false;
+
+      enterQuizArena();
+      saveProgress();
+      showToast(state.mode === 'boss' ? '⏱️ Boss Battle 90 Menit dimulai!' : '🌿 Training Arc dimulai! Bismillah!');
+    }
+
+    function enterQuizArena() {
+      switchView('quiz');
+      if (state.mode === 'boss' && !state.isReviewMode && !state.finished) {
+        startTimer();
+      } else {
+        stopTimer();
+      }
+      renderQuestion();
+      updateArenaProgress();
+      renderMapDrawer();
+    }
+
+    function switchView(v) {
+      state.view = v;
+      document.getElementById('lobbyView').classList.toggle('hidden', v !== 'lobby');
+      document.getElementById('quizView').classList.toggle('hidden', v !== 'quiz');
+      document.getElementById('reportView').classList.toggle('hidden', v !== 'report');
+
+      document.getElementById('topLobbyBtn').classList.toggle('hidden', v === 'lobby');
+      document.getElementById('topMapBtn').classList.toggle('hidden', v !== 'quiz');
+      updateCheatButtonVisibility();
+
+      if (v === 'lobby') refreshResumeBanner();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBackLobby() {
+      SoundFX.click();
+      stopTimer();
+      saveProgress();
+      switchView('lobby');
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerId = setInterval(() => {
+        state.timerSeconds--;
+        updateLivePill();
+        if (state.timerSeconds % 10 === 0) saveProgress();
+        if (state.timerSeconds <= 0) {
+          stopTimer();
+          showToast('⏱️ Waktu habis! Membuka Battle Report...');
+          finishAndEvaluate();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function isAnswered(q) {
+      if (q.type === 'pg') return typeof state.answers[q.id] === 'number';
+      if (q.isTasrifTable) {
+        return Object.values(state.tasrifInputs).some(v => v && v.trim().length > 0) ||
+          !!(state.essayTexts[q.id] && state.essayTexts[q.id].trim().length > 0);
+      }
+      return !!(state.essayTexts[q.id] && state.essayTexts[q.id].trim().length > 0);
+    }
+
+    function updateLivePill() {
+      const pill = document.getElementById('arenaLivePill');
+      const icon = document.getElementById('arenaLiveIcon');
+      const txt = document.getElementById('arenaLiveText');
+
+      if (state.isReviewMode) {
+        icon.textContent = '📖';
+        txt.textContent = 'REVIEW';
+        pill.style.backgroundColor = 'var(--ac-cyan-soft)';
+        return;
+      }
+      if (state.mode === 'boss') {
+        icon.textContent = '⏱️';
+        txt.textContent = formatMMSS(state.timerSeconds);
+        pill.style.backgroundColor = state.timerSeconds < 300 ? 'var(--ac-rose-soft)' : 'var(--ac-amber-soft)';
+      } else {
+        icon.textContent = '🔥';
+        txt.textContent = `STREAK ${state.streak}`;
+        pill.style.backgroundColor = state.streak >= 3 ? 'var(--ac-sage-soft)' : 'var(--bg-elevated)';
+      }
+    }
+
+    function updateArenaProgress() {
+      const activeQs = state.activeIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const done = activeQs.filter(q => isAnswered(q)).length;
+      const total = activeQs.length || 1;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('arenaProgLabel').textContent = `${done} / ${total} TERJAWAB`;
+      document.getElementById('arenaProgPct').textContent = `${pct}%`;
+      document.getElementById('arenaProgFill').style.width = `${pct}%`;
+      updateLivePill();
+    }
+
+    /* =========================================================================
+       8. RENDER QUESTION (PG, QIRĀ’AH, WORD CHIPS, URAIAN & 3x5 TASRĪF TABLE)
+       ========================================================================= */
+    function getCurrentQuestion() {
+      const id = state.activeIds[state.currentIdx];
+      return QUESTIONS.find(q => q.id === id) || QUESTIONS[0];
+    }
+
+    function renderQuestion() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      // Top status pills
+      document.getElementById('arenaBabPill').textContent = BAB_META[q.bab].short;
+      document.getElementById('arenaSoloPill').textContent = `SOLO: ${q.solo.toUpperCase()}`;
+
+      // Special mode banner
+      const spBar = document.getElementById('specialBar');
+      if (state.isReviewMode || state.isRetryWrong) {
+        spBar.classList.remove('hidden');
+        document.getElementById('specialBarText').textContent = state.isReviewMode
+          ? '📖 MODE REVIEW: SEMUA PEMBAHASAN & RUBRIK URAIAN TERBUKA'
+          : `🎯 REMATCH MODE: ULANGI ${state.activeIds.length} SOAL YANG SALAH`;
+      } else {
+        spBar.classList.add('hidden');
+      }
+
+      // Re-trigger animation
+      const card = document.getElementById('questionCard');
+      card.classList.remove('anim-in');
+      void card.offsetWidth;
+      card.classList.add('anim-in');
+
+      // Card Header Badges
+      const numTag = q.type === 'essay' ? `URAIAN ${q.essayNum} (#${q.id})` : `NO. ${String(q.id).padStart(2, '0')}`;
+      const soloFill = q.solo === 'Extended Abstract' ? 'var(--ac-rose-soft)' :
+                       (q.solo === 'Relational' ? 'var(--ac-amber-soft)' :
+                       (q.solo === 'Multistructural' ? 'var(--ac-cyan-soft)' : 'var(--ac-sage-soft)'));
+
+      document.getElementById('qHeaderBadges').innerHTML = `
+        <span class="sticker" style="background-color:var(--ac-sage-soft); color:var(--text-main);">${numTag}</span>
+        <span class="chip">${BAB_META[q.bab].label}</span>
+        <span class="sticker tilt-r" style="background-color:${soloFill}; color:var(--text-main);">SOLO: ${q.solo}</span>
+      `;
+
+      // Flag button
+      const flagged = !!state.flags[q.id];
+      const fBtn = document.getElementById('flagBtn');
+      fBtn.style.backgroundColor = flagged ? 'var(--ac-amber)' : 'var(--bg-elevated)';
+      fBtn.style.color = flagged ? 'var(--ink-on-accent)' : 'var(--text-main)';
+      document.getElementById('flagBtnText').textContent = flagged ? 'DITANDAI RAGU' : 'RAGU-RAGU';
+
+      // Prompt Content
+      let pHtml = '';
+
+      // Special Component: PG 26 — Styled RTL Arabic Reading Passage ("Naskah Qirā'ah")
+      if (q.qiraahText) {
+        pHtml += `
+          <div class="qiraah-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <span class="sticker" style="background-color:var(--ac-sage-soft); color:var(--ac-sage);">📜 ${q.qiraahTitle}</span>
+              <span class="font-mono" style="font-size:0.65rem; font-weight:800; color:var(--text-muted);">BACALAH DENGAN SAKSAMA</span>
+            </div>
+            <div class="ar-stem" dir="rtl" style="text-align:right;">${q.qiraahText}</div>
+          </div>
+        `;
+      }
+
+      // Standard Arabic Stem Box
+      if (q.arabicStem) {
+        pHtml += `
+          <div class="arabic-box" dir="rtl">
+            <div class="ar-stem">${q.arabicStem}</div>
+          </div>
+        `;
+      }
+
+      // Special Component: PG 35 — 5 Scrambled Arabic Word Chips
+      if (q.scrambledWords) {
+        pHtml += `
+          <div class="word-chips-wrap">
+            ${q.scrambledWords.map(item => `
+              <div class="word-chip-ar">
+                <span class="word-chip-num">${item.num}</span>
+                <span class="ar-opt" dir="rtl">${item.word}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // Main Indonesian Question Text
+      pHtml += `<div class="text-q" style="font-weight:600;">${q.question}</div>`;
+      document.getElementById('qPromptWrap').innerHTML = pHtml;
+
+      // Render Answer Area & Explanation
+      const ansWrap = document.getElementById('qAnswerWrap');
+      const expWrap = document.getElementById('qExplainWrap');
+
+      if (q.type === 'pg') {
+        renderPGOptions(q, ansWrap, expWrap);
+      } else {
+        renderEssayWorkspace(q, ansWrap, expWrap);
+      }
+
+      // Bottom Nav Controls
+      document.getElementById('prevBtn').disabled = state.currentIdx === 0;
+      const isLast = state.currentIdx === state.activeIds.length - 1;
+      document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+      document.getElementById('finishBtnText').textContent = state.isReviewMode ? 'KE BATTLE REPORT' : 'SELESAI & NILAI';
+      document.getElementById('footerPos').textContent = `SOAL ${state.currentIdx + 1} / ${state.activeIds.length}`;
+    }
+
+    function renderPGOptions(q, ansWrap, expWrap) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const chosen = state.answers[q.id];
+      const hasAnswered = typeof chosen === 'number';
+      const showKey = state.isReviewMode || (state.mode === 'training' && hasAnswered);
+
+      const list = document.createElement('div');
+      list.className = 'options-list';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        let tagHtml = '';
+        if (showKey) {
+          if (idx === q.answer) {
+            btn.classList.add('correct');
+            tagHtml = `<span class="opt-tag" style="background:var(--ac-sage); color:var(--ink-on-accent);">✓ KUNCI</span>`;
+          } else if (idx === chosen && chosen !== q.answer) {
+            btn.classList.add('wrong');
+            tagHtml = `<span class="opt-tag" style="background:var(--ac-rose); color:var(--ink-on-accent);">✕ SALAH</span>`;
+          }
+          btn.disabled = true;
+        } else if (idx === chosen) {
+          btn.classList.add('selected');
+        }
+
+        const optContent = opt.isArabic
+          ? `<span class="ar-opt" dir="rtl" style="flex:1; text-align:right;">${opt.text}</span>`
+          : (opt.mixedAr
+              ? `<span class="text-opt-id" style="flex:1; font-weight:600;"><span class="ar-opt" dir="rtl">${opt.text.split(' (')[0]}</span> <span style="color:var(--text-muted);">(${opt.text.split(' (')[1] || ''}</span></span>`
+              : `<span class="text-opt-id" style="flex:1; font-weight:500;">${opt.text}</span>`);
+
+        btn.innerHTML = `
+          <span class="opt-key">${letters[idx]}</span>
+          ${optContent}
+          ${tagHtml}
+        `;
+        btn.onclick = () => selectPG(q, idx);
+        list.appendChild(btn);
+      });
+
+      ansWrap.innerHTML = '';
+      ansWrap.appendChild(list);
+
+      if (showKey) {
+        const isCorrect = chosen === q.answer;
+        const badgeBg = isCorrect ? 'var(--ac-sage-soft)' : (hasAnswered ? 'var(--ac-rose-soft)' : 'var(--ac-amber-soft)');
+        const title = isCorrect
+          ? '✓ MANTAP! JAWABANMU BENAR'
+          : (hasAnswered ? `✕ KURANG TEPAT — KUNCI JAWABAN: ${letters[q.answer]}` : `BELUM DIJAWAB — KUNCI: ${letters[q.answer]}`);
+
+        expWrap.classList.remove('hidden');
+        expWrap.innerHTML = `
+          <div class="stack-sm">
+            <div><span class="sticker" style="background-color:${badgeBg}; color:var(--text-main);">${title}</span></div>
+            <p class="text-exp" style="margin-top:4px;">
+              <strong class="font-mono" style="color:var(--ac-cyan);">// PEMBAHASAN:</strong> ${q.explanation}
+            </p>
+          </div>
+        `;
+      } else {
+        expWrap.classList.add('hidden');
+        expWrap.innerHTML = '';
+      }
+    }
+
+    function selectPG(q, idx) {
+      if (state.isReviewMode) return;
+      if (state.mode === 'training' && typeof state.answers[q.id] === 'number') return;
+
+      state.answers[q.id] = idx;
+
+      if (state.mode === 'training') {
+        if (idx === q.answer) {
+          state.streak++;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+          SoundFX.correct(state.streak);
+          if (state.streak >= 3) {
+            popComicSFX(`COMBO x${state.streak}! 🔥`, 'var(--ac-sage)');
+          } else if (q.solo === 'Extended Abstract') {
+            popComicSFX('CRITICAL! ⚡', 'var(--ac-cyan)');
+          } else {
+            popComicSFX('MANTAP! ✓', 'var(--ac-sage)');
+          }
+        } else {
+          state.streak = 0;
+          SoundFX.wrong();
+          popComicSFX('COBA LAGI!', 'var(--ac-rose)');
+        }
+      } else {
+        SoundFX.click();
+      }
+
+      saveProgress();
+      renderQuestion();
+      updateArenaProgress();
+      renderMapDrawer();
+    }
+
+    /* =========================================================================
+       9. URAIAN (36–40) + INTERACTIVE 3x5 TASRĪF LUGHAWĪ TABLE (Q40)
+       ========================================================================= */
+    function getEssayPoints(q) {
+      const checks = state.rubricChecks[q.id] || {};
+      const checkedCount = q.rubric.filter((_, i) => !!checks[i]).length;
+      // Each of the 5 essays is worth 6 points (3 rubric items x 2 pts = 6 pts)
+      return (checkedCount / q.rubric.length) * 6;
+    }
+
+    function renderEssayWorkspace(q, ansWrap, expWrap) {
+      const canShowKey = state.mode === 'training' || state.isReviewMode;
+      const revealed = state.isReviewMode || !!state.rubricRevealed[q.id];
+      const checks = state.rubricChecks[q.id] || {};
+      const checkedCount = q.rubric.filter((_, i) => !!checks[i]).length;
+      const pts = Math.round(getEssayPoints(q));
+
+      let html = '<div class="stack-md" style="margin-top:16px;">';
+
+      // Special Interactive 3x5 Tasrif Lughawi Table for Uraian 5 (Q40)
+      if (q.isTasrifTable) {
+        html += `
+          <div class="stack-sm">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="font-mono" style="font-size:0.72rem; font-weight:800; color:var(--text-muted);">
+                ✍️ TABEL TASRĪF LUGHAWĪ 3×5 (GESER KE SAMPING DI LAYAR HP):
+              </span>
+              ${canShowKey ? `
+                <button type="button" class="btn btn-sm btn-cyan" onclick="toggleRevealAllTasrif()">
+                  ${state.tasrifAllRevealed ? '🙈 SEMBUNYIKAN KUNCI TABEL' : '🔓 BUKA KUNCI TABEL TASRĪF'}
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="tasrif-scroll">
+              <table class="tasrif-table">
+                <thead>
+                  <tr>
+                    <th style="min-width:115px;">
+                      <div class="font-mono" style="font-size:0.68rem; direction:ltr;">LAFADZ / DHAMĪR</div>
+                    </th>
+                    ${q.dhamirs.map(d => `<th><div class="ar-opt" dir="rtl">${d}</div></th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${q.tasrifRows.map(row => `
+                    <tr>
+                      <td class="tasrif-row-head">
+                        <div class="ar-opt" dir="rtl">${row.label}</div>
+                        <div class="font-mono" style="font-size:0.62rem; color:var(--text-muted); direction:ltr;">${row.sub}</div>
+                      </td>
+                      ${row.answers.map((ans, cIdx) => {
+                        const cellId = `${row.key}_${cIdx}`;
+                        const val = (state.tasrifInputs[cellId] || '').replace(/"/g, '&quot;');
+                        const cellShown = canShowKey && (state.tasrifAllRevealed || !!state.tasrifCellRevealed[cellId] || state.isReviewMode);
+                        return `
+                          <td>
+                            <input type="text" class="tasrif-input" value="${val}" placeholder="اكتب..."
+                                   oninput="onTasrifInput('${cellId}', this.value)" />
+                            ${cellShown
+                              ? `<div class="tasrif-answer-pill">${ans}</div>`
+                              : (canShowKey ? `<button type="button" class="tasrif-reveal-btn" onclick="revealSingleTasrif('${cellId}')">👁️ Kunci</button>` : '')
+                            }
+                          </td>
+                        `;
+                      }).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        const savedTxt = state.essayTexts[q.id] || '';
+        html += `
+          <div>
+            <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:800; color:var(--text-muted); margin-bottom:6px;">
+              <label for="essayInput-${q.id}">✍️ TULIS JAWABAN URAIANMU:</label>
+              <span id="essayChars-${q.id}">${savedTxt.length} KARAKTER</span>
+            </div>
+            <textarea id="essayInput-${q.id}" class="essay-textarea text-opt-id"
+                      placeholder="Ketik jawabanmu di sini, lalu buka kunci & rubrik penilaian mandiri...">${savedTxt}</textarea>
+          </div>
+        `;
+      }
+
+      // Action bar for Essay Rubric
+      html += `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          ${canShowKey ? `
+            <button type="button" class="btn btn-sm btn-amber" onclick="toggleRubric(${q.id})">
+              <span>📋</span>
+              <span>${revealed ? 'SEMBUNYIKAN KUNCI & RUBRIK' : 'BUKA KUNCI & RUBRIK PENILAIAN'}</span>
+            </button>
+          ` : `
+            <span class="chip" style="padding:8px 12px; color:var(--text-muted);">
+              🔒 BOSS BATTLE: KUNCI &amp; RUBRIK TERBUKA SETELAH SELESAI
+            </span>
+          `}
+          ${revealed ? `
+            <span class="chip" style="background-color:var(--ac-sage-soft);">
+              POIN MANDIRI: ${pts} / 6 (${checkedCount}/${q.rubric.length} KRITERIA)
+            </span>
+          ` : ''}
+        </div>
+      </div>`;
+
+      ansWrap.innerHTML = html;
+
+      if (!q.isTasrifTable) {
+        const ta = document.getElementById(`essayInput-${q.id}`);
+        if (ta) {
+          ta.addEventListener('input', e => {
+            state.essayTexts[q.id] = e.target.value;
+            const c = document.getElementById(`essayChars-${q.id}`);
+            if (c) c.textContent = `${e.target.value.length} KARAKTER`;
+            updateArenaProgress();
+            renderMapDrawer();
+            saveProgress();
+          });
+        }
+      }
+
+      if (revealed) {
+        expWrap.classList.remove('hidden');
+        expWrap.innerHTML = `
+          <div class="stack-md">
+            <div>
+              <span class="sticker" style="background-color:var(--ac-cyan-soft); color:var(--ac-cyan);">📘 KUNCI JAWABAN IDEAL</span>
+              <div class="text-exp" style="margin-top:10px; padding:13px 15px; border:2px solid var(--border-main); border-radius:6px; background-color:var(--bg-arabic); white-space:pre-line;">${q.modelAnswer}</div>
+            </div>
+
+            <div class="stack-sm">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span class="font-mono" style="font-size:0.74rem; font-weight:800;">✅ RUBRIK PENILAIAN MANDIRI (CENTANG JIKA SESUAI JAWABANMU):</span>
+                <span class="font-mono" style="font-size:0.78rem; font-weight:800; color:var(--ac-sage);">${pts} / 6 POIN</span>
+              </div>
+              ${q.rubric.map((item, rIdx) => {
+                const isChecked = !!checks[rIdx];
+                return `
+                  <label class="rubric-item${isChecked ? ' checked' : ''}">
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="setRubricCheck(${q.id}, ${rIdx}, this.checked)" />
+                    <span class="text-exp" style="font-weight:500;">${item}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        expWrap.classList.add('hidden');
+        expWrap.innerHTML = '';
+      }
+    }
+
+    function onTasrifInput(cellId, value) {
+      state.tasrifInputs[cellId] = value;
+      // Sync summary to essayTexts[40] so the portal detects Q40 as answered
+      const filledCount = Object.values(state.tasrifInputs).filter(v => v && v.trim().length > 0).length;
+      state.essayTexts[40] = filledCount > 0 ? `Tasrif terisi: ${filledCount}/15 sel` : '';
+      updateArenaProgress();
+      renderMapDrawer();
+      saveProgress();
+    }
+
+    function revealSingleTasrif(cellId) {
+      SoundFX.click();
+      state.tasrifCellRevealed[cellId] = true;
+      saveProgress();
+      renderQuestion();
+    }
+
+    function toggleRevealAllTasrif() {
+      SoundFX.click();
+      state.tasrifAllRevealed = !state.tasrifAllRevealed;
+      saveProgress();
+      renderQuestion();
+    }
+
+    function toggleRubric(qId) {
+      SoundFX.click();
+      state.rubricRevealed[qId] = !state.rubricRevealed[qId];
+      saveProgress();
+      renderQuestion();
+      renderMapDrawer();
+    }
+
+    function setRubricCheck(qId, idx, checked) {
+      SoundFX.click();
+      if (!state.rubricChecks[qId]) state.rubricChecks[qId] = {};
+      state.rubricChecks[qId][idx] = checked;
+      saveProgress();
+      renderQuestion();
+      renderMapDrawer();
+    }
+
+    /* =========================================================================
+       10. NAVIGATION, FLAGS & QUESTION MAP DRAWER
+       ========================================================================= */
+    function toggleFlag() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      SoundFX.click();
+      state.flags[q.id] = !state.flags[q.id];
+      saveProgress();
+      renderQuestion();
+      renderMapDrawer();
+    }
+
+    function stepQuestion(delta) {
+      const next = state.currentIdx + delta;
+      if (next >= 0 && next < state.activeIds.length) {
+        SoundFX.click();
+        state.currentIdx = next;
+        saveProgress();
+        renderQuestion();
+        renderMapDrawer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToIdx(idx) {
+      SoundFX.click();
+      state.currentIdx = idx;
+      saveProgress();
+      renderQuestion();
+      renderMapDrawer();
+      closeMapDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMapDrawer() {
+      SoundFX.click();
+      renderMapDrawer();
+      document.getElementById('mapBackdrop').classList.remove('hidden');
+      requestAnimationFrame(() => document.getElementById('mapDrawer').classList.add('open'));
+    }
+
+    function closeMapDrawer() {
+      document.getElementById('mapDrawer').classList.remove('open');
+      setTimeout(() => document.getElementById('mapBackdrop').classList.add('hidden'), 210);
+    }
+
+    function renderMapDrawer() {
+      const wrap = document.getElementById('mapBody');
+      const items = state.activeIds.map((id, idx) => ({ q: QUESTIONS.find(x => x.id === id), idx })).filter(x => x.q);
+      const pgItems = items.filter(x => x.q.type === 'pg');
+      const esItems = items.filter(x => x.q.type === 'essay');
+
+      const buildCell = ({ q, idx }) => {
+        const isCurrent = idx === state.currentIdx;
+        const done = isAnswered(q);
+        const flagged = !!state.flags[q.id];
+        const showEval = state.isReviewMode || (state.mode === 'training' && done);
+
+        let bg = 'var(--bg-elevated)';
+        let color = 'var(--text-main)';
+
+        if (flagged && !state.isReviewMode) {
+          bg = 'var(--ac-amber)';
+          color = 'var(--ink-on-accent)';
+        } else if (q.type === 'essay') {
+          if (done || state.rubricRevealed[q.id]) {
+            bg = 'var(--ac-cyan-soft)';
+            color = 'var(--text-main)';
+          }
+        } else if (showEval && done) {
+          if (state.answers[q.id] === q.answer) {
+            bg = 'var(--ac-sage)';
+            color = 'var(--ink-on-accent)';
+          } else {
+            bg = 'var(--ac-rose)';
+            color = 'var(--ink-on-accent)';
+          }
+        } else if (done) {
+          bg = 'var(--ac-cyan)';
+          color = 'var(--ink-on-accent)';
+        }
+
+        const lbl = q.type === 'essay' ? `U${q.essayNum}` : q.id;
+        return `<button type="button" class="map-cell${isCurrent ? ' current' : ''}" style="background-color:${bg}; color:${color};" onclick="jumpToIdx(${idx})">${lbl}</button>`;
+      };
+
+      let html = '';
+      if (pgItems.length > 0) {
+        html += `<div><div class="font-mono" style="font-size:0.68rem;font-weight:800;color:var(--text-muted);margin-bottom:7px;">PILIHAN GANDA (${pgItems.length})</div><div class="map-grid">${pgItems.map(buildCell).join('')}</div></div>`;
+      }
+      if (esItems.length > 0) {
+        html += `<div><div class="font-mono" style="font-size:0.68rem;font-weight:800;color:var(--text-muted);margin-bottom:7px;">URAIAN (${esItems.length})</div><div class="map-grid">${esItems.map(buildCell).join('')}</div></div>`;
+      }
+      wrap.innerHTML = html;
+      document.getElementById('mapSub').textContent = `${items.length} SOAL AKTIF`;
+    }
+
+    /* =========================================================================
+       11. CUSTOM CONFIRM MODAL
+       ========================================================================= */
+    function openConfirmModal({ emoji, title, body, okText, okClass, onOk }) {
+      document.getElementById('cModalEmoji').textContent = emoji || '📋';
+      document.getElementById('cModalTitle').textContent = title;
+      document.getElementById('cModalBody').innerHTML = body;
+      const btn = document.getElementById('cModalOkBtn');
+      btn.textContent = okText || 'LANJUTKAN';
+      btn.className = `btn btn-sm ${okClass || 'btn-sage'}`;
+      btn.onclick = () => {
+        closeConfirmModal();
+        if (onOk) onOk();
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    function confirmFinish() {
+      SoundFX.click();
+      if (state.isReviewMode) {
+        renderBattleReport();
+        return;
+      }
+
+      const activeQs = state.activeIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const emptyCount = activeQs.filter(q => !isAnswered(q)).length;
+      const flagCount = activeQs.filter(q => !!state.flags[q.id]).length;
+
+      const msg = (emptyCount > 0 || flagCount > 0)
+        ? `Masih ada <strong>${emptyCount} soal belum terjawab</strong> dan <strong>${flagCount} soal ditandai ragu-ragu</strong>. Yakin ingin mengakhiri sesi dan membuka Battle Report?`
+        : 'Semua soal sudah terisi! Siap melihat nilai akhir dan peringkatmu di Battle Report?';
+
+      openConfirmModal({
+        emoji: '🏁',
+        title: 'Selesaikan Arena?',
+        body: msg,
+        okText: 'SELESAI & NILAI',
+        okClass: 'btn-sage',
+        onOk: () => finishAndEvaluate()
+      });
+    }
+
+    /* =========================================================================
+       12. BATTLE REPORT SCORING (35 PG = 70 PTS + 5 URAIAN = 30 PTS) & WA SHARE
+       ========================================================================= */
+    function computeReport() {
+      const activeQs = state.activeIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const pgQs = activeQs.filter(q => q.type === 'pg');
+      const esQs = activeQs.filter(q => q.type === 'essay');
+
+      let pgCorrect = 0;
+      let runStreak = 0;
+      let best = state.maxStreak;
+
+      pgQs.forEach(q => {
+        if (state.answers[q.id] === q.answer) {
+          pgCorrect++;
+          runStreak++;
+          if (runStreak > best) best = runStreak;
+        } else {
+          runStreak = 0;
+        }
+      });
+
+      const pgRawPts = pgCorrect * 2;
+      const pgMaxPts = pgQs.length * 2;
+      const esRawPts = esQs.reduce((sum, q) => sum + getEssayPoints(q), 0);
+      const esMaxPts = esQs.length * 6;
+      const totalMaxPts = pgMaxPts + esMaxPts;
+
+      // Exact 100-scale: on full 40-question set, totalMaxPts = 70 + 30 = 100 directly!
+      // On filtered subsets, scales proportionally to 100.
+      const finalScore = totalMaxPts > 0 ? Math.round(((pgRawPts + esRawPts) / totalMaxPts) * 100) : 0;
+
+      // Manga Rank Tiers
+      let rank = 'RANK C // BUTUH LATIHAN';
+      let rankColor = 'var(--ac-rose)';
+      let msg = 'Tetap semangat! Pelajari kembali Rumus Kilat IPA, baca pembahasan soal yang salah, lalu coba ulangi lagi!';
+      if (finalScore >= 92) {
+        rank = 'RANK S+ // SENSEI SAINS';
+        rankColor = 'var(--ac-sage)';
+        msg = 'MasyaAllah, luar biasa! Penguasaan konsep IPA-mu sudah sangat siap menaklukkan PSAS!';
+      } else if (finalScore >= 82) {
+        rank = 'RANK S // ILMUWAN HANDAL';
+        rankColor = 'var(--ac-sage)';
+        msg = 'Keren banget! Hampir seluruh konsep sudah kamu kuasai. Cek ulang sedikit bagian yang terlewat dan lengkapi rubrik uraian untuk tembus Rank S+!';
+      } else if (finalScore >= 72) {
+        rank = 'RANK A // PENELITI MUDA';
+        rankColor = 'var(--ac-cyan)';
+        msg = 'Capaian bagus! Tinjau kembali soal yang keliru dan pastikan poin rubrik uraian sudah dicentang ya.';
+      } else if (finalScore >= 60) {
+        rank = 'RANK B // CALON ILMUWAN';
+        rankColor = 'var(--ac-amber)';
+        msg = 'Fondasi sudah ada! Manfaatkan tombol "Ulangi Soal yang Salah" dan buka "Rumus Kilat" agar nilaimu melonjak drastis.';
+      }
+
+      // Per-Bab Mastery Breakdown
+      const babStats = [1, 2, 3, 4, 5].map(babNum => {
+        const bPg = pgQs.filter(q => q.bab === babNum);
+        const bEs = esQs.filter(q => q.bab === babNum);
+        if (bPg.length === 0 && bEs.length === 0) return null;
+
+        const bPgRight = bPg.filter(q => state.answers[q.id] === q.answer).length;
+        const bPts = bPgRight * 2 + bEs.reduce((s, q) => s + getEssayPoints(q), 0);
+        const bMax = bPg.length * 2 + bEs.length * 6;
+        const pct = bMax > 0 ? Math.round((bPts / bMax) * 100) : 0;
+
+        return {
+          bab: babNum,
+          label: BAB_META[babNum].label,
+          pgRight: bPgRight,
+          pgTotal: bPg.length,
+          esTotal: bEs.length,
+          pct
+        };
+      }).filter(Boolean);
+
+      const wrongPGs = pgQs.filter(q => state.answers[q.id] !== q.answer);
+
+      return {
+        finalScore,
+        pgCorrect,
+        pgTotal: pgQs.length,
+        esRawPts: Math.round(esRawPts),
+        esMaxPts,
+        esTotal: esQs.length,
+        maxStreak: best,
+        rank,
+        rankColor,
+        msg,
+        babStats,
+        wrongPGs
+      };
+    }
+
+    function finishAndEvaluate() {
+      stopTimer();
+      state.finished = true;
+      state.isReviewMode = true;
+      saveProgress();
+      SoundFX.victory();
+      renderBattleReport();
+    }
+
+    function renderBattleReport() {
+      const r = computeReport();
+      state.maxStreak = r.maxStreak;
+
+      const nama = state.studentName || 'Pelajar IX';
+      document.getElementById('repNameChip').textContent = `PELAJAR: ${nama.toUpperCase()}`;
+
+      const rankEl = document.getElementById('repRankTitle');
+      rankEl.textContent = r.rank;
+      rankEl.style.color = r.rankColor;
+      document.getElementById('repMsg').textContent = r.msg;
+      document.getElementById('repScoreVal').textContent = r.finalScore;
+
+      document.getElementById('repPgVal').textContent = r.pgTotal > 0 ? `${r.pgCorrect}/${r.pgTotal}` : '—';
+      document.getElementById('repEssayVal').textContent = r.esTotal > 0 ? `${r.esRawPts}/${r.esMaxPts}` : '—';
+      document.getElementById('repStreakVal').textContent = `x${r.maxStreak}`;
+      document.getElementById('repModeVal').textContent = state.mode === 'boss' ? 'BOSS BATTLE' : 'TRAINING';
+
+      // Per-Bab Mastery Bars
+      document.getElementById('babMasteryWrap').innerHTML = r.babStats.map(b => {
+        let barColor = 'var(--ac-sage)';
+        if (b.pct < 60) barColor = 'var(--ac-rose)';
+        else if (b.pct < 80) barColor = 'var(--ac-amber)';
+        const detail = b.pgTotal > 0
+          ? `PG ${b.pgRight}/${b.pgTotal}${b.esTotal > 0 ? ` + ${b.esTotal} Uraian` : ''}`
+          : `${b.esTotal} Uraian`;
+        return `
+          <div class="stack-sm" style="gap:5px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:0.75rem; font-weight:800;">
+              <span>${b.label}</span>
+              <span style="color:var(--text-muted);">${detail} &bull; <strong style="color:var(--text-main);">${b.pct}%</strong></span>
+            </div>
+            <div class="mastery-bar-track">
+              <div class="mastery-bar-fill" style="width:${b.pct}%; background-color:${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('retryWrongBtn').classList.toggle('hidden', r.wrongPGs.length === 0);
+
+      // Missed list + Essay Rubric reminder
+      let listHtml = '';
+      if (r.esTotal > 0) {
+        const firstEsIdx = state.activeIds.findIndex(id => id >= 36);
+        listHtml += `
+          <div style="padding:12px 14px; border:2px solid var(--ac-cyan); border-radius:6px; background-color:var(--ac-cyan-soft); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="font-size:0.84rem;">
+              <strong>📝 Penilaian Rubrik Uraian (No. 36–40):</strong> Poin uraian tercatat <strong>${r.esRawPts}/${r.esMaxPts}</strong>. Pastikan kamu membuka kunci jawaban &amp; mencentang rubrik agar skor akhirmu akurat!
+            </div>
+            ${firstEsIdx !== -1 ? `<button class="btn btn-sm btn-cyan" onclick="reviewFromReport(${firstEsIdx})">NILAI URAIAN →</button>` : ''}
+          </div>
+        `;
+      }
+
+      if (r.wrongPGs.length === 0 && r.pgTotal > 0) {
+        listHtml += `
+          <div style="padding:13px 15px; border:2px solid var(--ac-sage); border-radius:6px; background-color:var(--ac-sage-soft); font-family:'JetBrains Mono',monospace; font-size:0.8rem; font-weight:800;">
+            🏆 MANTAP! Seluruh soal Pilihan Ganda pada sesi ini berhasil dijawab dengan benar!
+          </div>
+        `;
+      } else {
+        const letters = ['A', 'B', 'C', 'D'];
+        listHtml += r.wrongPGs.map(q => {
+          const u = state.answers[q.id];
+          const uLabel = typeof u === 'number' ? letters[u] : 'KOSONG';
+          const qIdx = state.activeIds.indexOf(q.id);
+          return `
+            <div style="padding:11px 14px; border:2px solid var(--border-main); border-radius:6px; background-color:var(--bg-elevated); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                  <span class="chip" style="background-color:var(--ac-rose-soft);">NO. ${q.id}</span>
+                  <span class="font-mono" style="font-size:0.74rem; font-weight:800;">${BAB_META[q.bab].short} • ${q.solo}</span>
+                </div>
+                <div class="font-mono" style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">
+                  Pilihanmu: <strong style="color:var(--ac-rose);">${uLabel}</strong> &nbsp;|&nbsp; Kunci: <strong style="color:var(--ac-sage);">${letters[q.answer]}</strong>
+                </div>
+              </div>
+              <button class="btn btn-sm" onclick="reviewFromReport(${qIdx})">LIHAT PEMBAHASAN →</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('missedListWrap').innerHTML = listHtml;
+      switchView('report');
+    }
+
+    function reviewFromReport(idx) {
+      SoundFX.click();
+      state.isReviewMode = true;
+      state.currentIdx = idx;
+      enterQuizArena();
+    }
+
+    function startRetryWrong() {
+      const r = computeReport();
+      if (r.wrongPGs.length === 0) return;
+      SoundFX.click();
+      stopTimer();
+
+      const ids = r.wrongPGs.map(q => q.id);
+      state.mode = 'training';
+      state.isReviewMode = false;
+      state.isRetryWrong = true;
+      state.finished = false;
+      state.activeIds = ids;
+      state.currentIdx = 0;
+      state.streak = 0;
+      ids.forEach(id => {
+        delete state.answers[id];
+        delete state.flags[id];
+      });
+
+      saveProgress();
+      enterQuizArena();
+      showToast(`🎯 Rematch dimulai! ${ids.length} soal salah siap diperbaiki!`);
+    }
+
+    function copyReportToWhatsApp() {
+      SoundFX.click();
+      const r = computeReport();
+      const nama = state.studentName || 'Pelajar IX';
+      const modeName = state.mode === 'boss' ? 'Boss Battle (90m)' : 'Training Arc';
+      const babLines = r.babStats.map(b =>
+        `• ${b.label}: ${b.pct}% (${b.pgTotal > 0 ? `PG ${b.pgRight}/${b.pgTotal}` : `${b.esTotal} Uraian`})`
+      ).join('\n');
+
+      const msg = [
+        `🌙 *BATTLE REPORT — PSAS IPA IX (2026/2027)*`,
+        `🏫 SMPIT 'Alamy Subang`,
+        `👤 Nama: *${nama}*`,
+        `🎮 Mode: ${modeName}`,
+        `🏆 Peringkat: *${r.rank}*`,
+        `⭐ Skor Akhir: *${r.finalScore}/100*`,
+        `✅ PG Benar: ${r.pgTotal > 0 ? `${r.pgCorrect}/${r.pgTotal}` : '-'} | 📝 Uraian: ${r.esTotal > 0 ? `${r.esRawPts}/${r.esMaxPts} pt` : '-'}`,
+        `🔥 Max Streak: x${r.maxStreak}`,
+        ``,
+        `*Penguasaan per Materi:*`,
+        babLines,
+        ``,
+        `Yuk latihan bareng di Portal PSAS IX:`,
+        PORTAL_URL
+      ].join('\n');
+
+      let ok = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+
+      if (ok) {
+        showToast('📲 Laporan skor tersalin! Siap paste ke WhatsApp!');
+      } else {
+        showToast('⚠️ Gagal salin otomatis, coba tekan ulang.');
+      }
+    }
+
+    /* =========================================================================
+       13. KEYBOARD SHORTCUTS (A–D / 1–4 & ARROW LEFT / RIGHT)
+       ========================================================================= */
+    window.addEventListener('keydown', e => {
+      if (state.view !== 'quiz') return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepQuestion(-1); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepQuestion(1); return; }
+
+      const q = getCurrentQuestion();
+      if (!q || q.type !== 'pg') return;
+
+      const map = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+      const k = e.key.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(map, k)) {
+        e.preventDefault();
+        selectPG(q, map[k]);
+      }
+    });
+
+    /* =========================================================================
+       14. INITIALIZATION
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const portalTheme = localStorage.getItem('asas_portal_theme');
+        if (portalTheme === 'paper' || portalTheme === 'night') state.theme = portalTheme;
+
+        const portalScale = localStorage.getItem('asas_portal_scale');
+        if (['sm', 'md', 'lg'].includes(portalScale)) state.scale = portalScale;
+
+        const portalAudio = localStorage.getItem('asas_portal_audio');
+        if (portalAudio === '0') state.sound = false;
+
+        const sharedName = localStorage.getItem('asas_student_name');
+        if (sharedName) state.studentName = sharedName;
+      } catch (e) {}
+
+      const saved = loadSaved();
+      if (saved) {
+        if (saved.studentName) state.studentName = saved.studentName;
+        if (saved.selectedFilter) state.selectedFilter = saved.selectedFilter;
+        if (saved.mode === 'boss' || saved.mode === 'training') state.mode = saved.mode;
+      }
+
+      SoundFX.enabled = state.sound;
+      document.getElementById('soundIcon').textContent = state.sound ? '🔊' : '🔇';
+
+      const nameInput = document.getElementById('studentNameInput');
+      nameInput.value = state.studentName;
+      nameInput.addEventListener('input', e => {
+        state.studentName = e.target.value.trim();
+        saveProgress();
+      });
+
+      applyTheme(state.theme);
+      setFontScale(state.scale);
+      renderLobbyFilters();
+      selectMode(state.mode);
+      refreshResumeBanner();
+      switchView('lobby');
+    });
+  </script>
+</body>
+</html>
