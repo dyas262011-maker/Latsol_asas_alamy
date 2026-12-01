@@ -1,167 +1,2925 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="night" data-scale="md">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASAS FIKIH IX // MANGA BRUTALIST ARENA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
-<style>
-:root,[data-theme="night"]{--bg-page:#171920;--bg-card:#21242e;--bg-elevated:#2a2e3b;--bg-input:#1a1d26;--text-main:#e9edf5;--text-muted:#a5afc4;--border-main:#3b4254;--shadow-hard:#0d0f14;--ink:#171920;--sage:#b6de6a;--cyan:#76d4d8;--rose:#e87b9c;--amber:#eac06e;--dot:rgba(233,237,245,.045)}
-[data-theme="paper"]{--bg-page:#f2ede2;--bg-card:#faf7f0;--bg-elevated:#efe9dc;--bg-input:#fbf9f4;--text-main:#232630;--text-muted:#5a6070;--border-main:#232630;--shadow-hard:#232630;--ink:#faf7f0;--sage:#5d8a3a;--cyan:#1f8a8c;--rose:#c95b48;--amber:#c98a2c;--dot:rgba(35,38,48,.055)}
-[data-scale="sm"]{--scale:.92}[data-scale="md"]{--scale:1}[data-scale="lg"]{--scale:1.14}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg-page);color:var(--text-main);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;background-image:radial-gradient(var(--dot) 1.3px,transparent 1.3px);background-size:16px 16px;min-height:100vh}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}.mono{font-family:'JetBrains Mono',monospace}.head{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em}
-.container{width:min(100% - 28px,1000px);margin:auto}.topbar{position:sticky;top:0;z-index:10;background:var(--bg-card);border-bottom:3px solid var(--border-main)}.topinner{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;flex-wrap:wrap}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{border:2.5px solid var(--border-main);box-shadow:4px 4px 0 var(--shadow-hard);border-radius:7px;background:var(--bg-elevated);padding:9px 13px;font:800 .73rem 'JetBrains Mono';text-transform:uppercase}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow-hard)}.sage{background:var(--sage);color:var(--ink)}.cyan{background:var(--cyan);color:var(--ink)}.rose{background:var(--rose);color:var(--ink)}.amber{background:var(--amber);color:var(--ink)}
-main{padding:22px 0 55px}.stack{display:flex;flex-direction:column;gap:17px}.panel{background:var(--bg-card);border:2.5px solid var(--border-main);box-shadow:5px 5px 0 var(--shadow-hard);border-radius:8px;padding:19px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 12deg at 94% 10%,rgba(182,222,106,.045) 0deg 2deg,transparent 2deg 11deg)}.hero>*{position:relative;z-index:1}.sticker{display:inline-block;border:2px solid var(--border-main);box-shadow:3px 3px 0 var(--shadow-hard);border-radius:5px;padding:4px 9px;font:800 .66rem 'Space Grotesk';text-transform:uppercase;transform:rotate(-1deg)}.title{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;text-transform:uppercase;margin:13px 0}.hl{background:rgba(182,222,106,.13);border:2px solid var(--sage);padding:0 9px;border-radius:5px;color:var(--sage)}.muted{color:var(--text-muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.stat{background:var(--bg-elevated);border:2px solid var(--border-main);border-radius:6px;text-align:center;padding:9px 4px}.stat strong{display:block;font:800 1.3rem 'JetBrains Mono'}.stat small{font:700 .6rem 'JetBrains Mono';color:var(--text-muted)}
-.grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:740px){.grid{grid-template-columns:1fr 1fr}}
-.input{width:100%;padding:11px;border:2px solid var(--border-main);border-radius:6px;background:var(--bg-input);margin-top:6px}
-.filters{display:flex;flex-wrap:wrap;gap:8px}.filter{padding:8px 10px;border:2px solid var(--border-main);border-radius:6px;background:var(--bg-elevated);font-size:.78rem;font-weight:700}.filter.active{border-color:var(--cyan);background:rgba(118,212,216,.14)}
-.hide{display:none!important}.arenahead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.progress{height:11px;border:2px solid var(--border-main);background:var(--bg-input);border-radius:4px;overflow:hidden;margin-top:9px}.progress>div{height:100%;background:var(--sage);width:0;transition:width .2s}
-.qmeta{font:800 .7rem 'JetBrains Mono';color:var(--cyan);text-transform:uppercase}.qtext{font-size:calc(1rem * var(--scale));line-height:1.75;margin:10px 0 15px}.opts{display:grid;gap:10px}.opt{display:flex;align-items:flex-start;gap:11px;text-align:left;width:100%;padding:12px;border:2.5px solid var(--border-main);box-shadow:4px 4px 0 var(--shadow-hard);border-radius:7px;background:var(--bg-elevated);font-size:calc(.94rem * var(--scale));line-height:1.55}.opt b{flex:0 0 31px;height:31px;border:2px solid var(--border-main);border-radius:5px;display:grid;place-items:center;font:800 .8rem 'JetBrains Mono';background:var(--bg-card)}.opt.selected{border-color:var(--cyan);background:rgba(118,212,216,.14)}.opt.correct{border-color:var(--sage);background:rgba(182,222,106,.14)}.opt.wrong{border-color:var(--rose);background:rgba(232,123,156,.14)}
-.explain{margin-top:15px;padding:13px;border:2px solid var(--border-main);border-radius:6px;background:var(--bg-input);font-size:.88rem}.nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px}.essaybox{width:100%;min-height:130px;padding:12px;background:var(--bg-input);border:2px solid var(--border-main);border-radius:6px;resize:vertical}.arabic{font:700 1.55rem/2 'Amiri',serif;direction:rtl;text-align:right}.answerkey{padding:13px;border:2px solid var(--sage);border-radius:6px;background:rgba(182,222,106,.1);margin-top:12px}.map{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:12px}.map button{padding:8px 2px;border:2px solid var(--border-main);border-radius:5px;background:var(--bg-elevated);font:800 .72rem 'JetBrains Mono'}.map button.done{border-color:var(--sage);background:rgba(182,222,106,.13)}.map button.current{outline:2px solid var(--amber)}.footer{text-align:center;color:var(--text-muted);font:700 .65rem 'JetBrains Mono';margin-top:22px}
-@media(max-width:420px){.panel{padding:15px}.map{grid-template-columns:repeat(6,1fr)}.btn{padding:8px 9px;font-size:.66rem}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS FIKIH IX // MANGA BRUTALIST ARENA (EYE-CARE EDITION)</title>
+  <meta name="description" content="Latihan Soal Prediksi ASAS Fikih Ibadah Kelas IX SMPIT ’Alamy Subang 2026/2027 — 40 PG &amp; 5 Uraian, desain Manga Brutalist ramah mata." />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono & Amiri (Harakaat Jernih) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. EYE-CARE DESIGN TOKENS (LOW-GLARE MANGA BRUTALIST)
+          - Bebas #000000 pekat & bebas #FFFFFF silau di seluruh elemen.
+          - Tersinkron dengan portal melalui localStorage `asas_portal_theme`.
+       ========================================================================= */
+    :root,
+    [data-theme="night"] {
+      --bg-page: #171920;
+      --bg-card: #21242E;
+      --bg-elevated: #2A2E3B;
+      --bg-arabic: #1C1F29;
+      --bg-input: #1A1D26;
+      --text-main: #E9EDF5;
+      --text-muted: #A5AFC4;
+      --border-main: #3B4254;
+      --shadow-hard: #0D0F14;
+      --ink-on-accent: #171920;
+
+      /* Soft Pastel-Phosphor Accents */
+      --ac-sage: #B6DE6A;
+      --ac-sage-soft: rgba(182, 222, 106, 0.16);
+      --ac-cyan: #76D4D8;
+      --ac-cyan-soft: rgba(118, 212, 216, 0.16);
+      --ac-rose: #E87B9C;
+      --ac-rose-soft: rgba(232, 123, 156, 0.16);
+      --ac-amber: #EAC06E;
+      --ac-amber-soft: rgba(234, 192, 110, 0.17);
+
+      --halftone-dot: rgba(233, 237, 245, 0.045);
+      --speedline-tint: rgba(182, 222, 106, 0.05);
+      --overlay-bg: rgba(13, 15, 20, 0.76);
+      --highlight-underline: #EAC06E;
+    }
+
+    [data-theme="paper"] {
+      --bg-page: #F2EDE2;
+      --bg-card: #FAF7F0;
+      --bg-elevated: #EFE9DC;
+      --bg-arabic: #F5EFE3;
+      --bg-input: #FBF9F4;
+      --text-main: #232630;
+      --text-muted: #5A6070;
+      --border-main: #232630;
+      --shadow-hard: #232630;
+      --ink-on-accent: #FAF7F0;
+
+      /* Risograph Muted Accents */
+      --ac-sage: #5D8A3A;
+      --ac-sage-soft: rgba(93, 138, 58, 0.15);
+      --ac-cyan: #1F8A8C;
+      --ac-cyan-soft: rgba(31, 138, 140, 0.14);
+      --ac-rose: #C95B48;
+      --ac-rose-soft: rgba(201, 91, 72, 0.15);
+      --ac-amber: #C98A2C;
+      --ac-amber-soft: rgba(201, 138, 44, 0.16);
+
+      --halftone-dot: rgba(35, 38, 48, 0.055);
+      --speedline-tint: rgba(35, 38, 48, 0.04);
+      --overlay-bg: rgba(35, 38, 48, 0.56);
+      --highlight-underline: #C95B48;
+    }
+
+    /* Dynamic Font Scaling (A- / A / A+) untuk teks Latin & Arab sekaligus */
+    [data-scale="sm"] { --font-scale: 0.9; }
+    [data-scale="md"] { --font-scale: 1; }
+    [data-scale="lg"] { --font-scale: 1.15; }
+
+    /* =========================================================================
+       2. RESET, BASE TYPOGRAPHY & HALFTONE TEXTURE
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-image: radial-gradient(var(--halftone-dot) 1.35px, transparent 1.35px);
+      background-size: 16px 16px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; color: inherit; }
+
+    .font-head {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       3. ARABIC TYPOGRAPHY (CRITICAL — SYAKAL & HARAKAT SUPER JELAS)
+       ========================================================================= */
+    .ar-stem {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: calc(1.45rem * var(--font-scale));
+      line-height: 2.25;
+      letter-spacing: 0;
+      word-spacing: 2px;
+      font-weight: 700;
+    }
+
+    .ar-opt {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: calc(1.3rem * var(--font-scale));
+      line-height: 2.25;
+      letter-spacing: 0;
+      word-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    .ar-inline {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: calc(1.25rem * var(--font-scale));
+      line-height: 2.1;
+      font-weight: 700;
+      display: inline-block;
+      padding: 0 3px;
+    }
+
+    .ar-ul {
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 7px;
+      text-decoration-color: var(--highlight-underline);
+      padding: 0 4px;
+      border-radius: 3px;
+      background-color: var(--ac-amber-soft);
+    }
+
+    .text-q {
+      font-size: calc(1.02rem * var(--font-scale));
+      line-height: 1.68;
+    }
+
+    .text-opt-id {
+      font-size: calc(0.95rem * var(--font-scale));
+      line-height: 1.6;
+    }
+
+    .text-exp {
+      font-size: calc(0.92rem * var(--font-scale));
+      line-height: 1.68;
+    }
+
+    /* =========================================================================
+       4. LAYOUT & MANGA BRUTALIST PRIMITIVES
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 22px; }
+    }
+
+    .main-wrap {
+      padding-top: 22px;
+      padding-bottom: 52px;
+    }
+
+    .stack-lg { display: flex; flex-direction: column; gap: 20px; }
+    .stack-md { display: flex; flex-direction: column; gap: 14px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 740px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .grid-lobby-cfg {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .grid-lobby-cfg { grid-template-columns: 5fr 7fr; }
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 2.5px solid var(--border-main);
+      box-shadow: 5px 5px 0 var(--shadow-hard);
+      border-radius: 8px;
+      padding: 18px;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    @media (min-width: 640px) {
+      .panel { padding: 24px; }
+    }
+
+    .speedlines {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .speedlines::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: repeating-conic-gradient(
+        from 12deg at 92% 14%,
+        var(--speedline-tint) 0deg 2.2deg,
+        transparent 2.2deg 11deg
+      );
+      z-index: 0;
+    }
+
+    .speedlines > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Tilted Manga Sticker */
+    .sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+      border-radius: 5px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      transform: rotate(-1.4deg);
+      line-height: 1.2;
+    }
+
+    .sticker.tilt-r { transform: rotate(1.4deg); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-elevated);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    /* Tactile Brutalist Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.16s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--shadow-hard);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--shadow-hard);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.7rem;
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+    }
+
+    .btn-lg {
+      padding: 14px 20px;
+      font-size: 0.88rem;
+    }
+
+    .btn-sage { background-color: var(--ac-sage); color: var(--ink-on-accent); }
+    .btn-cyan { background-color: var(--ac-cyan); color: var(--ink-on-accent); }
+    .btn-rose { background-color: var(--ac-rose); color: var(--ink-on-accent); }
+    .btn-amber { background-color: var(--ac-amber); color: var(--ink-on-accent); }
+
+    /* =========================================================================
+       5. STICKY TOPBAR
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background-color: var(--bg-card);
+      border-bottom: 3px solid var(--border-main);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .scale-group {
+      display: inline-flex;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--bg-elevated);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+    }
+
+    .scale-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+
+    .scale-btn + .scale-btn {
+      border-left: 2px solid var(--border-main);
+    }
+
+    .scale-btn.active {
+      background-color: var(--ac-sage);
+      color: var(--ink-on-accent);
+    }
+
+    .hide-xs { display: none; }
+    @media (min-width: 580px) { .hide-xs { display: inline; } }
+
+    .hide-md { display: none; }
+    @media (min-width: 820px) { .hide-md { display: inline; } }
+
+    /* =========================================================================
+       6. LOBBY COMPONENTS
+       ========================================================================= */
+    .hero-title {
+      font-size: clamp(1.75rem, 4.5vw, 2.85rem);
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin: 12px 0 8px;
+    }
+
+    .hero-tag-hl {
+      display: inline-block;
+      padding: 1px 10px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--ac-sage-soft);
+      color: var(--ac-sage);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 13px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .input-field:focus { border-color: var(--ac-cyan); }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mini-stat {
+      padding: 10px 6px;
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-elevated);
+      text-align: center;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 540px) {
+      .filter-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .filter-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      text-align: left;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-elevated);
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .filter-pill:hover { transform: translate(-1px, -1px); }
+
+    .filter-pill.selected {
+      background-color: var(--ac-cyan-soft);
+      border-color: var(--ac-cyan);
+    }
+
+    .mode-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mode-card.pick-training {
+      border-color: var(--ac-sage);
+      box-shadow: 5px 5px 0 var(--ac-sage);
+    }
+
+    .mode-card.pick-boss {
+      border-color: var(--ac-rose);
+      box-shadow: 5px 5px 0 var(--ac-rose);
+    }
+
+    .resume-banner {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 2.5px solid var(--ac-cyan);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       7. QUIZ ARENA COMPONENTS
+       ========================================================================= */
+    .arena-status-bar {
+      background-color: var(--bg-card);
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .arena-status-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prog-track {
+      height: 11px;
+      width: 100%;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      background-color: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--ac-sage);
+      transition: width 0.3s ease;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-elevated);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    /* Arabic Passage & Sentence Box */
+    .arabic-box {
+      padding: 18px 20px;
+      border: 2.5px solid var(--border-main);
+      border-right: 6px solid var(--ac-cyan);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-arabic);
+      text-align: right;
+    }
+
+    .qiraah-box {
+      padding: 18px 20px;
+      border: 2.5px solid var(--border-main);
+      border-right: 6px solid var(--ac-sage);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-arabic);
+    }
+
+    /* Word Chips for PG 35 (Scrambled Arabic Words) */
+    .word-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 14px;
+      border: 2.5px dashed var(--border-main);
+      border-radius: 7px;
+      background-color: var(--bg-arabic);
+      direction: rtl;
+    }
+
+    .word-chip-ar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 3px 3px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-card);
+    }
+
+    .word-chip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      background-color: var(--ac-amber);
+      color: var(--ink-on-accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    /* Option Buttons */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      border-color: var(--ac-cyan);
+      box-shadow: 5px 5px 0 var(--ac-cyan);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--shadow-hard);
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-btn.selected {
+      background-color: var(--ac-cyan-soft);
+      border-color: var(--ac-cyan);
+    }
+
+    .opt-btn.correct {
+      background-color: var(--ac-sage-soft);
+      border-color: var(--ac-sage);
+    }
+
+    .opt-btn.wrong {
+      background-color: var(--ac-rose-soft);
+      border-color: var(--ac-rose);
+    }
+
+    .opt-key {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-card);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .opt-btn.selected .opt-key { background-color: var(--ac-cyan); color: var(--ink-on-accent); }
+    .opt-btn.correct .opt-key { background-color: var(--ac-sage); color: var(--ink-on-accent); }
+    .opt-btn.wrong .opt-key { background-color: var(--ac-rose); color: var(--ink-on-accent); }
+
+    .opt-tag {
+      margin-left: auto;
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 7px;
+      background-color: var(--bg-elevated);
+    }
+
+    /* Essay & Tasrif Table */
+    .essay-textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 14px;
+      border: 2.5px solid var(--border-main);
+      border-radius: 7px;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      resize: vertical;
+      outline: none;
+    }
+
+    .essay-textarea:focus { border-color: var(--ac-cyan); }
+
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rubric-item.checked {
+      background-color: var(--ac-sage-soft);
+      border-color: var(--ac-sage);
+    }
+
+    .rubric-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--ac-sage);
+    }
+
+    /* Interactive 3x5 Tasrif Lughawi Table (Horizontal Scroll on Mobile) */
+    .tasrif-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 2.5px solid var(--border-main);
+      border-radius: 7px;
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      background-color: var(--bg-arabic);
+    }
+
+    .tasrif-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      direction: rtl;
+    }
+
+    .tasrif-table th,
+    .tasrif-table td {
+      border: 2px solid var(--border-main);
+      padding: 10px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .tasrif-table thead th {
+      background-color: var(--ac-amber-soft);
+      color: var(--text-main);
+    }
+
+    .tasrif-row-head {
+      background-color: var(--bg-elevated);
+      min-width: 115px;
+    }
+
+    .tasrif-input {
+      width: 100%;
+      min-width: 98px;
+      padding: 6px 8px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: calc(1.25rem * var(--font-scale));
+      line-height: 1.9;
+      text-align: center;
+      direction: rtl;
+      outline: none;
+    }
+
+    .tasrif-input:focus { border-color: var(--ac-cyan); }
+
+    .tasrif-reveal-btn {
+      margin-top: 5px;
+      padding: 3px 7px;
+      border: 1.5px solid var(--border-main);
+      border-radius: 4px;
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 800;
+      cursor: pointer;
+      direction: ltr;
+    }
+
+    .tasrif-answer-pill {
+      margin-top: 6px;
+      padding: 3px 8px;
+      border: 2px solid var(--ac-sage);
+      border-radius: 5px;
+      background-color: var(--ac-sage-soft);
+      color: var(--text-main);
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: calc(1.25rem * var(--font-scale));
+      line-height: 2;
+      font-weight: 700;
+      direction: rtl;
+    }
+
+    /* =========================================================================
+       8. BATTLE REPORT, CHEAT SHEET MODAL & MAP DRAWER
+       ========================================================================= */
+    .report-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .report-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .score-stamp {
+      padding: 18px 26px;
+      border: 3px solid var(--border-main);
+      box-shadow: 5px 5px 0 var(--shadow-hard);
+      border-radius: 8px;
+      background-color: var(--ac-amber-soft);
+      text-align: center;
+      min-width: 175px;
+    }
+
+    .report-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .report-stats { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .report-stat-box {
+      padding: 13px 14px;
+      border: 2px solid var(--border-main);
+      border-radius: 6px;
+      background-color: var(--bg-elevated);
+    }
+
+    .mastery-bar-track {
+      height: 15px;
+      width: 100%;
+      border: 2px solid var(--border-main);
+      border-radius: 4px;
+      background-color: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .mastery-bar-fill {
+      height: 100%;
+      transition: width 0.45s ease;
+    }
+
+    /* Drawer Peta Soal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background-color: var(--overlay-bg);
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 56;
+      width: 92%;
+      max-width: 420px;
+      background-color: var(--bg-card);
+      border-left: 3px solid var(--border-main);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+    }
+
+    .drawer-panel.open { transform: translateX(0); }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .map-cell {
+      height: 39px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .map-cell.current {
+      outline: 3px solid var(--ac-amber);
+      outline-offset: 2px;
+    }
+
+    /* Modal (Confirm + Catatan Kilat Cheat Sheet) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background-color: var(--overlay-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .cheat-modal-box {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cheat-scroll {
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--border-main);
+      font-size: 0.84rem;
+    }
+
+    .cheat-table th,
+    .cheat-table td {
+      border: 1.5px solid var(--border-main);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .cheat-table th {
+      background-color: var(--bg-elevated);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ac-cyan);
+    }
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .month-card {
+      padding: 8px 10px;
+      border: 2px solid var(--border-main);
+      border-radius: 5px;
+      background-color: var(--bg-arabic);
+      text-align: center;
+    }
+
+    /* SFX Balloon & Toasts */
+    .sfx-layer {
+      position: fixed;
+      top: 74px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+    }
+
+    .sfx-pop {
+      padding: 7px 18px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.18rem;
+      text-transform: uppercase;
+      animation: sfxBurst 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .toast-layer {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 75;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      padding: 11px 14px;
+      border: 2.5px solid var(--border-main);
+      box-shadow: 4px 4px 0 var(--shadow-hard);
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      animation: gentleIn 0.22s ease forwards;
+    }
+
+    @keyframes gentleIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sfxBurst {
+      0% { opacity: 0; transform: scale(0.75) rotate(-6deg) translateY(10px); }
+      26% { opacity: 1; transform: scale(1.06) rotate(-2deg) translateY(0); }
+      72% { opacity: 1; transform: scale(1) rotate(-2.5deg) translateY(-4px); }
+      100% { opacity: 0; transform: scale(1.02) rotate(-1deg) translateY(-16px); }
+    }
+
+    .anim-in { animation: gentleIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-page); }
+    ::-webkit-scrollbar-thumb { background: var(--border-main); border-radius: 4px; }
+  </style>
 </head>
 <body>
-<header class="topbar"><div class="container topinner">
-  <div class="row"><span class="sticker" style="color:var(--sage)">ASAS 2026/2027</span><strong class="head">FIKIH IX // ARENA</strong></div>
-  <div class="row"><button class="btn" id="themeBtn">◐ TEMA</button><button class="btn" id="fontBtn">A− / A / A+</button><button class="btn" id="soundBtn">♪ SUARA: OFF</button></div>
-</div></header>
-<main class="container stack">
-<section id="lobby" class="stack">
- <div class="panel hero">
-  <div class="row"><span class="sticker" style="color:var(--sage)">★ SMPIT 'ALAMY SUBANG • KELAS IX</span><span class="sticker" style="color:var(--cyan)">MANGA BRUTALIST EDITION</span></div>
-  <h1 class="head title">FIKIH <span class="hl">IX</span></h1>
-  <div class="mono" style="font-size:.78rem;color:var(--amber);font-weight:800">45 SOAL PREDIKSI • 40 PILIHAN GANDA + 5 URAIAN</div>
-  <p class="muted" style="margin-top:10px">Latihan ASAS berdasarkan kisi-kisi Fikih Ibadah kelas IX: ketentuan puasa, ibadah haji dan umrah, tempat-tempat penting di sekitar Ka'bah, serta amalan manasik. Disertai pembahasan PG dan pedoman jawaban uraian.</p>
-  <div class="stats"><div class="stat"><strong style="color:var(--sage)">40</strong><small>PILIHAN GANDA</small></div><div class="stat"><strong style="color:var(--cyan)">05</strong><small>URAIAN</small></div><div class="stat"><strong style="color:var(--amber)">45</strong><small>TOTAL SOAL</small></div></div>
-  <p class="muted" style="font-size:.78rem">Catatan: ini latihan prediksi, bukan bocoran atau jaminan soal ujian. Materi disusun mengikuti seluruh indikator pada kisi-kisi yang diberikan.</p>
- </div>
- <div class="grid">
-  <div class="panel stack">
-   <h2 class="head">01 // PROFIL PELAJAR</h2>
-   <label class="mono muted" style="font-size:.7rem">NAMA SISWA (OPSIONAL)</label><input id="student" class="input" placeholder="Tulis nama kamu...">
-   <div class="muted" style="font-size:.82rem">Mode latihan: pilih jawaban untuk melihat benar/salah dan pembahasan. Uraian dapat diketik dan diperiksa memakai pedoman jawaban.</div>
-   <button class="btn cyan" id="startBtn">⚔ MULAI LATIHAN</button>
+
+  <!-- OVERLAY BALON SFX KOMIK -->
+  <div id="sfxLayer" class="sfx-layer" aria-live="polite"></div>
+
+  <!-- TOAST LAYER -->
+  <div id="toastLayer" class="toast-layer" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       STICKY TOPBAR
+       ========================================================================= -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <!-- Kiri: Kembali ke Portal + Lobby -->
+        <div class="topbar-left">
+          <a href="https://latsolasas.vercel.app/" target="_blank" rel="noopener" class="btn btn-sm btn-amber" onclick="SoundFX.click()" title="Kembali ke Portal Mapel">
+            ← PORTAL
+          </a>
+          <button id="topLobbyBtn" class="btn btn-sm hidden" onclick="goBackLobby()" title="Kembali ke Lobby Fikih">
+            ◈ LOBBY
+          </button>
+          <div class="hide-md">
+            <div class="font-head" style="font-size:0.88rem; line-height:1.1;">FIKIH IX</div>
+            <div class="font-mono" style="font-size:0.62rem; font-weight:700; color:var(--text-muted);">ASAS GANJIL 2026/2027</div>
+          </div>
+        </div>
+
+        <!-- Kanan: Catatan Kilat, Font Scale, Theme, Sound, Peta Soal -->
+        <div class="topbar-right">
+          <!-- Tombol Catatan Kilat (Aktif di Lobby & Training Arc; terkunci di Boss Battle) -->
+          <button id="cheatBtn" class="btn btn-sm btn-cyan" onclick="openCheatSheet()" title="Buka Catatan Kilat Fikih">
+            <span>📘</span>
+            <span class="hide-xs">CATATAN KILAT</span>
+          </button>
+
+          <!-- Font Size Stepper (A- / A / A+) -->
+          <div class="scale-group" role="group" aria-label="Ukuran Teks">
+            <button id="scale-sm" class="scale-btn" onclick="setFontScale('sm')" title="Teks Kecil">A-</button>
+            <button id="scale-md" class="scale-btn" onclick="setFontScale('md')" title="Teks Normal">A</button>
+            <button id="scale-lg" class="scale-btn" onclick="setFontScale('lg')" title="Teks Besar">A+</button>
+          </div>
+
+          <!-- Theme Toggle (Sync dengan `asas_portal_theme`) -->
+          <button id="themeBtn" class="btn btn-sm" onclick="toggleTheme()" title="Ganti Tema Ramah Mata">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel" class="hide-md">NIGHT INK</span>
+          </button>
+
+          <!-- Sound Toggle -->
+          <button id="soundBtn" class="btn btn-sm" onclick="toggleSound()" title="Suara Arcade Lembut" aria-label="Toggle Suara">
+            <span id="soundIcon">🔊</span>
+          </button>
+
+          <!-- Question Map Drawer Button (Muncul di Arena) -->
+          <button id="topMapBtn" class="btn btn-sm btn-sage hidden" onclick="openMapDrawer()" title="Buka Peta Soal 1–45">
+            <span>🗺️</span>
+            <span class="hide-xs">PETA</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       KONTEN UTAMA
+       ========================================================================= -->
+  <main class="container main-wrap">
+
+    <!-- =======================================================================
+         VIEW 1: LOBBY / START SCREEN
+         ======================================================================= -->
+    <section id="lobbyView" class="stack-lg anim-in">
+      <!-- HERO BANNER -->
+      <div class="panel speedlines">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span class="sticker" style="background-color:var(--ac-sage-soft); color:var(--ac-sage);">★ SMPIT 'ALAMY SUBANG • ASAS GANJIL 2026/2027</span>
+          <span class="sticker tilt-r" style="background-color:var(--ac-cyan-soft); color:var(--ac-cyan);">EYE-CARE MANGA EDITION</span>
+        </div>
+
+        <h1 class="font-head hero-title">
+          Fikih <span class="hero-tag-hl">IX</span>
+        </h1>
+        <div class="font-mono" style="font-size:0.78rem; font-weight:800; color:var(--ac-amber); margin-bottom:10px;">
+          45 SOAL PREDIKSI SESUAI KISI-KISI (40 PG + 5 URAIAN)
+        </div>
+
+        <p style="font-size:0.92rem; color:var(--text-muted); max-width:660px;">Latih <strong>Puasa</strong> (pengertian, rukun, syarat, niat, dalil) dan <strong>Haji &amp; Umrah</strong> (dalil, manasik, miqat, tawaf, sa\'i, Ka\'bah). Soal mengikuti kisi-kisi ASAS Fikih Ibadah, lengkap dengan pembahasan dan rubrik uraian.</p>
+
+        <!-- Resume Banner jika ada progres tersimpan di `asas_barab_ix_2026_v1` -->
+        <div id="resumeBanner" class="resume-banner hidden">
+          <div>
+            <div class="font-mono" style="font-size:0.74rem; font-weight:800; color:var(--ac-cyan);">💾 PROGRES TERSIMPAN DITEMUKAN</div>
+            <div id="resumeText" style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-sm btn-sage" onclick="resumeSavedSession()">▶ LANJUTKAN PROGRES</button>
+            <button class="btn btn-sm btn-rose" onclick="confirmResetProgress()">✕ RESET PROGRES</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFIL SISWA + FILTER BAB -->
+      <div class="grid-lobby-cfg">
+        <div class="panel stack-md">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 class="font-head" style="font-size:0.95rem; text-transform:uppercase;">01 // PROFIL PELAJAR</h2>
+            <span class="chip">OPSIONAL</span>
+          </div>
+
+          <div>
+            <label for="studentNameInput" class="font-mono" style="display:block; font-size:0.68rem; font-weight:800; color:var(--text-muted); margin-bottom:6px;">
+              NAMA SISWA (UNTUK BATTLE REPORT &amp; WHATSAPP)
+            </label>
+            <input id="studentNameInput" class="input-field" type="text" maxlength="32" placeholder="Contoh: Raka IX-A / Salma..." />
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <div class="font-mono" style="font-size:1.2rem; font-weight:800; color:var(--ac-sage);">40</div>
+              <div class="font-mono" style="font-size:0.62rem; font-weight:700; color:var(--text-muted);">PG (80 PT)</div>
+            </div>
+            <div class="mini-stat">
+              <div class="font-mono" style="font-size:1.2rem; font-weight:800; color:var(--ac-cyan);">05</div>
+              <div class="font-mono" style="font-size:0.62rem; font-weight:700; color:var(--text-muted);">URAIAN (20 PT)</div>
+            </div>
+            <div class="mini-stat">
+              <div class="font-mono" style="font-size:1.2rem; font-weight:800; color:var(--ac-amber);">90m</div>
+              <div class="font-mono" style="font-size:0.62rem; font-weight:700; color:var(--text-muted);">SIMULASI</div>
+            </div>
+          </div>
+
+          <button class="btn btn-sm btn-cyan" style="width:100%;" onclick="openCheatSheet()">
+            📘 BUKA CATATAN KILAT Fikih
+          </button>
+        </div>
+
+        <div class="panel stack-md">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2 class="font-head" style="font-size:0.95rem; text-transform:uppercase;">02 // PILIH FILTER MATERI</h2>
+            <span id="lobbyCountPill" class="chip" style="background-color:var(--ac-amber-soft);">45 SOAL TERPILIH</span>
+          </div>
+          <div id="filterGrid" class="filter-grid"></div>
+        </div>
+      </div>
+
+      <!-- MODE SELECTOR -->
+      <div class="grid-2">
+        <div id="cardTraining" class="panel mode-card pick-training" onclick="selectMode('training')">
+          <div class="stack-sm">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="sticker" style="background-color:var(--ac-sage-soft); color:var(--ac-sage);">🌿 TRAINING ARC</span>
+              <span class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted);">SANTAI • TANPA TIMER</span>
+            </div>
+            <h3 class="font-head" style="font-size:1.15rem; margin-top:4px;">LATIHAN + PEMBAHASAN INSTAN</h3>
+            <p style="font-size:0.87rem; color:var(--text-muted);">
+              Cocok untuk memahami konsep Fikih! Begitu memilih jawaban, kunci, penjelasan konsep, streak 🔥, dan balon SFX langsung muncul. Catatan Kilat aktif!
+            </p>
+          </div>
+          <div id="trainingPickLabel" class="font-mono" style="font-size:0.74rem; font-weight:800; color:var(--ac-sage);">
+            ● MODE DIPILIH
+          </div>
+        </div>
+
+        <div id="cardBoss" class="panel mode-card" onclick="selectMode('boss')">
+          <div class="stack-sm">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="sticker tilt-r" style="background-color:var(--ac-rose-soft); color:var(--ac-rose);">⏱️ BOSS BATTLE</span>
+              <span class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--ac-amber);">SIMULASI 90 MENIT</span>
+            </div>
+            <h3 class="font-head" style="font-size:1.15rem; margin-top:4px;">SIMULASI UJIAN ASAS ASLI</h3>
+            <p style="font-size:0.87rem; color:var(--text-muted);">
+              Timer mundur 90:00 berjalan, Catatan Kilat terkunci, tersedia tombol <strong>Tandai Ragu-Ragu</strong>, dan seluruh kunci serta pembahasan lengkap baru terbuka saat selesai.
+            </p>
+          </div>
+          <div id="bossPickLabel" class="font-mono" style="font-size:0.74rem; font-weight:800; color:var(--text-muted);">
+            ○ KLIK UNTUK MEMILIH
+          </div>
+        </div>
+      </div>
+
+      <!-- TOMBOL MULAI -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <button class="btn btn-lg btn-sage" style="width:100%; max-width:440px;" onclick="startNewSession()">
+          ⚔️ MULAI ARENA Fikih
+        </button>
+        <p class="font-mono" style="font-size:0.68rem; font-weight:700; color:var(--text-muted); text-align:center;">
+          ⌨️ SHORTCUT KEYBOARD: [A–D] ATAU [1–4] JAWAB PG &bull; [← / →] PINDAH SOAL
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 2: QUIZ ARENA
+         ======================================================================= -->
+    <section id="quizView" class="stack-md anim-in hidden">
+      <!-- Banner Mode Review / Retry Salah -->
+      <div id="specialBar" class="hidden" style="padding:12px 16px; border:2.5px solid var(--border-main); box-shadow:4px 4px 0 var(--shadow-hard); border-radius:7px; background-color:var(--ac-amber-soft); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <span id="specialBarText" class="font-mono" style="font-size:0.75rem; font-weight:800;"></span>
+        <button class="btn btn-sm" onclick="renderBattleReport()">📊 KE BATTLE REPORT</button>
+      </div>
+
+      <!-- Arena Top Status Bar -->
+      <div class="arena-status-bar">
+        <div class="arena-status-top">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px;">
+            <span id="arenaBabPill" class="chip" style="background-color:var(--ac-cyan-soft); color:var(--ac-cyan);">MATERI 1</span>
+            <span id="arenaSoloPill" class="chip">SOLO: UNISTRUCTURAL</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div id="arenaLivePill" class="live-pill">
+              <span id="arenaLiveIcon">🔥</span>
+              <span id="arenaLiveText">STREAK 0</span>
+            </div>
+            <button class="btn btn-sm" onclick="openMapDrawer()">🗺️ 1–45</button>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:0.66rem; font-weight:800; color:var(--text-muted); margin-bottom:4px;">
+            <span id="arenaProgLabel">0 / 45 TERJAWAB</span>
+            <span id="arenaProgPct">0%</span>
+          </div>
+          <div class="prog-track">
+            <div id="arenaProgFill" class="prog-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Soal Utama -->
+      <article id="questionCard" class="panel anim-in">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-bottom:14px; margin-bottom:18px; border-bottom:2.5px solid var(--border-main);">
+          <div id="qHeaderBadges" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;"></div>
+          <button id="flagBtn" class="btn btn-sm" onclick="toggleFlag()">
+            <span>🚩</span>
+            <span id="flagBtnText">RAGU-RAGU</span>
+          </button>
+        </div>
+
+        <!-- Prompt Soal + Kotak Arab / Naskah Qiraah / Word Chips -->
+        <div id="qPromptWrap" class="stack-md"></div>
+
+        <!-- Area Jawaban (PG / Uraian / Tabel Tasrif) -->
+        <div id="qAnswerWrap"></div>
+
+        <!-- Kotak Pembahasan / Rubrik -->
+        <div id="qExplainWrap" class="explain-box hidden"></div>
+      </article>
+
+      <!-- Navigasi Bawah -->
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <button id="prevBtn" class="btn" onclick="stepQuestion(-1)">◄ SEBELUMNYA</button>
+        <div id="footerPos" class="font-mono hide-xs" style="font-size:0.76rem; font-weight:800; color:var(--text-muted);">SOAL 1 / 45</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="nextBtn" class="btn btn-cyan" onclick="stepQuestion(1)">SELANJUTNYA ►</button>
+          <button id="finishBtn" class="btn btn-sage" onclick="confirmFinish()">🏁 <span id="finishBtnText">SELESAI &amp; NILAI</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 3: BATTLE REPORT (HASIL & ANALISIS)
+         ======================================================================= -->
+    <section id="reportView" class="stack-lg anim-in hidden">
+      <div class="panel speedlines">
+        <div class="report-hero">
+          <div class="stack-sm" style="max-width:600px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <span class="sticker" style="background-color:var(--ac-amber-soft); color:var(--ac-amber);">🏁 BATTLE REPORT</span>
+              <span id="repNameChip" class="sticker tilt-r" style="background-color:var(--ac-cyan-soft); color:var(--ac-cyan);">PELAJAR IX</span>
+            </div>
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted); margin-top:6px;">PERINGKAT MANGA // TAQDIR</div>
+            <h2 id="repRankTitle" class="font-head" style="font-size:clamp(1.5rem, 3.8vw, 2.3rem); line-height:1.12; color:var(--ac-sage);">
+              RANK S+ // SENSEI SAINS
+            </h2>
+            <p id="repMsg" style="font-size:0.9rem; color:var(--text-muted);"></p>
+          </div>
+
+          <div class="score-stamp">
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted);">SKOR AKHIR</div>
+            <div id="repScoreVal" class="font-head" style="font-size:3.4rem; line-height:1; margin:4px 0;">0</div>
+            <div class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted);">DARI 100 POIN</div>
+          </div>
+        </div>
+
+        <div class="report-stats">
+          <div class="report-stat-box">
+            <div class="font-mono" style="font-size:0.65rem; font-weight:800; color:var(--text-muted);">PG BENAR</div>
+            <div id="repPgVal" class="font-mono" style="font-size:1.3rem; font-weight:800; color:var(--ac-sage); margin-top:3px;">0/40</div>
+          </div>
+          <div class="report-stat-box">
+            <div class="font-mono" style="font-size:0.65rem; font-weight:800; color:var(--text-muted);">POIN URAIAN</div>
+            <div id="repEssayVal" class="font-mono" style="font-size:1.3rem; font-weight:800; color:var(--ac-cyan); margin-top:3px;">0/20</div>
+          </div>
+          <div class="report-stat-box">
+            <div class="font-mono" style="font-size:0.65rem; font-weight:800; color:var(--text-muted);">MAX STREAK</div>
+            <div id="repStreakVal" class="font-mono" style="font-size:1.3rem; font-weight:800; color:var(--ac-amber); margin-top:3px;">x0</div>
+          </div>
+          <div class="report-stat-box">
+            <div class="font-mono" style="font-size:0.65rem; font-weight:800; color:var(--text-muted);">MODE ARENA</div>
+            <div id="repModeVal" class="font-mono" style="font-size:1rem; font-weight:800; color:var(--ac-rose); margin-top:6px;">TRAINING</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;">
+          <button class="btn btn-sage" onclick="copyReportToWhatsApp()">📲 SALIN LAPORAN KE WHATSAPP</button>
+          <button id="retryWrongBtn" class="btn btn-rose" onclick="startRetryWrong()">🎯 ULANGI SOAL YANG SALAH</button>
+          <button class="btn btn-cyan" onclick="reviewFromReport(0)">📖 REVIEW SEMUA PEMBAHASAN</button>
+          <button class="btn" onclick="goBackLobby()">🏠 KEMBALI KE LOBBY</button>
+          <a href="https://latsolasas.vercel.app/" target="_blank" rel="noopener" class="btn btn-amber" onclick="SoundFX.click()">← PORTAL MAPEL</a>
+        </div>
+      </div>
+
+      <!-- Penguasaan per Bab -->
+      <div class="panel stack-md">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 class="font-head" style="font-size:1.05rem; text-transform:uppercase;">📊 PENGUASAAN PER MATERI</h3>
+          <span class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted);">AKURASI &amp; EVALUASI</span>
+        </div>
+        <div id="babMasteryWrap" class="stack-md"></div>
+      </div>
+
+      <!-- Daftar Evaluasi Soal Salah & Pengingat Rubrik Uraian -->
+      <div class="panel stack-md">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 class="font-head" style="font-size:1.05rem; text-transform:uppercase;">⚡ EVALUASI SOAL &amp; RUBRIK URAIAN</h3>
+          <span class="font-mono" style="font-size:0.68rem; font-weight:800; color:var(--text-muted);">KLIK UNTUK BUKA PEMBAHASAN</span>
+        </div>
+        <div id="missedListWrap" class="stack-sm"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       DRAWER PETA SOAL (1–45)
+       ========================================================================= -->
+  <div id="mapBackdrop" class="drawer-backdrop hidden" onclick="closeMapDrawer()"></div>
+  <aside id="mapDrawer" class="drawer-panel" aria-label="Peta Soal 1 sampai 45">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:2.5px solid var(--border-main);">
+      <div>
+        <div class="font-head" style="font-size:0.96rem;">🗺️ PETA SOAL (1–45)</div>
+        <div id="mapSub" class="font-mono" style="font-size:0.68rem; font-weight:700; color:var(--text-muted);">45 SOAL AKTIF</div>
+      </div>
+      <button class="btn btn-sm btn-rose" onclick="closeMapDrawer()">✕</button>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; font-family:'JetBrains Mono',monospace; font-size:0.63rem; font-weight:800; color:var(--text-muted);">
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--bg-elevated);vertical-align:middle;margin-right:4px;"></span>BELUM</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--ac-cyan);vertical-align:middle;margin-right:4px;"></span>DIJAWAB</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--ac-sage);vertical-align:middle;margin-right:4px;"></span>BENAR</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--ac-rose);vertical-align:middle;margin-right:4px;"></span>SALAH</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--ac-amber);vertical-align:middle;margin-right:4px;"></span>RAGU</div>
+      <div><span style="display:inline-block;width:11px;height:11px;border:2px solid var(--border-main);border-radius:3px;background:var(--ac-cyan-soft);vertical-align:middle;margin-right:4px;"></span>URAIAN</div>
+    </div>
+
+    <div id="mapBody" style="flex:1; overflow-y:auto; padding-right:4px; display:flex; flex-direction:column; gap:14px;"></div>
+
+    <div style="padding-top:12px; border-top:2.5px solid var(--border-main);">
+      <button class="btn btn-sage" style="width:100%;" onclick="closeMapDrawer(); confirmFinish();">
+        🏁 SELESAI &amp; LIHAT HASIL
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       MODAL CATATAN KILAT (NAHWU & SHARAF MINI CHEAT SHEET)
+       ========================================================================= -->
+  <div id="cheatModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeCheatSheet();">
+    <div class="panel cheat-modal-box anim-in">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:2.5px solid var(--border-main);">
+        <div>
+          <div class="font-head" style="font-size:1.05rem;">📘 CATATAN KILAT FIKIH IX</div>
+          <div class="font-mono" style="font-size:0.68rem; font-weight:700; color:var(--text-muted);">RINGKASAN CEPAT UNTUK PERSIAPAN ASAS</div>
+        </div>
+        <button class="btn btn-sm btn-rose" onclick="closeCheatSheet()">✕ TUTUP</button>
+      </div>
+
+      <div class="cheat-scroll"><div class="stack-sm"><div class="sticker" style="background-color:var(--ac-sage-soft); color:var(--ac-sage); align-self:flex-start;">01 // PUASA</div><div style="overflow-x:auto;"><table class="cheat-table"><thead><tr><th>Topik</th><th>Catatan Kilat</th></tr></thead><tbody><tr><td>Arti puasa</td><td>Bahasa: menahan diri (<em>al-imsak</em>) • Istilah: menahan diri dari pembatal sejak fajar sampai magrib + niat</td></tr><tr><td>Rukun puasa</td><td><strong>2</strong>: niat dan menahan diri dari pembatal</td></tr><tr><td>Syarat wajib</td><td>Islam, baligh, berakal, mampu</td></tr><tr><td>Syarat sah</td><td>Islam, berakal, <strong>mumayyiz</strong>, suci dari haid/nifas, waktu yang dibolehkan</td></tr><tr><td>Niat (Syafi'i)</td><td>Malam hari (magrib-sebelum fajar), <strong>setiap malam</strong> untuk puasa wajib</td></tr><tr><td>Hukum Ramadhan</td><td>Wajib (fardhu 'ain) • Rukun Islam ke-<strong>4</strong> • Disyariatkan tahun <strong>2 H</strong></td></tr><tr><td>Dalil</td><td>QS. Al-Baqarah: 183 <span class="ar-inline">لَعَلَّكُمْ تَتَّقُونَ</span> = tujuan: <strong>takwa</strong></td></tr><tr><td>Sunnah puasa</td><td>Sahur, segerakan berbuka, kurma/air + doa, sedekah, tadarus, jaga lisan, tarawih</td></tr></tbody></table></div></div><div class="stack-sm"><div class="sticker" style="background-color:var(--ac-cyan-soft); color:var(--ac-cyan); align-self:flex-start;">02 // HAJI &amp; UMRAH</div><div style="overflow-x:auto;"><table class="cheat-table"><thead><tr><th>Topik</th><th>Catatan Kilat</th></tr></thead><tbody><tr><td>Dalil haji</td><td>QS. Ali Imran: 97 (bagi yang <strong>mampu</strong>) • QS. Al-Baqarah: 196 <span class="ar-inline">وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ</span></td></tr><tr><td>Mengingkari haji</td><td>Kafir (bila mengingkari kewajiban yang pasti)</td></tr><tr><td>Rukun haji (6)</td><td>Ihram, wukuf Arafah, tawaf ifadah, sa'i, tahallul, tertib</td></tr><tr><td>Wukuf</td><td><strong>9 Dzulhijjah</strong>, zuhur sampai fajar 10 Dzulhijjah • Ditinggalkan = haji tidak sah</td></tr><tr><td>Talbiyah</td><td>Haji: <span class="ar-inline">لَبَّيْكَ اللَّهُمَّ حَجًّا</span> • Umrah: <span class="ar-inline">عُمْرَةً</span></td></tr><tr><td>Miqat makani</td><td>Batas tempat ihram • Dzulhulaifah (Bir Ali) untuk jamaah dari Madinah</td></tr><tr><td>Tawaf</td><td>Ka'bah di <strong>kiri</strong> badan • Hajar Aswad: istilam bila padat, jangan menyakiti • Salat 2 rakaat di belakang Maqam Ibrahim, lalu minum zamzam</td></tr><tr><td>Sa'i</td><td>Mulai Shafa (QS. 2: 158), 7 kali, ± 450 m • Tempat: <strong>Al-Mas'a</strong></td></tr><tr><td>Jumrah &amp; mabit</td><td>Bismillahi wallahu akbar • Mabit = bermalam (Muzdalifah &amp; Mina)</td></tr><tr><td>Tawaf Ifadah</td><td>Rukun haji, mulai 10 Dzulhijjah (tawaf wada' = perpisahan)</td></tr><tr><td>Ka'bah</td><td>Sudut: Hajar Aswad (timur), Iraqi (utara), Syami (barat), Yamani (selatan) • Maqam Ibrahim ± 11 m dari pintu • Multazam: Hajar Aswad–pintu • Hijr Ismail: sisi utara</td></tr><tr><td>Umrah</td><td>Ihram, tawaf, sa'i, tahallul • Kapan saja • Umrah Ramadhan = pahala haji • Duta Allah: pejuang, jamaah haji, jamaah umrah</td></tr><tr><td>Haji mabrur</td><td>Balasan surga • Tanda: perilaku lebih baik, ramah, sedekah, menjaga lisan</td></tr></tbody></table></div></div></div></div></div>
+
+  <!-- =========================================================================
+       MODAL KONFIRMASI KUSTOM (PENGGANTI ALERT / CONFIRM)
+       ========================================================================= -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="panel stack-md anim-in" style="width:100%; max-width:440px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span id="cModalEmoji" style="font-size:1.5rem;">📋</span>
+        <h3 id="cModalTitle" class="font-head" style="font-size:1rem;">KONFIRMASI</h3>
+      </div>
+      <p id="cModalBody" style="font-size:0.9rem; color:var(--text-muted); line-height:1.6;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn btn-sm" onclick="closeConfirmModal()">BATAL</button>
+        <button id="cModalOkBtn" class="btn btn-sm btn-sage">LANJUTKAN</button>
+      </div>
+    </div>
   </div>
-  <div class="panel stack">
-   <h2 class="head">02 // FILTER MATERI</h2>
-   <div class="filters"><button class="filter active" data-filter="all">SEMUA (45)</button><button class="filter" data-filter="puasa">PUASA (15)</button><button class="filter" data-filter="haji">HAJI & UMRAH (30)</button><button class="filter" data-filter="essay">URAIAN (5)</button></div>
-   <p class="muted" style="font-size:.8rem">Jumlah pada filter mengikuti pembagian indikator kisi-kisi: 15 indikator puasa, 25 indikator haji/umrah, dan 5 uraian.</p>
-  </div>
- </div>
-</section>
-<section id="arena" class="hide stack">
- <div class="panel">
-  <div class="arenahead"><span id="sectionTag" class="qmeta">PUASA</span><span id="counter" class="mono" style="font-size:.75rem">1 / 45</span></div>
-  <div class="progress"><div id="progressFill"></div></div>
-  <div class="arenahead" style="margin-top:12px"><span id="studentLabel" class="muted" style="font-size:.78rem"></span><button class="btn" id="mapToggle">☷ PETA SOAL</button></div>
-  <div id="map" class="map hide"></div>
- </div>
- <div class="panel">
-  <div class="qmeta" id="qmeta">SOAL 01 • PILIHAN GANDA</div>
-  <div class="qtext" id="question"></div>
-  <div id="options" class="opts"></div>
-  <div id="feedback" class="explain hide"></div>
-  <div id="essayArea" class="hide">
-   <label class="mono muted" style="font-size:.72rem;font-weight:800" for="essayInput">TULIS JAWABAN URAIAN</label>
-   <textarea id="essayInput" class="essaybox" placeholder="Tuliskan jawaban secara runtut dan jelas..."></textarea>
-   <div class="row" style="justify-content:space-between;margin-top:8px"><span class="muted" style="font-size:.72rem" id="essayCount">0 karakter</span><button class="btn sage" id="showModel">LIHAT PEDOMAN JAWABAN</button></div>
-   <div id="modelAnswer" class="answerkey hide"></div>
-  </div>
-  <div class="nav"><button class="btn" id="prevBtn">← SEBELUMNYA</button><button class="btn amber" id="nextBtn">BERIKUTNYA →</button></div>
- </div>
- <div class="panel"><div class="arenahead"><strong class="head">PROGRES LATIHAN</strong><button class="btn rose" id="finishBtn">SELESAI & LIHAT HASIL</button></div><p id="progressText" class="muted" style="font-size:.8rem;margin-top:7px"></p></div>
-</section>
-<section id="report" class="hide stack">
- <div class="panel hero">
-  <span class="sticker" style="color:var(--amber)">BATTLE REPORT</span><h2 class="head title">HASIL <span class="hl">LATIHAN</span></h2>
-  <div class="stats"><div class="stat"><strong id="score" style="color:var(--sage)">0/40</strong><small>PG BENAR</small></div><div class="stat"><strong id="percent" style="color:var(--cyan)">0%</strong><small>NILAI PG</small></div><div class="stat"><strong id="answered" style="color:var(--amber)">0/45</strong><small>TERISI</small></div></div>
-  <p id="reportText" class="muted"></p>
- </div>
- <div class="panel stack"><h3 class="head">REKOMENDASI BELAJAR</h3><p class="muted" id="recommend"></p><div class="row"><button class="btn sage" id="reviewBtn">ULANGI SOAL SALAH</button><button class="btn cyan" id="restartBtn">KEMBALI KE AWAL</button></div></div>
-</section>
-<div class="footer">FIKIH IBADAH IX • LATIHAN PREDIKSI ASAS 2026/2027 • BELAJAR DENGAN JUJUR</div>
-</main>
-<script>
-const Q=[];
-function pg(id,cat,topic,q,opts,a,why){Q.push({id,type:'pg',cat,topic,q,opts,a,why})}
-function es(id,cat,topic,q,model,points){Q.push({id,essayNum:id-40,type:'essay',cat,topic,q,model,points})}
 
-// PUASA — indikator 1–15
-pg(1,'puasa','Pengertian puasa (etimologi)','Secara etimologi atau bahasa, kata <b>puasa</b> berarti ....',['Menahan diri','Menyucikan harta','Berjalan menuju tempat suci','Membagikan makanan'],0,'Secara bahasa, puasa bermakna menahan diri (al-imsak).');
-pg(2,'puasa','Pengertian puasa (terminologi)','Menurut istilah fikih, puasa adalah ....',['Menahan lapar saja sejak pagi hingga sore','Menahan diri dari hal-hal yang membatalkan puasa sejak terbit fajar hingga terbenam matahari disertai niat dan memenuhi ketentuannya','Tidak makan selama beberapa jam untuk kesehatan','Menunda makan sampai waktu berbuka tanpa niat ibadah'],1,'Secara istilah, puasa dilakukan dengan menahan diri dari pembatal puasa sejak fajar sampai matahari terbenam disertai niat.');
-pg(3,'puasa','Rukun puasa','Unsur pokok yang menjadi rukun puasa adalah ....',['Islam dan baligh','Makan sahur dan menyegerakan berbuka','Niat serta menahan diri dari hal-hal yang membatalkan puasa','Membayar zakat dan salat tarawih'],2,'Rukun puasa menurut materi fikih yang umum dipelajari ialah niat dan imsak, yaitu menahan diri dari pembatal puasa.');
-pg(4,'puasa','Rukun puasa','Berikut yang <b>bukan</b> termasuk rukun puasa adalah ....',['Niat puasa','Menahan diri dari pembatal puasa','Meninggalkan makan dan minum sejak fajar hingga magrib','Makan sahur'],3,'Sahur merupakan amalan sunnah, bukan rukun puasa.');
-pg(5,'puasa','Syarat wajib puasa','Syarat wajib puasa adalah ketentuan yang menyebabkan seseorang ....',['Wajib melaksanakan puasa apabila telah terpenuhi','Boleh membatalkan puasa kapan saja','Pasti mendapatkan keringanan','Tidak perlu berniat ketika berpuasa'],0,'Syarat wajib menentukan siapa yang terkena kewajiban puasa.');
-pg(6,'puasa','Hukum puasa anak kecil','Rafi berusia 8 tahun dan belum baligh. Ia berlatih puasa Ramadan dengan bimbingan orang tuanya. Hukum puasa bagi Rafi adalah ....',['Wajib seperti orang dewasa','Haram karena belum baligh','Tidak wajib, tetapi latihan puasanya sah jika memenuhi syarat sah','Tidak sah dalam keadaan apa pun'],2,'Anak yang belum baligh belum terkena kewajiban puasa, tetapi dianjurkan berlatih. Puasanya dapat dinilai sah jika memenuhi ketentuannya.');
-pg(7,'puasa','Syarat sah puasa','Syarat sah puasa adalah ketentuan yang harus dipenuhi agar puasa ....',['Menggugurkan kewajiban zakat','Dianggap sah menurut ketentuan syariat','Mendapat nilai sempurna dari orang lain','Tidak perlu dilakukan dengan niat'],1,'Syarat sah berkaitan dengan diterima atau sahnya pelaksanaan ibadah menurut ketentuan fikih.');
-pg(8,'puasa','Mumayyiz','Yang dimaksud dengan <i>mumayyiz</i> adalah anak yang ....',['Sudah berusia lanjut','Sudah wajib melaksanakan semua kewajiban orang dewasa','Tidak membutuhkan bimbingan orang tua','Mampu membedakan hal baik dan buruk serta memahami perintah sederhana'],3,'Mumayyiz adalah anak yang telah mampu membedakan sesuatu dan memahami maksud suatu tindakan/perintah.');
-pg(9,'puasa','Hukum puasa Ramadan','Hukum melaksanakan puasa Ramadan bagi setiap muslim yang memenuhi syarat wajib adalah ....',['Wajib','Sunnah','Makruh','Mubah'],0,'Puasa Ramadan merupakan kewajiban bagi muslim yang memenuhi syarat wajib.');
-pg(10,'puasa','Dalil kewajiban puasa','Ayat Al-Qur’an yang secara jelas memerintahkan kewajiban puasa Ramadan terdapat dalam ....',['QS. Al-Fil ayat 1','QS. Al-Baqarah ayat 183','QS. Al-Ikhlas ayat 1','QS. Al-Kautsar ayat 2'],1,'QS. Al-Baqarah ayat 183 diawali perintah diwajibkannya puasa atas orang-orang beriman.');
-pg(11,'puasa','Tujuan puasa','Berdasarkan akhir QS. Al-Baqarah ayat 183, tujuan utama diwajibkannya puasa adalah agar manusia ....',['Menjadi terkenal','Memiliki kekayaan berlimpah','Bertakwa kepada Allah Swt.','Tidak pernah merasa lapar'],2,'Ayat tersebut ditutup dengan la‘allakum tattaqun, artinya agar kamu bertakwa.');
-pg(12,'puasa','Puasa dalam Rukun Islam','Puasa Ramadan menempati urutan keberapa dalam Rukun Islam?',['Pertama','Kedua','Ketiga','Keempat'],2,'Urutan Rukun Islam: syahadat, salat, zakat, puasa Ramadan, dan haji bagi yang mampu. Puasa berada pada urutan keempat.');
-pg(13,'puasa','Sejarah puasa Ramadan','Puasa Ramadan mulai diwajibkan pada tahun ....',['1 Hijriah','2 Hijriah','5 Hijriah','10 Hijriah'],1,'Puasa Ramadan disyariatkan pada tahun kedua Hijriah.');
-pg(14,'puasa','Mukallaf','Istilah <i>mukallaf</i> dalam fikih merujuk kepada orang yang ....',['Telah memenuhi syarat untuk dibebani hukum syariat','Sedang melakukan perjalanan jauh saja','Belum dapat membedakan baik dan buruk','Tidak memiliki kewajiban agama'],0,'Mukallaf adalah orang yang memenuhi syarat taklif, terutama berakal dan baligh.');
-pg(15,'puasa','Waktu niat menurut mazhab Syafi’i','Menurut mazhab Syafi’i, niat puasa wajib Ramadan harus dilakukan ....',['Setelah salat Subuh','Saat matahari tepat di atas kepala','Setiap hari pada malam hari sebelum terbit fajar','Hanya pada hari pertama Ramadan'],2,'Dalam mazhab Syafi’i, niat puasa wajib dilakukan pada malam hari, sejak terbenam matahari hingga sebelum terbit fajar untuk setiap hari puasa wajib.');
+  <!-- =========================================================================
+       JAVASCRIPT ENGINE: 45 SOAL FIKIH + AUDIO + PERSISTENCE
+       ========================================================================= -->
+  <script>
+(function(){try{localStorage.getItem('x')}catch(e){var m={};Object.defineProperty(window,'localStorage',{value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})}})();
+    /* =========================================================================
+       1. KONFIGURASI STORAGE & BAB
+       ========================================================================= */
+    const STORAGE_KEY = 'asas_fikih_ix_2026_v1';
+    const PORTAL_URL = 'https://latsolasas.vercel.app/';
 
-// HAJI & UMRAH — indikator 16–40
-pg(16,'haji','Ayat Al-Qur’an tentang haji','Salah satu ayat Al-Qur’an yang membahas kewajiban ibadah haji terdapat dalam ....',['QS. Al-Ma’un ayat 1','QS. Al-Kafirun ayat 6','QS. Al-Lahab ayat 1','QS. Al-Baqarah ayat 196'],3,'QS. Al-Baqarah ayat 196 memerintahkan penyempurnaan ibadah haji dan umrah karena Allah.');
-pg(17,'haji','Kewajiban haji','Ayat yang menjelaskan kewajiban haji bagi manusia yang mampu melaksanakannya adalah ....',['QS. Ali ‘Imran ayat 97','QS. Al-Falaq ayat 1','QS. An-Nas ayat 2','QS. Al-‘Asr ayat 3'],0,'QS. Ali ‘Imran ayat 97 menjelaskan kewajiban manusia berhaji ke Baitullah bagi yang mampu mengadakan perjalanan ke sana.');
-pg(18,'haji','Mengingkari kewajiban haji','Seseorang yang mengetahui dalil dan kepastian kewajiban haji, tetapi dengan sengaja mengingkari bahwa haji diwajibkan oleh Allah, berarti ....',['Sekadar meninggalkan amalan sunnah','Melakukan hal yang makruh saja','Mengingkari ketentuan agama yang pasti dan sangat berbahaya bagi akidah','Tidak memiliki konsekuensi apa pun'],2,'Mengingkari kewajiban haji yang telah diketahui secara pasti berbeda dengan belum berhaji karena belum mampu. Tidak melaksanakan karena lalai adalah dosa, tetapi tidak otomatis berarti mengingkari kewajibannya.');
-pg(19,'haji','Keutamaan umrah Ramadan','Keutamaan umrah pada bulan Ramadan berdasarkan hadis adalah ....',['Menghapus kewajiban salat lima waktu','Pahalanya seperti haji bersama Rasulullah saw.','Menggantikan seluruh kewajiban zakat','Membuat seseorang tidak perlu berhaji selamanya'],1,'Hadis menyebut umrah pada bulan Ramadan memiliki keutamaan seperti berhaji bersama Nabi saw. Keutamaan pahala ini tidak menggugurkan kewajiban haji.');
-pg(20,'haji','Duta Allah','Dalam hadis, kelompok yang disebut sebagai tamu atau duta Allah ketika beribadah ke Baitullah adalah ....',['Pedagang yang bepergian untuk berdagang','Wisatawan yang berlibur','Orang yang bekerja di pasar','Orang yang berhaji dan berumrah (serta orang yang berjuang di jalan Allah dalam redaksi hadis)'],3,'Hadis menyebut orang yang berhaji dan berumrah sebagai delegasi/tamu Allah. Perdagangan atau wisata bukan ibadah yang dimaksud dalam hadis tersebut.');
-pg(21,'haji','Mahram pendamping wanita umrah','Seorang perempuan hendak melaksanakan umrah. Contoh laki-laki yang termasuk mahram karena hubungan nasab dan boleh menjadi pendampingnya adalah ....',['Saudara laki-laki kandung','Teman laki-laki sekelas','Sepupu laki-laki yang bukan mahram','Tetangga laki-laki'],0,'Saudara laki-laki kandung termasuk mahram karena hubungan nasab. Ketentuan teknis perjalanan juga perlu mengikuti aturan resmi dan pendapat fikih yang berlaku.');
-pg(22,'haji','Doa menuju Safa dan Marwah','Ketika mendekati Bukit Safa untuk memulai sa’i, bacaan yang disunnahkan adalah ....',['رَبِّ زِدْنِي عِلْمًا','إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ','إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ','سُبْحَانَ رَبِّيَ الْعَظِيمِ'],2,'Bacaan yang dibaca ketika mendekati Safa adalah innash-shafā wal-marwata min sya‘ā’irillāh, yang berarti Safa dan Marwah termasuk syiar Allah.');
-pg(23,'haji','Miqat makani','Miqat makani adalah ....',['Batas waktu dimulainya salat','Batas tempat untuk memulai ihram bagi jamaah haji atau umrah','Tempat khusus untuk menyembelih hewan kurban','Batas akhir melakukan tawaf'],1,'Miqat makani merupakan batas tempat yang telah ditentukan untuk memulai ihram.');
-pg(24,'haji','Amalan setelah salat di belakang Maqam Ibrahim','Setelah melaksanakan tawaf dan salat dua rakaat di belakang Maqam Ibrahim jika memungkinkan, jamaah umrah selanjutnya dianjurkan ....',['Langsung meninggalkan Makkah tanpa sa’i','Mengulang tawaf tujuh kali lagi','Melakukan wukuf di Arafah','Meminum air zamzam, kemudian menuju Safa untuk memulai sa’i'],3,'Rangkaian umrah setelah tawaf adalah salat dua rakaat di belakang Maqam Ibrahim jika memungkinkan, minum zamzam, lalu menuju Safa untuk sa’i.');
-pg(25,'haji','Adab mencium Hajar Aswad','Ketika area Hajar Aswad sangat padat, sikap jamaah yang benar adalah ....',['Tidak memaksakan diri, tidak menyakiti orang lain, dan cukup memberi isyarat jika tidak dapat mencium','Mendorong jamaah lain agar bisa sampai','Berteriak dan berebut tempat','Menghentikan arus tawaf agar dapat mencium batu'],0,'Mencium Hajar Aswad adalah sunnah. Menjaga keselamatan dan tidak menyakiti orang lain lebih utama daripada memaksakan diri.');
-pg(26,'haji','Tawaf Ifadah','Tawaf Ifadah adalah tawaf ....',['Sunnah yang dilakukan sebelum ihram','Perpisahan sebelum meninggalkan Makkah','Rukun haji yang dilaksanakan setelah wukuf di Arafah','Yang hanya dilakukan ketika umrah'],2,'Tawaf Ifadah merupakan salah satu rukun haji dan dilakukan setelah wukuf, dalam rangkaian hari-hari Nahr.');
-pg(27,'haji','Makna talbiyah haji','Makna kalimat talbiyah <i>“لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ”</i> adalah ....',['Aku memohon ampun kepada-Mu, ya Allah','Aku penuhi panggilan-Mu, ya Allah, aku penuhi panggilan-Mu','Segala puji hanya bagi Allah, Tuhan semesta alam','Mahasuci Allah pada pagi dan petang'],1,'Labbaikallahumma labbaik berarti “Aku penuhi panggilan-Mu, ya Allah, aku penuhi panggilan-Mu.”');
-pg(28,'haji','Waktu wukuf','Wukuf di Padang Arafah dilaksanakan pada ....',['8 Zulhijah sepanjang hari','10 Zulhijah setelah salat Id','11 Zulhijah sampai malam','9 Zulhijah setelah tergelincir matahari hingga terbit fajar 10 Zulhijah'],3,'Wukuf dilaksanakan pada 9 Zulhijah; waktunya dimulai setelah zawal hingga terbit fajar tanggal 10 Zulhijah menurut ketentuan fikih.');
-pg(29,'haji','Hukum meninggalkan wukuf','Seorang jamaah haji tidak hadir di Arafah pada waktu wukuf tanpa uzur yang dibenarkan. Akibatnya adalah ....',['Hajinya tidak sah karena wukuf merupakan rukun haji','Hajinya tetap sah dan tidak perlu mengganti apa pun','Cukup membayar sedekah kecil','Hanya kehilangan satu amalan sunnah'],0,'Wukuf di Arafah adalah rukun haji. Jika ditinggalkan, haji tidak sah dan harus mengerjakan haji pada kesempatan lain.');
-pg(30,'haji','Bacaan melontar jumrah','Bacaan yang diucapkan ketika melontar jumrah adalah ....',['الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ','بِسْمِ اللَّهِ، اللَّهُ أَكْبَرُ','أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ'],2,'Ketika melontar jumrah, jamaah membaca “Bismillāhi, Allāhu Akbar” pada setiap lontaran.');
-pg(31,'haji','Letak Hajar Aswad','Hajar Aswad terletak pada ....',['Sisi utara Ka’bah di dalam Hijr Ismail','Salah satu sudut Ka’bah, yaitu sudut tempat memulai tawaf','Atap Ka’bah di bagian tengah','Dinding bagian dalam Ka’bah'],1,'Hajar Aswad berada di sudut Ka’bah, pada sisi tempat jamaah memulai dan mengakhiri putaran tawaf.');
-pg(32,'haji','Letak Rukun Syami','Rukun Syami pada Ka’bah adalah sudut yang mengarah ke ....',['Yaman','Irak','Arah pintu Ka’bah','Wilayah Syam (Suriah dan sekitarnya)'],3,'Nama Rukun Syami berkaitan dengan arah Syam. Ka’bah memiliki empat rukun/sudut yang dikenal dengan nama Hajar Aswad, Yamani, Syami, dan Iraqi.');
-pg(33,'haji','Pengertian ibadah umrah','Ibadah umrah adalah ....',['Berkunjung ke Baitullah untuk melaksanakan rangkaian ihram, tawaf, sa’i, dan tahalul tanpa wukuf di Arafah','Berdiam di Arafah pada 9 Zulhijah','Menyembelih hewan kurban pada 10 Zulhijah saja','Mengelilingi Madinah sebanyak tujuh kali'],0,'Rangkaian pokok umrah meliputi ihram, tawaf, sa’i, dan tahalul. Umrah tidak memiliki wukuf di Arafah.');
-pg(34,'haji','Perkiraan jarak Maqam Ibrahim ke pintu Ka’bah','Dalam pengamatan denah Masjidil Haram, jarak Maqam Ibrahim ke pintu Ka’bah merupakan jarak yang relatif ....',['Sangat jauh, lebih dari 500 meter','Sekitar 100 meter','Dekat, hanya beberapa meter dari Ka’bah','Lebih dari 1 kilometer'],2,'Maqam Ibrahim berada sangat dekat dengan Ka’bah. Soal ini menguji pengenalan posisi relatif pada denah, bukan pengukuran pasti; jarak dapat tampak berbeda menurut titik ukur.');
-pg(35,'haji','Masjid Dzulhulaifah (Bir Ali)','Masjid Dzulhulaifah atau Bir Ali berfungsi sebagai ....',['Tempat utama pelaksanaan wukuf','Miqat makani bagi jamaah yang datang dari arah Madinah','Tempat melontar jumrah','Tempat melakukan tawaf Ifadah'],1,'Dzulhulaifah (Bir Ali) merupakan miqat makani bagi jamaah yang datang dari Madinah.');
-pg(36,'haji','Jarak Safa dan Marwah','Jarak lintasan antara Bukit Safa dan Marwah dalam pelaksanaan sa’i kira-kira ....',['50 meter','150 meter','1 kilometer','450 meter'],3,'Jarak lintasan Safa–Marwah sekitar 400–450 meter. Satu perjalanan Safa ke Marwah dihitung satu lintasan; total tujuh lintasan sekitar 3,15 km.');
-pg(37,'haji','Bangunan penghubung Safa dan Marwah','Bangunan yang menghubungkan lintasan Bukit Safa dan Marwah di kawasan Masjidil Haram adalah ....',['Mas’a (jalur/tempat sa’i)','Maqam Ibrahim','Hijr Ismail','Multazam'],0,'Mas’a adalah jalur sa’i yang menghubungkan Safa dan Marwah, berada di dalam kompleks Masjidil Haram.');
-pg(38,'haji','Pengertian mabit','Dalam rangkaian ibadah haji, istilah <i>mabit</i> berarti ....',['Melakukan tawaf tujuh putaran','Melempar jumrah dengan batu kerikil','Bermalam atau singgah pada waktu dan tempat yang ditentukan dalam manasik','Memotong rambut setelah sa’i'],2,'Mabit berarti bermalam atau berada di suatu tempat pada malam tertentu, seperti di Muzdalifah atau Mina sesuai rangkaian haji.');
-pg(39,'haji','Posisi badan ketika tawaf','Posisi badan yang benar ketika melaksanakan tawaf adalah ....',['Ka’bah berada di sebelah kanan dan berjalan searah jarum jam','Ka’bah berada di sebelah kiri dan berjalan berlawanan arah jarum jam','Membelakangi Ka’bah sepanjang putaran','Berjalan bebas tanpa mengelilingi Ka’bah'],1,'Saat tawaf, Ka’bah berada di sebelah kiri jamaah dan putaran dilakukan berlawanan arah jarum jam.');
-pg(40,'haji','Pengertian dan letak Multazam','Multazam adalah ....',['Area di dalam Hijr Ismail yang beratap','Tempat melempar jumrah di Mina','Pintu masuk Masjidil Haram','Bagian dinding Ka’bah di antara Hajar Aswad dan pintu Ka’bah'],3,'Multazam adalah bagian dinding Ka’bah di antara Hajar Aswad dan pintu Ka’bah; tempat ini dikenal sebagai salah satu tempat berdoa.');
+    const BAB_META = {
+      1: { label: 'Materi 1: Puasa', short: 'MATERI 1 • PUASA' },
+      2: { label: 'Materi 2: Haji dan Umrah', short: 'MATERI 2 • HAJI & UMRAH' }
+    };
+    const FILTER_OPTIONS = [
+      { id: 'all', title: 'Semua (45)', sub: '40 PG + 5 Uraian Lengkap', badge: '45 SOAL' },
+      { id: 'bab1', title: 'Materi 1: Puasa', sub: 'Pengertian, Rukun, Syarat, Niat, Dalil, Sunnah', badge: '16 SOAL' },
+      { id: 'bab2', title: 'Materi 2: Haji & Umrah', sub: 'Dalil, Manasik, Miqat, Tawaf, Sa\'i, Ka\'bah', badge: '29 SOAL' },
+      { id: 'essay', title: 'Uraian Saja (5)', sub: 'Uraian 1–5 + Rubrik Penilaian Mandiri', badge: '5 SOAL' }
+    ];
+    const P=(id,bab,solo,question,opts,answer,explanation,extra)=>({id,type:'pg',bab,solo,question,options:opts.map(t=>t.startsWith('§')?{text:t.slice(1),isArabic:true}:{text:t,isArabic:false}),answer,explanation,...(extra||{})});
+    const E=(id,essayNum,bab,solo,question,modelAnswer,rubric)=>({id,essayNum,type:'essay',bab,solo,question,modelAnswer,rubric});
+    const kaabaSvg=(t,r,b,l)=>{
+      const c=(x,y,s)=>`<circle cx="${x}" cy="${y}" r="15" style="fill:var(--ac-cyan);stroke:var(--border-main);stroke-width:3"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font:800 15px 'JetBrains Mono',monospace;fill:var(--ink-on-accent)">${s}</text>`;
+      return `<div style="display:flex;justify-content:center;margin:12px 0;"><svg viewBox="0 0 320 250" width="100%" style="max-width:340px" role="img" aria-label="Denah Ka'bah tampak atas"><polygon points="160,40 250,125 160,210 70,125" style="fill:var(--bg-elevated);stroke:var(--border-main);stroke-width:5"/><path d="M160 40 Q 92 26 70 125" style="fill:var(--ac-amber-soft);stroke:var(--ac-amber);stroke-width:4;stroke-dasharray:7 5"/><line x1="192" y1="70" x2="218" y2="96" style="stroke:var(--ac-rose);stroke-width:8"/><text x="236" y="58" style="font:800 12px 'JetBrains Mono',monospace;fill:var(--ac-rose)">PINTU</text><text x="14" y="38" style="font:800 12px 'JetBrains Mono',monospace;fill:var(--ac-amber)">HIJR ISMAIL</text><text x="14" y="238" style="font:800 12px 'JetBrains Mono',monospace;fill:var(--text-muted)">↑ UTARA</text><text x="160" y="130" text-anchor="middle" style="font:800 13px 'JetBrains Mono',monospace;fill:var(--text-muted)">KA'BAH</text>${c(160,40,t)}${c(250,125,r)}${c(160,210,b)}${c(70,125,l)}</svg></div>`;
+    };
+    const QUESTIONS = [
+P(1,1,'Unistructural',`Secara bahasa (etimologi), puasa (<span class="ar-inline">الصَّوْمُ</span>) berarti ....`,[`Berserah diri (at-taslim)`,`Menahan diri dari sesuatu (al-imsak)`,`Membersihkan harta (at-tazkiyah)`,`Berkumpul bersama (al-ijtima')`],1,`Kata <em>ash-shaum</em> secara bahasa bermakna <strong>menahan diri</strong> dari sesuatu.`),
+P(2,1,'Multistructural',`Pengertian puasa secara istilah (terminologi) yang paling tepat adalah ....`,[`Menahan lapar sepanjang hari tanpa niat`,`Menahan diri dari berbicara kepada orang lain`,`Menahan diri dari makan, minum, dan hal-hal yang membatalkan dari terbit fajar sampai terbenam matahari dengan niat`,`Tidak makan daging selama bulan Ramadhan`],2,`Terminologi (syariat): menahan diri dari pembatal puasa <strong>sejak terbit fajar sampai terbenam matahari disertai niat</strong> karena Allah.`),
+P(3,1,'Multistructural',`Unsur pokok yang harus ada dalam ibadah puasa, yang bila ditinggalkan puasanya tidak sah, disebut ....`,[`Rukun puasa`,`Syarat wajib puasa`,`Sunnah puasa`,`Pembatal puasa`],0,`Unsur pokok ibadah = <strong>rukun</strong>. Rukun puasa: niat dan menahan diri dari pembatal puasa.`),
+P(4,1,'Multistructural',`Yang termasuk <strong>rukun puasa</strong> adalah ....`,[`Makan sahur`,`Berbuka dengan kurma`,`Salat tarawih`,`Niat dan menahan diri dari pembatal puasa`],3,`Sahur, berbuka, dan tarawih adalah sunnah. Rukun puasa: <strong>niat</strong> dan <strong>menahan diri dari hal yang membatalkan</strong>.`),
+P(5,1,'Unistructural',`<strong>Syarat wajib</strong> puasa adalah ....`,[`Hal-hal yang menyebabkan puasa menjadi batal`,`Hal-hal yang harus dipenuhi agar seseorang wajib berpuasa (Islam, baligh, berakal, mampu)`,`Hal-hal yang harus dipenuhi agar puasa dianggap sah`,`Amalan yang dianjurkan saat berpuasa`],1,`Syarat wajib = ketentuan yang membuat puasa <strong>wajib</strong> atas seseorang: Islam, baligh, berakal, dan mampu berpuasa.`),
+P(6,1,'Relational',`Fathir (9 tahun) belum baligh, tetapi sudah dapat membedakan yang baik dan buruk. Ia ingin berpuasa penuh bersama keluarganya. Hukum puasa Fathir adalah ....`,[`Wajib, dan berdosa bila meninggalkannya`,`Haram, karena belum baligh`,`Tidak wajib, tetapi sah dan dianjurkan melatihnya sejak dini`,`Tidak sah, karena belum mukallaf`],2,`Anak belum baligh belum terkena kewajiban, namun puasanya <strong>sah</strong> bila sudah mumayyiz, dan orang tua dianjurkan melatihnya.`),
+P(7,1,'Unistructural',`<strong>Syarat sah</strong> puasa adalah ....`,[`Hal-hal yang harus dipenuhi agar puasa yang dikerjakan dianggap sah`,`Hal-hal yang membuat puasa wajib dikerjakan`,`Hal-hal yang membuat puasa batal`,`Hal-hal yang disunnahkan ketika berpuasa`],0,`Syarat sah: Islam, berakal, mumayyiz, suci dari haid/nifas, dan berpuasa pada waktu yang dibolehkan.`),
+P(8,1,'Unistructural',`<strong>Mumayyiz</strong> sebagai syarat sah puasa berarti ....`,[`Anak yang belum dapat berbicara`,`Orang dewasa yang sudah menikah`,`Orang yang mampu secara harta`,`Anak yang sudah dapat membedakan yang baik dan buruk, meskipun belum baligh`],3,`Mumayyiz = anak yang telah dapat membedakan baik dan buruk (kira-kira usia 7 tahun) sehingga puasanya sah.`),
+P(9,1,'Unistructural',`Hukum melaksanakan puasa Ramadhan bagi orang yang telah memenuhi syarat adalah ....`,[`Sunnah muakkadah`,`Wajib (fardhu 'ain)`,`Fardhu kifayah`,`Mubah`],1,`Puasa Ramadhan hukumnya <strong>wajib (fardhu 'ain)</strong> bagi setiap muslim mukallaf yang mampu.`),
+P(10,1,'Unistructural',`Perhatikan ayat berikut!<br/>Ayat tersebut menjadi dalil kewajiban puasa dan terdapat dalam ....`,[`QS. Ali Imran: 97`,`QS. Al-Hajj: 27`,`QS. Al-Baqarah: 183`,`QS. Al-Baqarah: 196`],2,`Ayat di atas adalah <strong>QS. Al-Baqarah ayat 183</strong> (<em>kutiba 'alaikumush shiyam</em>). Ali Imran: 97 dan Al-Baqarah: 196 berkaitan dengan haji.`,{arabicStem:`يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ`}),
+P(11,1,'Relational',`Berdasarkan akhir ayat tersebut (<span class="ar-inline ar-ul">لَعَلَّكُمْ تَتَّقُونَ</span>), tujuan akhir ibadah puasa adalah ....`,[`Menjadi orang yang bertakwa`,`Menjadi orang yang kaya`,`Mendapatkan banyak teman`,`Memiliki badan yang sehat saja`],0,`<em>La'allakum tattaqun</em> = "agar kamu bertakwa". Tujuan puasa: membentuk pribadi yang <strong>bertakwa</strong>.`,{arabicStem:`يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ`}),
+P(12,1,'Unistructural',`Puasa Ramadhan menempati urutan ke-... dalam Rukun Islam.`,[`Pertama`,`Kedua`,`Ketiga`,`Keempat`],3,`Urutan: (1) syahadat, (2) salat, (3) zakat, (4) <strong>puasa Ramadhan</strong>, (5) haji.`),
+P(13,1,'Unistructural',`Puasa Ramadhan mulai disyariatkan pada tahun ....`,[`1 Hijriah`,`2 Hijriah`,`3 Hijriah`,`5 Hijriah`],1,`Puasa Ramadhan diwajibkan pada bulan Sya'ban <strong>tahun ke-2 Hijriah</strong>.`),
+P(14,1,'Unistructural',`Yang dimaksud dengan <strong>mukallaf</strong> adalah ....`,[`Orang yang sedang sakit`,`Anak yang belum baligh`,`Orang Islam yang baligh dan berakal sehingga dibebani kewajiban syariat`,`Orang yang sedang bepergian jauh`],2,`Mukallaf = orang yang dibebani hukum syariat, yaitu muslim yang <strong>baligh dan berakal</strong>.`),
+P(15,1,'Relational',`Menurut madzhab Syafi'i, waktu niat puasa Ramadhan adalah ....`,[`Pada malam hari, antara terbenam matahari sampai sebelum terbit fajar, dan diniatkan setiap malam`,`Pagi hari setelah terbit fajar`,`Boleh setelah zuhur`,`Cukup sekali niat untuk satu bulan penuh`],0,`Madzhab Syafi'i mewajibkan <strong>tabyit</strong> (niat pada malam hari sebelum fajar) dan dilakukan <strong>setiap malam</strong> untuk puasa wajib.`),
+P(16,2,'Multistructural',`Perhatikan ayat berikut! Ayat tentang haji dan umrah ini terdapat dalam ....`,[`QS. Ali Imran: 97`,`QS. Al-Baqarah: 196`,`QS. Al-Baqarah: 183`,`QS. Al-Maidah: 3`],1,`<span class="ar-inline">وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ</span> adalah <strong>QS. Al-Baqarah: 196</strong>, perintah menyempurnakan haji dan umrah karena Allah.`,{arabicStem:`وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ`}),
+P(17,2,'Multistructural',`Perhatikan ayat QS. Ali Imran: 97! Berdasarkan ayat tersebut, kewajiban haji dibebankan kepada manusia yang ....`,[`Kaya raya saja`,`Sudah lanjut usia`,`Mampu menempuh perjalanan ke Baitullah`,`Telah berulang kali umrah`],2,`<em>Man istatha'a ilaihi sabila</em> = "bagi yang mampu mengadakan perjalanan ke sana". Haji wajib bagi yang <strong>mampu (istitha'ah)</strong> dan sekali seumur hidup.`,{arabicStem:`وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا`}),
+P(18,2,'Relational',`Hukum bagi orang yang mengingkari kewajiban haji adalah ....`,[`Berdosa kecil saja`,`Hajinya hukumnya makruh`,`Tidak berdosa`,`Kafir (keluar dari Islam), karena mengingkari kewajiban yang telah pasti dalam agama`],3,`Mengingkari kewajiban yang sudah pasti (<em>ma'lum minad-din bidh-dharurah</em>) menyebabkan kafir. Meninggalkannya karena malas tetapi masih meyakini wajib = berdosa besar, belum tentu kafir.`),
+P(19,2,'Multistructural',`Keutamaan umrah yang dikerjakan pada bulan Ramadhan menurut hadis adalah ....`,[`Pahalanya setara dengan pahala haji`,`Menggugurkan kewajiban haji`,`Pahalanya sama dengan seribu kali salat`,`Menjamin pelakunya langsung masuk surga tanpa hisab`],0,`Hadis: umrah di bulan Ramadhan <strong>menyamai (pahala) haji</strong>. Namun tidak menggugurkan kewajiban haji.`),
+P(20,2,'Relational',`Dalam hadis, 'Duta Allah' (<em>wafdullah</em>) adalah orang yang berperang di jalan Allah, orang berhaji, dan orang berumrah. Yang <strong>tidak termasuk</strong> duta Allah adalah ....`,[`Orang yang berperang di jalan Allah`,`Orang yang berdagang di pasar`,`Orang yang berhaji`,`Orang yang berumrah`],1,`Tiga golongan tamu/duta Allah: pejuang di jalan Allah, jamaah haji, dan jamaah umrah. Pedagang di pasar tidak termasuk.`),
+P(21,2,'Relational',`Ibu Aisyah (45 tahun) ingin berumrah. Siapakah yang boleh menemaninya sebagai mahram?`,[`Sepupu laki-lakinya`,`Kakak iparnya`,`Anak laki-lakinya yang sudah baligh`,`Rekan kerja suaminya`],2,`Mahram wanita: suami dan laki-laki yang haram dinikahinya selamanya (ayah, anak kandung, saudara kandung, paman). Sepupu dan ipar <strong>bukan</strong> mahram.`),
+P(22,2,'Multistructural',`Bacaan yang dibaca ketika mendekati bukit Shafa untuk memulai sa'i adalah ....`,[`§رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ`,`§بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ`,`§لَبَّيْكَ اللَّهُمَّ حَجًّا`,`§إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ`],3,`Mendekati Shafa dibaca QS. Al-Baqarah: 158 (<em>innash shafa wal marwata min sya'airillah</em>). Pilihan A dibaca antara Rukun Yamani dan Hajar Aswad, B saat melontar jumrah, C talbiyah haji.`),
+P(23,2,'Unistructural',`Yang dimaksud dengan <strong>miqat makani</strong> adalah ....`,[`Batas waktu mulai berihram haji`,`Batas tempat untuk memulai ihram bagi yang akan berhaji atau berumrah`,`Tempat melontar jumrah`,`Tempat melakukan tawaf`],1,`Miqat = batas. <strong>Miqat makani</strong> = batas tempat berihram, <strong>miqat zamani</strong> = batas waktu.`),
+P(24,2,'Multistructural',`Setelah salat sunnah tawaf dua rakaat di belakang Maqam Ibrahim, amalan yang dilakukan selanjutnya adalah ....`,[`Berdoa, minum air zamzam, lalu menuju Hajar Aswad untuk istilam sebelum sa'i`,`Langsung melontar jumrah`,`Wukuf di Arafah`,`Bercukur dan pulang`],0,`Urutan umrah: tawaf, salat sunnah tawaf di belakang Maqam Ibrahim, berdoa dan minum zamzam, istilam Hajar Aswad, sa'i, lalu tahallul.`),
+P(25,2,'Relational',`Saat tawaf, Dika melihat area Hajar Aswad sangat padat berdesakan. Adab yang tepat adalah ....`,[`Mendorong jamaah lain agar cepat sampai`,`Menunggu berjam-jam sampai bisa menyentuhnya`,`Cukup berisyarat dengan tangan sambil bertakbir tanpa menyakiti orang lain`,`Menghentikan tawaf dan pulang`],2,`Mencium Hajar Aswad sunnah, tetapi <strong>tidak boleh menyakiti orang lain</strong>. Bila padat, cukup <em>istilam</em> (isyarat tangan) sambil bertakbir.`),
+P(26,2,'Unistructural',`<strong>Tawaf Ifadah</strong> adalah ....`,[`Tawaf perpisahan sebelum pulang`,`Tawaf sunnah ketika baru tiba di Mekah`,`Tawaf yang dilakukan sambil menunggu jamaah lain`,`Tawaf rukun haji yang dilakukan setelah wukuf dan melontar jumrah aqabah`],3,`Tawaf Ifadah (tawaf ziarah) adalah <strong>rukun haji</strong>, dikerjakan mulai tanggal 10 Dzulhijjah. Tawaf perpisahan disebut tawaf wada'.`),
+P(27,2,'Multistructural',`Arti kalimat talbiyah haji <span class="ar-inline">لَبَّيْكَ اللَّهُمَّ حَجًّا</span> adalah ....`,[`Aku memenuhi panggilan-Mu ya Allah untuk umrah`,`Aku memenuhi panggilan-Mu ya Allah untuk berhaji`,`Ya Allah, ampunilah dosa kami`,`Segala puji bagi Allah Tuhan semesta alam`],1,`<em>Labbaikallahumma hajjan</em> = "Aku penuhi panggilan-Mu ya Allah untuk berhaji". Untuk umrah diganti <em>'umratan</em>.`),
+P(28,2,'Unistructural',`Waktu pelaksanaan wukuf di Arafah adalah ....`,[`8 Dzulhijjah sejak subuh`,`10 Dzulhijjah sejak pagi`,`9 Dzulhijjah dari tergelincir matahari sampai terbit fajar 10 Dzulhijjah`,`11 Dzulhijjah setelah asar`],2,`Wukuf: tanggal <strong>9 Dzulhijjah</strong>, dari tergelincir matahari (zuhur) hingga terbit fajar 10 Dzulhijjah.`),
+P(29,2,'Relational',`Seorang jamaah tidak sempat wukuf di Arafah. Hukum hajinya adalah ....`,[`Tidak sah dan wajib mengulang di tahun berikutnya, karena wukuf adalah rukun yang tidak bisa diganti dengan dam`,`Tetap sah dengan membayar dam`,`Tetap sah tanpa kewajiban apa pun`,`Sah asal ia salat di Masjid Nabawi`],0,`Hadis: <em>"Haji itu Arafah"</em>. Wukuf adalah <strong>rukun</strong>; bila ditinggalkan, haji tidak sah dan harus diulang.`),
+P(30,2,'Unistructural',`Bacaan ketika melontar jumrah adalah ....`,[`§سُبْحَانَ اللَّهِ`,`§بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ`,`§لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ`,`§إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ`],1,`Setiap lemparan dibaca <strong>"Bismillahi wallahu akbar"</strong>.`),
+P(31,2,'Multistructural',`Perhatikan denah Ka'bah berikut! Hajar Aswad ditunjukkan oleh titik ....${kaabaSvg('B','C','D','A')}`,[`Titik A`,`Titik B`,`Titik C`,`Titik D`],2,`Hajar Aswad berada di sudut <strong>timur</strong> (kanan denah), di dekat pintu Ka'bah. Letaknya di antara pintu dan Rukun Yamani.`),
+P(32,2,'Multistructural',`Perhatikan denah Ka'bah berikut! Rukun Syami ditunjukkan oleh titik ....${kaabaSvg('C','B','A','D')}`,[`Titik A`,`Titik B`,`Titik C`,`Titik D`],3,`Sudut Ka'bah: Hajar Aswad (timur), Rukun Iraqi (utara), <strong>Rukun Syami (barat)</strong>, Rukun Yamani (selatan). Hijr Ismail berada di antara Rukun Iraqi dan Rukun Syami.`),
+P(33,2,'Multistructural',`Pengertian <strong>ibadah umrah</strong> adalah ....`,[`Ibadah ke Baitullah pada 8-13 Dzulhijjah termasuk wukuf di Arafah`,`Ibadah mengunjungi Baitullah dengan ihram, tawaf, sa'i, dan tahallul, yang boleh dikerjakan kapan saja`,`Ibadah berkurban hewan di Mina`,`Ibadah salat di Masjid Nabawi`],1,`Umrah = haji kecil; rukunnya ihram, tawaf, sa'i, dan tahallul tanpa wukuf, dan <strong>tidak terikat waktu</strong>.`),
+P(34,2,'Multistructural',`Jarak Maqam Ibrahim ke pintu Ka'bah kira-kira ....`,[`1 meter`,`11 meter`,`50 meter`,`100 meter`],1,`Maqam Ibrahim berada di timur Ka'bah, berjarak kira-kira <strong>11 meter</strong> dari pintu Ka'bah.`),
+P(35,2,'Multistructural',`Masjid Dzulhulaifah (Bir Ali) berfungsi sebagai ....`,[`Tempat wukuf`,`Tempat melontar jumrah`,`Tempat mabit`,`Miqat makani bagi jamaah dari arah Madinah untuk memulai ihram`],3,`Dzulhulaifah (Bir Ali) adalah <strong>miqat makani</strong> bagi jamaah dari arah Madinah. Tempat ini sekitar 450 km dari Mekah.`),
+P(36,2,'Multistructural',`Jarak lintasan antara bukit Shafa dan Marwah kira-kira ....`,[`450 meter`,`45 meter`,`4,5 km`,`1 km`],0,`Jarak Shafa-Marwah kira-kira <strong>450 m</strong>. Sa'i 7 kali (Shafa → Marwah dihitung 1) menempuh sekitar 3 km.`),
+P(37,2,'Unistructural',`Bangunan di Masjidil Haram yang menghubungkan bukit Shafa dan Marwah disebut ....`,[`Hijr Ismail`,`Al-Mas'a (lintasan sa'i)`,`Maqam Ibrahim`,`Multazam`],1,`Tempat sa'i disebut <strong>Al-Mas'a</strong>, kini berada di dalam bangunan Masjidil Haram.`),
+P(38,2,'Unistructural',`Yang dimaksud dengan <strong>mabit</strong> adalah ....`,[`Berlari kecil`,`Melontar batu`,`Bermalam atau menginap di tempat tertentu, seperti Muzdalifah dan Mina`,`Berdiam diri di Arafah`],2,`Mabit = <strong>bermalam</strong>, yaitu di Muzdalifah (malam 10 Dzulhijjah) dan di Mina (hari tasyriq).`),
+P(39,2,'Relational',`Posisi badan yang benar saat melakukan tawaf adalah ....`,[`Ka'bah berada di sebelah kanan`,`Membelakangi Ka'bah`,`Menghadap Ka'bah dengan dada`,`Ka'bah berada di sebelah kiri badan`],3,`Tawaf berlawanan arah jarum jam dengan <strong>Ka'bah di sebelah kiri</strong>, dimulai dan diakhiri di garis Hajar Aswad.`),
+P(40,2,'Multistructural',`<strong>Multazam</strong> adalah ....`,[`Tempat di antara Hajar Aswad dan pintu Ka'bah, tempat mustajab untuk berdoa`,`Area melengkung di sisi utara Ka'bah`,`Sumur air zamzam`,`Bukit tempat sa'i dimulai`],0,`Multazam adalah bagian dinding Ka'bah antara <strong>Hajar Aswad dan pintu Ka'bah</strong> (kira-kira 2 m), tempat mustajab untuk berdoa.`),
+E(41,1,2,'Multistructural',`Sebutkan <strong>nama area melengkung di sisi utara Ka'bah</strong> dan jelaskan keutamaannya!`,`Nama area tersebut adalah <strong>Hijr Ismail</strong> (Hatim).\nKeutamaan:\n• Sebagian besar area ini termasuk bagian dari Ka'bah, sehingga salat di dalamnya seperti salat di dalam Ka'bah.\n• Tempat mustajab untuk berdoa.\n• Menurut riwayat, tempat Nabi Ismail dan ibunya, Hajar, dimakamkan.\n• Tawaf harus di luar Hijr; masuk atau melewatinya membuat putaran tawaf tidak sah.`,[`Menyebut nama: Hijr Ismail (Hatim).`,`Menjelaskan keutamaan: bagian dari Ka'bah, salat di dalamnya seperti di dalam Ka'bah.`,`Menyebut tambahan: tempat mustajab berdoa, atau tawaf harus di luar Hijr.`]),
+E(42,2,1,'Relational',`Sebutkan dan jelaskan <strong>amalan-amalan sunnah puasa</strong> (minimal 4)!`,`1. <strong>Makan sahur</strong> dan mengakhirkannya, karena ada keberkahan.\n2. <strong>Menyegerakan berbuka</strong> ketika masuk waktu magrib.\n3. Berbuka dengan <strong>kurma atau air</strong>, lalu berdoa.\n4. <strong>Memperbanyak sedekah</strong> dan tadarus Al-Qur'an.\n5. <strong>Menjaga lisan</strong> dari ucapan kotor, dusta, dan pertengkaran.\n6. Salat tarawih dan qiyamullail.`,[`Menyebut minimal 4 amalan sunnah puasa dengan tepat.`,`Menjelaskan setiap amalan (dalil/alasan atau cara) secara singkat dan benar.`,`Menyertakan contoh yang tepat (sahur, menyegerakan berbuka, doa berbuka, menjaga lisan, tadarus).`]),
+E(43,3,2,'Multistructural',`Terjemahkan kalimat talbiyah untuk ibadah umrah berikut!<br/><span class="ar-inline">لَبَّيْكَ اللَّهُمَّ عُمْرَةً، لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ</span>`,`"Aku datang memenuhi panggilan-Mu ya Allah untuk berumrah. Aku datang memenuhi panggilan-Mu ya Allah, aku datang memenuhi panggilan-Mu. Aku datang memenuhi panggilan-Mu, tidak ada sekutu bagi-Mu, aku datang memenuhi panggilan-Mu. Sesungguhnya segala puji, nikmat, dan kerajaan adalah milik-Mu, tidak ada sekutu bagi-Mu."`,[`Menerjemahkan <em>labbaikallahumma 'umratan</em> = memenuhi panggilan untuk berumrah.`,`Menerjemahkan <em>la syarika laka labbaik</em> = tidak ada sekutu bagi-Mu.`,`Menerjemahkan <em>innal hamda wan ni'mata laka wal mulk</em> = segala puji, nikmat, dan kerajaan milik-Mu.`]),
+E(44,4,2,'Multistructural',`Sebutkan <strong>rukun-rukun haji</strong> secara tepat menurut madzhab Syafi'i!`,`Rukun haji (Syafi'i):\n1. Ihram (niat berhaji)\n2. Wukuf di Arafah\n3. Tawaf (ifadah)\n4. Sa'i antara Shafa dan Marwah\n5. Tahallul (mencukur atau menggunting rambut)\n6. Tertib (berurutan)`,[`Menyebut ihram dan wukuf di Arafah dengan benar.`,`Menyebut tawaf ifadah dan sa'i dengan benar.`,`Menyebut tahallul dan tertib (6 rukun lengkap).`]),
+E(45,5,2,'Extended Abstract',`Pak Hasan pulang dari haji. Ia menjadi lebih rajin berjamaah di masjid, lebih ramah, rajin bersedekah, dan sering membantu tetangga. Evaluasilah apakah perubahan ini membuktikan <strong>kemabruran haji</strong>, dan sebutkan <strong>indikator sosial</strong> haji mabrur!`,`Ya, perubahan Pak Hasan merupakan tanda haji mabrur, sebab kemabruran dilihat dari <strong>perubahan perilaku yang lebih baik setelah haji</strong>, bukan dari gelar "Haji".\nIndikator sosial:\n• Ramah dan murah senyum, berkata baik.\n• Gemar memberi makan dan bersedekah.\n• Membantu dan menjaga hubungan baik dengan tetangga.\n• Jujur, menjaga lisan, tidak bertengkar.\n• Istikamah dalam ibadah.\nHadis: haji mabrur tidak ada balasannya kecuali surga.`,[`Menyimpulkan bahwa perubahan perilaku positif adalah tanda kemabruran haji, bukan gelar.`,`Menyebut minimal 3 indikator sosial (ramah, sedekah, membantu tetangga, jujur, dll.).`,`Menyertakan alasan atau dalil (haji mabrur balasannya surga) dan evaluasi yang logis.`])
+];
 
-es(41,'haji','Hijr Ismail','Jelaskan nama area melengkung di sisi utara Ka’bah dan keutamaannya dalam ibadah!','Area melengkung di sisi utara Ka’bah disebut Hijr Ismail atau Hatim. Area ini termasuk bagian dari Ka’bah menurut penjelasan fikih yang umum diajarkan. Karena itu, tawaf harus dilakukan di luar Hijr Ismail, bukan melewati bagian dalamnya. Salat di dalamnya memiliki keutamaan karena termasuk area Ka’bah.',['Menyebut nama Hijr Ismail/Hatim (2 poin).','Menjelaskan letaknya di sisi utara Ka’bah dan bentuknya melengkung (2 poin).','Menjelaskan keutamaan/keterkaitannya dengan Ka’bah dan konsekuensi tawaf (2 poin).']);
-es(42,'puasa','Amalan sunnah puasa','Sebutkan dan jelaskan sekurang-kurangnya empat amalan sunnah ketika berpuasa!','Contoh amalan sunnah puasa: (1) makan sahur dan mengakhirkan sahur selama tidak melewati waktu fajar; (2) menyegerakan berbuka setelah matahari terbenam; (3) berdoa ketika berbuka; (4) memperbanyak membaca Al-Qur’an, zikir, doa, dan sedekah; (5) menjaga lisan serta menghindari perkataan sia-sia; (6) memberi makanan untuk orang yang berbuka.',['Menyebut minimal empat amalan sunnah secara tepat (2 poin).','Menjelaskan waktu atau cara pelaksanaannya (2 poin).','Menjelaskan nilai/tujuan amalan tersebut (2 poin).']);
-es(43,'haji','Terjemahan talbiyah umrah','Tuliskan kalimat talbiyah yang dibaca ketika umrah dan terjemahkan maknanya ke dalam bahasa Indonesia!','Talbiyah: لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ. Artinya: “Aku penuhi panggilan-Mu, ya Allah, aku penuhi panggilan-Mu. Aku penuhi panggilan-Mu, tidak ada sekutu bagi-Mu. Sesungguhnya segala puji, nikmat, dan kerajaan adalah milik-Mu. Tidak ada sekutu bagi-Mu.”',['Menuliskan kalimat talbiyah dengan urutan yang tepat (2 poin).','Menerjemahkan bagian awal dan pengakuan tiada sekutu (2 poin).','Menerjemahkan bagian pujian, nikmat, dan kerajaan milik Allah (2 poin).']);
-es(44,'haji','Rukun-rukun haji','Sebutkan rukun-rukun haji menurut materi fikih yang dipelajari dan jelaskan secara singkat masing-masing!','Rukun haji yang umum diajarkan dalam mazhab Syafi’i: (1) ihram/niat haji; (2) wukuf di Arafah; (3) tawaf Ifadah; (4) sa’i antara Safa dan Marwah; (5) tahalul/mencukur atau memotong rambut; (6) tertib pada sebagian besar rukunnya. Rukun harus dikerjakan; jika ditinggalkan, haji tidak sah.',['Menyebutkan ihram dan wukuf (2 poin).','Menyebutkan tawaf Ifadah dan sa’i (2 poin).','Menyebutkan tahalul dan tertib serta memahami bahwa rukun tidak dapat diganti dam (2 poin).']);
-es(45,'haji','Indikator kemabruran haji','Seseorang telah pulang dari ibadah haji. Jelaskan indikator sosial yang dapat menunjukkan bahwa hajinya mabrur dalam kehidupan sehari-hari!','Indikator sosial haji mabrur tampak pada perubahan perilaku yang semakin baik: lebih taat beribadah, jujur, amanah, rendah hati, sabar, menjaga lisan, peduli kepada tetangga, suka menolong, adil, menjauhi maksiat, serta menjaga hubungan baik dengan sesama. Kemabruran tidak cukup dibuktikan dengan gelar atau penampilan, tetapi tercermin dalam akhlak dan manfaat bagi orang lain.',['Menjelaskan perubahan akhlak/ibadah menjadi lebih baik (2 poin).','Memberi contoh nyata kepedulian sosial seperti menolong, jujur, adil, dan amanah (2 poin).','Menegaskan kemabruran tercermin dalam perilaku konsisten, bukan gelar atau pengakuan (2 poin).']);
+    /* =========================================================================
+       3. WEB AUDIO API — GENTLE ARCADE CHIMES
+       ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      init() {
+        try {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) this.ctx = new Ctx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      play(freq, dur, type = 'triangle', vol = 0.028, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const t = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(vol, t + 0.014);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        } catch (e) {}
+      },
+      click() { this.play(440, 0.055, 'sine', 0.022); },
+      correct(streak) {
+        const boost = Math.min(streak * 20, 140);
+        this.play(510 + boost, 0.1, 'triangle', 0.03, 0);
+        this.play(640 + boost, 0.12, 'triangle', 0.03, 0.065);
+        this.play(790 + boost, 0.16, 'sine', 0.028, 0.13);
+      },
+      wrong() {
+        this.play(265, 0.13, 'sine', 0.028, 0);
+        this.play(205, 0.19, 'sine', 0.026, 0.09);
+      },
+      victory() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          this.play(f, 0.22, 'triangle', 0.032, i * 0.09);
+        });
+      }
+    };
 
-let active=Q.slice(),idx=0,answers={},essays={},revealed={},wrongOnly=false,theme='night',scale=1;
-const $=id=>document.getElementById(id);
-function setFilter(f){document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));active=f==='all'?Q.slice():f==='essay'?Q.filter(x=>x.type==='essay'):Q.filter(x=>x.cat===f);idx=0;answers={};essays={};revealed={};$('lobby').classList.remove('hide');$('arena').classList.add('hide');$('report').classList.add('hide');$('startBtn').textContent='⚔ MULAI LATIHAN ('+active.length+' SOAL)'}
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
-function start(){idx=0;$('lobby').classList.add('hide');$('report').classList.add('hide');$('arena').classList.remove('hide');$('studentLabel').textContent=$('student').value.trim()||'PELAJAR';render()}
-function render(){const q=active[idx];if(!q)return;$('counter').textContent=(idx+1)+' / '+active.length;$('progressFill').style.width=((idx+1)/active.length*100)+'%';$('sectionTag').textContent=q.cat==='puasa'?'MATERI: PUASA':'MATERI: HAJI & UMRAH';$('qmeta').textContent=(q.type==='pg'?'PILIHAN GANDA':'URAIAN')+' • SOAL '+String(q.id).padStart(2,'0')+' • '+q.topic;$('question').innerHTML=q.q;$('options').innerHTML='';$('feedback').classList.add('hide');$('essayArea').classList.toggle('hide',q.type!=='essay');
- if(q.type==='pg'){q.opts.forEach((o,i)=>{let b=document.createElement('button');b.className='opt'+(answers[q.id]===i?' selected':'');b.innerHTML='<b>'+String.fromCharCode(65+i)+'</b><span>'+o+'</span>';b.onclick=()=>{answers[q.id]=i;render();$('feedback').classList.remove('hide');$('feedback').innerHTML=(i===q.a?'<strong style="color:var(--sage)">✓ BENAR</strong>':'<strong style="color:var(--rose)">✕ BELUM TEPAT</strong>')+'<br>'+q.why};$('options').appendChild(b)});if(answers[q.id]!==undefined){$('feedback').classList.remove('hide');$('feedback').innerHTML=(answers[q.id]===q.a?'<strong style="color:var(--sage)">✓ BENAR</strong>':'<strong style="color:var(--rose)">✕ BELUM TEPAT</strong>')+'<br>'+q.why}}
- else{$('essayInput').value=essays[q.id]||'';$('essayCount').textContent=($('essayInput').value.length)+' karakter';$('modelAnswer').classList.toggle('hide',!revealed[q.id]);$('modelAnswer').innerHTML='<strong>PEDOMAN JAWABAN</strong><br>'+q.model+'<hr style="border:0;border-top:1px solid var(--border-main);margin:9px 0"><strong>RUBRIK PENILAIAN (6 POIN)</strong><ul>'+q.points.map(p=>'<li>'+p+'</li>').join('')+'</ul>'}
- $('prevBtn').disabled=idx===0;$('nextBtn').textContent=idx===active.length-1?'LIHAT HASIL →':'BERIKUTNYA →';$('progressText').textContent='PG dijawab: '+active.filter(x=>x.type==='pg'&&answers[x.id]!==undefined).length+' • Uraian terisi: '+active.filter(x=>x.type==='essay'&&(essays[x.id]||'').trim()).length+' • Total: '+active.length;$('map').innerHTML=active.map((x,i)=>'<button class="'+(i===idx?'current ':'')+((x.type==='pg'?answers[x.id]!==undefined:(essays[x.id]||'').trim())?'done':'')+'" data-i="'+i+'">'+(x.type==='essay'?'U'+x.essayNum:x.id)+'</button>').join('');$('map').querySelectorAll('button').forEach(b=>b.onclick=()=>{idx=+b.dataset.i;render()})}
-$('essayInput').addEventListener('input',e=>{let q=active[idx];if(q&&q.type==='essay'){essays[q.id]=e.target.value;$('essayCount').textContent=e.target.value.length+' karakter';$('progressText').textContent='PG dijawab: '+active.filter(x=>x.type==='pg'&&answers[x.id]!==undefined).length+' • Uraian terisi: '+active.filter(x=>x.type==='essay'&&(essays[x.id]||'').trim()).length+' • Total: '+active.length}});
-$('showModel').onclick=()=>{let q=active[idx];revealed[q.id]=!revealed[q.id];render()};
-$('prevBtn').onclick=()=>{if(idx>0){idx--;render()}};
-$('nextBtn').onclick=()=>{if(idx<active.length-1){idx++;render()}else{finish()}};
-$('mapToggle').onclick=()=>$('map').classList.toggle('hide');
-$('startBtn').onclick=start;
-function finish(){let pgQs=active.filter(q=>q.type==='pg'),correct=pgQs.filter(q=>answers[q.id]===q.a).length,answered=active.filter(q=>q.type==='pg'?answers[q.id]!==undefined:(essays[q.id]||'').trim()).length;$('arena').classList.add('hide');$('report').classList.remove('hide');$('score').textContent=correct+'/'+pgQs.length;$('percent').textContent=(pgQs.length?Math.round(correct/pgQs.length*100):0)+'%';$('answered').textContent=answered+'/'+active.length;$('reportText').textContent=($('student').value.trim()?$('student').value.trim()+', ':'')+'kamu menjawab '+correct+' dari '+pgQs.length+' soal pilihan ganda dengan benar. Jawaban uraian dinilai mandiri menggunakan pedoman dan rubrik.';let weak={puasa:[],haji:[]};pgQs.filter(q=>answers[q.id]!==q.a).forEach(q=>weak[q.cat].push(q.topic));$('recommend').innerHTML=(weak.puasa.length?'<b>Ulangi materi puasa:</b> '+[...new Set(weak.puasa)].join(', ')+'.<br>':'')+(weak.haji.length?'<b>Ulangi materi haji & umrah:</b> '+[...new Set(weak.haji)].join(', ')+'.':'')+(!weak.puasa.length&&!weak.haji.length?'Semua jawaban PG benar. Pertahankan pemahaman dan cek kembali jawaban uraian memakai rubrik.':'');}
-$('finishBtn').onclick=finish;
-$('reviewBtn').onclick=()=>{active=Q.filter(q=>q.type==='pg'&&answers[q.id]!==q.a);if(!active.length){$('recommend').textContent='Tidak ada jawaban PG yang salah.';return}$('report').classList.add('hide');$('arena').classList.remove('hide');idx=0;render()};
-$('restartBtn').onclick=()=>{active=Q.slice();answers={};essays={};revealed={};idx=0;$('report').classList.add('hide');$('lobby').classList.remove('hide');setFilter('all')};
-$('themeBtn').onclick=()=>{theme=theme==='night'?'paper':'night';document.documentElement.dataset.theme=theme};
-$('fontBtn').onclick=()=>{scale=scale===.92?1:scale===1?1.14:.92;document.documentElement.dataset.scale=scale===.92?'sm':scale===1?'md':'lg'};
-$('soundBtn').onclick=()=>{$('soundBtn').textContent='♪ SUARA: OFF'};
-setFilter('all');
-</script>
-</body></html>
+    /* =========================================================================
+       4. APPLICATION STATE & LOCALSTORAGE SYNC
+       ========================================================================= */
+    const state = {
+      view: 'lobby',            // 'lobby' | 'quiz' | 'report'
+      theme: 'night',           // 'night' | 'paper' (synced with asas_portal_theme)
+      scale: 'md',              // 'sm' | 'md' | 'lg' (synced with asas_portal_scale)
+      sound: true,
+      studentName: '',
+      selectedFilter: 'all',
+      mode: 'training',         // 'training' | 'boss'
+      isReviewMode: false,
+      isRetryWrong: false,
+      activeIds: QUESTIONS.map(q => q.id),
+      currentIdx: 0,
+      answers: {},              // PG: { [id]: 0..3 }
+      essayTexts: {},           // Essay: { [id]: string }
+      tasrifInputs: {},         // { 'r0_0': '...', ... }
+      tasrifCellRevealed: {},   // { 'r0_0': true, ... }
+      tasrifAllRevealed: false,
+      rubricChecks: {},         // { [id]: { [idx]: boolean } }
+      rubricRevealed: {},       // { [id]: boolean }
+      flags: {},                // { [id]: boolean }
+      streak: 0,
+      maxStreak: 0,
+      timerSeconds: 90 * 60,
+      timerId: null,
+      finished: false
+    };
+
+    function saveProgress() {
+      try {
+        const hasSession = state.view !== 'lobby' ||
+          Object.keys(state.answers).length > 0 ||
+          Object.values(state.essayTexts).some(v => v && v.trim().length > 0) ||
+          Object.values(state.tasrifInputs).some(v => v && v.trim().length > 0);
+
+        const payload = {
+          studentName: state.studentName,
+          selectedFilter: state.selectedFilter,
+          mode: state.mode,
+          isReviewMode: state.isReviewMode,
+          isRetryWrong: state.isRetryWrong,
+          activeIds: state.activeIds,
+          currentIdx: state.currentIdx,
+          answers: state.answers,
+          essayTexts: state.essayTexts,
+          tasrifInputs: state.tasrifInputs,
+          tasrifCellRevealed: state.tasrifCellRevealed,
+          tasrifAllRevealed: state.tasrifAllRevealed,
+          rubricChecks: state.rubricChecks,
+          rubricRevealed: state.rubricRevealed,
+          flags: state.flags,
+          streak: state.streak,
+          maxStreak: state.maxStreak,
+          timerSeconds: state.timerSeconds,
+          finished: state.finished,
+          hasSession
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        if (state.studentName) localStorage.setItem('asas_student_name', state.studentName);
+      } catch (e) {}
+    }
+
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function getIdsByFilter(fId) {
+      if (fId === 'bab1') return QUESTIONS.filter(q => q.bab === 1).map(q => q.id);
+      if (fId === 'bab2') return QUESTIONS.filter(q => q.bab === 2).map(q => q.id);
+      if (fId === 'bab3') return QUESTIONS.filter(q => q.bab === 3).map(q => q.id);
+      if (fId === 'bab4') return QUESTIONS.filter(q => q.bab === 4).map(q => q.id);
+      if (fId === 'bab5') return QUESTIONS.filter(q => q.bab === 5).map(q => q.id);
+      if (fId === 'essay') return QUESTIONS.filter(q => q.type === 'essay').map(q => q.id);
+      return QUESTIONS.map(q => q.id);
+    }
+
+    /* =========================================================================
+       5. THEME, FONT SCALE, AUDIO, SFX BALLOONS & CHEAT SHEET
+       ========================================================================= */
+    function applyTheme(t) {
+      state.theme = t === 'paper' ? 'paper' : 'night';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeIcon').textContent = state.theme === 'night' ? '🌙' : '📜';
+      document.getElementById('themeLabel').textContent = state.theme === 'night' ? 'NIGHT INK' : 'MANGA PAPER';
+      try { localStorage.setItem('asas_portal_theme', state.theme); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      SoundFX.click();
+      applyTheme(state.theme === 'night' ? 'paper' : 'night');
+      showToast(state.theme === 'night' ? '🌙 Tema: Lo-Fi Night Ink' : '📜 Tema: Warm Manga Paper');
+    }
+
+    function setFontScale(sc) {
+      SoundFX.click();
+      state.scale = ['sm', 'md', 'lg'].includes(sc) ? sc : 'md';
+      document.documentElement.setAttribute('data-scale', state.scale);
+      ['sm', 'md', 'lg'].forEach(s => {
+        const el = document.getElementById(`scale-${s}`);
+        if (el) el.classList.toggle('active', s === state.scale);
+      });
+      try { localStorage.setItem('asas_portal_scale', state.scale); } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      SoundFX.enabled = state.sound;
+      document.getElementById('soundIcon').textContent = state.sound ? '🔊' : '🔇';
+      if (state.sound) SoundFX.click();
+      try { localStorage.setItem('asas_portal_audio', state.sound ? '1' : '0'); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const layer = document.getElementById('toastLayer');
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.textContent = msg;
+      layer.appendChild(el);
+      while (layer.children.length > 3) layer.removeChild(layer.firstChild);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.24s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 2400);
+    }
+
+    function popComicSFX(label, bgVar) {
+      const layer = document.getElementById('sfxLayer');
+      layer.innerHTML = '';
+      const el = document.createElement('div');
+      el.className = 'sfx-pop';
+      el.style.backgroundColor = bgVar;
+      el.style.color = 'var(--ink-on-accent)';
+      el.textContent = label;
+      layer.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 1200);
+    }
+
+    function updateCheatButtonVisibility() {
+      const lockedInBoss = state.view === 'quiz' && state.mode === 'boss' && !state.isReviewMode;
+      document.getElementById('cheatBtn').classList.toggle('hidden', lockedInBoss);
+    }
+
+    function openCheatSheet() {
+      if (state.view === 'quiz' && state.mode === 'boss' && !state.isReviewMode) {
+        showToast('🔒 Catatan Kilat dikunci selama Boss Battle!');
+        return;
+      }
+      SoundFX.click();
+      document.getElementById('cheatModal').classList.remove('hidden');
+    }
+
+    function closeCheatSheet() {
+      SoundFX.click();
+      document.getElementById('cheatModal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       6. LOBBY RENDER & RESUME
+       ========================================================================= */
+    function renderLobbyFilters() {
+      const grid = document.getElementById('filterGrid');
+      grid.innerHTML = '';
+      FILTER_OPTIONS.forEach(opt => {
+        const picked = state.selectedFilter === opt.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `filter-pill${picked ? ' selected' : ''}`;
+        btn.innerHTML = `
+          <div style="min-width:0;">
+            <div class="font-mono" style="font-size:0.74rem; font-weight:800;">${opt.title}</div>
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">${opt.sub}</div>
+          </div>
+          <span class="chip" style="flex-shrink:0; background-color:${picked ? 'var(--ac-cyan)' : 'var(--bg-card)'}; color:${picked ? 'var(--ink-on-accent)' : 'var(--text-main)'};">
+            ${opt.badge}
+          </span>
+        `;
+        btn.onclick = () => {
+          SoundFX.click();
+          state.selectedFilter = opt.id;
+          renderLobbyFilters();
+          saveProgress();
+        };
+        grid.appendChild(btn);
+      });
+      document.getElementById('lobbyCountPill').textContent = `${getIdsByFilter(state.selectedFilter).length} SOAL TERPILIH`;
+    }
+
+    function selectMode(mode) {
+      SoundFX.click();
+      state.mode = mode;
+      document.getElementById('cardTraining').classList.toggle('pick-training', mode === 'training');
+      document.getElementById('cardBoss').classList.toggle('pick-boss', mode === 'boss');
+
+      const tLbl = document.getElementById('trainingPickLabel');
+      const bLbl = document.getElementById('bossPickLabel');
+      tLbl.textContent = mode === 'training' ? '● MODE DIPILIH' : '○ KLIK UNTUK MEMILIH';
+      tLbl.style.color = mode === 'training' ? 'var(--ac-sage)' : 'var(--text-muted)';
+      bLbl.textContent = mode === 'boss' ? '● MODE DIPILIH' : '○ KLIK UNTUK MEMILIH';
+      bLbl.style.color = mode === 'boss' ? 'var(--ac-rose)' : 'var(--text-muted)';
+      saveProgress();
+    }
+
+    function refreshResumeBanner() {
+      const saved = loadSaved();
+      const el = document.getElementById('resumeBanner');
+      if (saved && saved.hasSession && Array.isArray(saved.activeIds) && saved.activeIds.length > 0) {
+        const pgDone = Object.values(saved.answers || {}).filter(v => typeof v === 'number').length;
+        const esDone = Object.values(saved.essayTexts || {}).filter(v => v && v.trim().length > 0).length;
+        const tasrifDone = Object.values(saved.tasrifInputs || {}).some(v => v && v.trim().length > 0) &&
+          !(saved.essayTexts && saved.essayTexts[40] && saved.essayTexts[40].trim().length > 0) ? 1 : 0;
+        const done = Math.min(pgDone + esDone + tasrifDone, saved.activeIds.length);
+        const modeTxt = saved.mode === 'boss' ? 'Boss Battle (90m)' : 'Training Arc';
+        document.getElementById('resumeText').textContent =
+          `${modeTxt} • ${done}/${saved.activeIds.length} soal terisi${saved.finished ? ' • Sesi selesai (siap tinjau)' : ''}.`;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function resumeSavedSession() {
+      const saved = loadSaved();
+      if (!saved || !Array.isArray(saved.activeIds)) return;
+      SoundFX.click();
+
+      state.studentName = saved.studentName || document.getElementById('studentNameInput').value.trim();
+      state.mode = saved.mode === 'boss' ? 'boss' : 'training';
+      state.isReviewMode = !!saved.isReviewMode;
+      state.isRetryWrong = !!saved.isRetryWrong;
+      state.activeIds = saved.activeIds;
+      state.currentIdx = Math.min(saved.currentIdx || 0, saved.activeIds.length - 1);
+      state.answers = saved.answers || {};
+      state.essayTexts = saved.essayTexts || {};
+      state.tasrifInputs = saved.tasrifInputs || {};
+      state.tasrifCellRevealed = saved.tasrifCellRevealed || {};
+      state.tasrifAllRevealed = !!saved.tasrifAllRevealed;
+      state.rubricChecks = saved.rubricChecks || {};
+      state.rubricRevealed = saved.rubricRevealed || {};
+      state.flags = saved.flags || {};
+      state.streak = saved.streak || 0;
+      state.maxStreak = saved.maxStreak || 0;
+      state.timerSeconds = typeof saved.timerSeconds === 'number' ? saved.timerSeconds : 90 * 60;
+      state.finished = !!saved.finished;
+
+      if (state.finished && !state.isReviewMode) {
+        renderBattleReport();
+      } else {
+        enterQuizArena();
+      }
+    }
+
+    function confirmResetProgress() {
+      SoundFX.click();
+      openConfirmModal({
+        emoji: '🗑️',
+        title: 'Reset Progres Fikih?',
+        body: 'Seluruh jawaban PG, isian uraian, dan rubrik tersimpan akan dihapus dari browser ini. Lanjutkan?',
+        okText: 'YA, RESET',
+        okClass: 'btn-rose',
+        onOk: () => {
+          stopTimer();
+          state.answers = {};
+          state.essayTexts = {};
+          state.tasrifInputs = {};
+          state.tasrifCellRevealed = {};
+          state.tasrifAllRevealed = false;
+          state.rubricChecks = {};
+          state.rubricRevealed = {};
+          state.flags = {};
+          state.streak = 0;
+          state.maxStreak = 0;
+          state.finished = false;
+          state.isReviewMode = false;
+          state.isRetryWrong = false;
+          localStorage.removeItem(STORAGE_KEY);
+          refreshResumeBanner();
+          showToast('🗑️ Progres Fikih direset!');
+        }
+      });
+    }
+
+    /* =========================================================================
+       7. START SESSION, TIMER & VIEW SWITCHING
+       ========================================================================= */
+    function startNewSession() {
+      SoundFX.click();
+      stopTimer();
+
+      state.studentName = document.getElementById('studentNameInput').value.trim();
+      state.isReviewMode = false;
+      state.isRetryWrong = false;
+      state.activeIds = getIdsByFilter(state.selectedFilter);
+      state.currentIdx = 0;
+      state.answers = {};
+      state.essayTexts = {};
+      state.tasrifInputs = {};
+      state.tasrifCellRevealed = {};
+      state.tasrifAllRevealed = false;
+      state.rubricChecks = {};
+      state.rubricRevealed = {};
+      state.flags = {};
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.timerSeconds = 90 * 60;
+      state.finished = false;
+
+      enterQuizArena();
+      saveProgress();
+      showToast(state.mode === 'boss' ? '⏱️ Boss Battle 90 Menit dimulai!' : '🌿 Training Arc dimulai! Bismillah!');
+    }
+
+    function enterQuizArena() {
+      switchView('quiz');
+      if (state.mode === 'boss' && !state.isReviewMode && !state.finished) {
+        startTimer();
+      } else {
+        stopTimer();
+      }
+      renderQuestion();
+      updateArenaProgress();
+      renderMapDrawer();
+    }
+
+    function switchView(v) {
+      state.view = v;
+      document.getElementById('lobbyView').classList.toggle('hidden', v !== 'lobby');
+      document.getElementById('quizView').classList.toggle('hidden', v !== 'quiz');
+      document.getElementById('reportView').classList.toggle('hidden', v !== 'report');
+
+      document.getElementById('topLobbyBtn').classList.toggle('hidden', v === 'lobby');
+      document.getElementById('topMapBtn').classList.toggle('hidden', v !== 'quiz');
+      updateCheatButtonVisibility();
+
+      if (v === 'lobby') refreshResumeBanner();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBackLobby() {
+      SoundFX.click();
+      stopTimer();
+      saveProgress();
+      switchView('lobby');
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerId = setInterval(() => {
+        state.timerSeconds--;
+        updateLivePill();
+        if (state.timerSeconds % 10 === 0) saveProgress();
+        if (state.timerSeconds <= 0) {
+          stopTimer();
+          showToast('⏱️ Waktu habis! Membuka Battle Report...');
+          finishAndEvaluate();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, sec);
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function isAnswered(q) {
+      if (q.type === 'pg') return typeof state.answers[q.id] === 'number';
+      if (q.isTasrifTable) {
+        return Object.values(state.tasrifInputs).some(v => v && v.trim().length > 0) ||
+          !!(state.essayTexts[q.id] && state.essayTexts[q.id].trim().length > 0);
+      }
+      return !!(state.essayTexts[q.id] && state.essayTexts[q.id].trim().length > 0);
+    }
+
+    function updateLivePill() {
+      const pill = document.getElementById('arenaLivePill');
+      const icon = document.getElementById('arenaLiveIcon');
+      const txt = document.getElementById('arenaLiveText');
+
+      if (state.isReviewMode) {
+        icon.textContent = '📖';
+        txt.textContent = 'REVIEW';
+        pill.style.backgroundColor = 'var(--ac-cyan-soft)';
+        return;
+      }
+      if (state.mode === 'boss') {
+        icon.textContent = '⏱️';
+        txt.textContent = formatMMSS(state.timerSeconds);
+        pill.style.backgroundColor = state.timerSeconds < 300 ? 'var(--ac-rose-soft)' : 'var(--ac-amber-soft)';
+      } else {
+        icon.textContent = '🔥';
+        txt.textContent = `STREAK ${state.streak}`;
+        pill.style.backgroundColor = state.streak >= 3 ? 'var(--ac-sage-soft)' : 'var(--bg-elevated)';
+      }
+    }
+
+    function updateArenaProgress() {
+      const activeQs = state.activeIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const done = activeQs.filter(q => isAnswered(q)).length;
+      const total = activeQs.length || 1;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('arenaProgLabel').textContent = `${done} / ${total} TERJAWAB`;
+      document.getElementById('arenaProgPct').textContent = `${pct}%`;
+      document.getElementById('arenaProgFill').style.width = `${pct}%`;
+      updateLivePill();
+    }
+
+    /* =========================================================================
+       8. RENDER QUESTION (PG, QIRĀ’AH, WORD CHIPS, URAIAN & 3x5 TASRĪF TABLE)
+       ========================================================================= */
+    function getCurrentQuestion() {
+      const id = state.activeIds[state.currentIdx];
+      return QUESTIONS.find(q => q.id === id) || QUESTIONS[0];
+    }
+
+    function renderQuestion() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      // Top status pills
+      document.getElementById('arenaBabPill').textContent = BAB_META[q.bab].short;
+      document.getElementById('arenaSoloPill').textContent = `SOLO: ${q.solo.toUpperCase()}`;
+
+      // Special mode banner
+      const spBar = document.getElementById('specialBar');
+      if (state.isReviewMode || state.isRetryWrong) {
+        spBar.classList.remove('hidden');
+        document.getElementById('specialBarText').textContent = state.isReviewMode
+          ? '📖 MODE REVIEW: SEMUA PEMBAHASAN & RUBRIK URAIAN TERBUKA'
+          : `🎯 REMATCH MODE: ULANGI ${state.activeIds.length} SOAL YANG SALAH`;
+      } else {
+        spBar.classList.add('hidden');
+      }
+
+      // Re-trigger animation
+      const card = document.getElementById('questionCard');
+      card.classList.remove('anim-in');
+      void card.offsetWidth;
+      card.classList.add('anim-in');
+
+      // Card Header Badges
+      const numTag = q.type === 'essay' ? `URAIAN ${q.essayNum} (#${q.id})` : `NO. ${String(q.id).padStart(2, '0')}`;
+      const soloFill = q.solo === 'Extended Abstract' ? 'var(--ac-rose-soft)' :
+                       (q.solo === 'Relational' ? 'var(--ac-amber-soft)' :
+                       (q.solo === 'Multistructural' ? 'var(--ac-cyan-soft)' : 'var(--ac-sage-soft)'));
+
+      document.getElementById('qHeaderBadges').innerHTML = `
+        <span class="sticker" style="background-color:var(--ac-sage-soft); color:var(--text-main);">${numTag}</span>
+        <span class="chip">${BAB_META[q.bab].label}</span>
+        <span class="sticker tilt-r" style="background-color:${soloFill}; color:var(--text-main);">SOLO: ${q.solo}</span>
+      `;
+
+      // Flag button
+      const flagged = !!state.flags[q.id];
+      const fBtn = document.getElementById('flagBtn');
+      fBtn.style.backgroundColor = flagged ? 'var(--ac-amber)' : 'var(--bg-elevated)';
+      fBtn.style.color = flagged ? 'var(--ink-on-accent)' : 'var(--text-main)';
+      document.getElementById('flagBtnText').textContent = flagged ? 'DITANDAI RAGU' : 'RAGU-RAGU';
+
+      // Prompt Content
+      let pHtml = '';
+
+      // Special Component: PG 26 — Styled RTL Arabic Reading Passage ("Naskah Qirā'ah")
+      if (q.qiraahText) {
+        pHtml += `
+          <div class="qiraah-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <span class="sticker" style="background-color:var(--ac-sage-soft); color:var(--ac-sage);">📜 ${q.qiraahTitle}</span>
+              <span class="font-mono" style="font-size:0.65rem; font-weight:800; color:var(--text-muted);">BACALAH DENGAN SAKSAMA</span>
+            </div>
+            <div class="ar-stem" dir="rtl" style="text-align:right;">${q.qiraahText}</div>
+          </div>
+        `;
+      }
+
+      // Standard Arabic Stem Box
+      if (q.arabicStem) {
+        pHtml += `
+          <div class="arabic-box" dir="rtl">
+            <div class="ar-stem">${q.arabicStem}</div>
+          </div>
+        `;
+      }
+
+      // Special Component: PG 35 — 5 Scrambled Arabic Word Chips
+      if (q.scrambledWords) {
+        pHtml += `
+          <div class="word-chips-wrap">
+            ${q.scrambledWords.map(item => `
+              <div class="word-chip-ar">
+                <span class="word-chip-num">${item.num}</span>
+                <span class="ar-opt" dir="rtl">${item.word}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // Main Indonesian Question Text
+      pHtml += `<div class="text-q" style="font-weight:600;">${q.question}</div>`;
+      document.getElementById('qPromptWrap').innerHTML = pHtml;
+
+      // Render Answer Area & Explanation
+      const ansWrap = document.getElementById('qAnswerWrap');
+      const expWrap = document.getElementById('qExplainWrap');
+
+      if (q.type === 'pg') {
+        renderPGOptions(q, ansWrap, expWrap);
+      } else {
+        renderEssayWorkspace(q, ansWrap, expWrap);
+      }
+
+      // Bottom Nav Controls
+      document.getElementById('prevBtn').disabled = state.currentIdx === 0;
+      const isLast = state.currentIdx === state.activeIds.length - 1;
+      document.getElementById('nextBtn').classList.toggle('hidden', isLast);
+      document.getElementById('finishBtnText').textContent = state.isReviewMode ? 'KE BATTLE REPORT' : 'SELESAI & NILAI';
+      document.getElementById('footerPos').textContent = `SOAL ${state.currentIdx + 1} / ${state.activeIds.length}`;
+    }
+
+    function renderPGOptions(q, ansWrap, expWrap) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const chosen = state.answers[q.id];
+      const hasAnswered = typeof chosen === 'number';
+      const showKey = state.isReviewMode || (state.mode === 'training' && hasAnswered);
+
+      const list = document.createElement('div');
+      list.className = 'options-list';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+
+        let tagHtml = '';
+        if (showKey) {
+          if (idx === q.answer) {
+            btn.classList.add('correct');
+            tagHtml = `<span class="opt-tag" style="background:var(--ac-sage); color:var(--ink-on-accent);">✓ KUNCI</span>`;
+          } else if (idx === chosen && chosen !== q.answer) {
+            btn.classList.add('wrong');
+            tagHtml = `<span class="opt-tag" style="background:var(--ac-rose); color:var(--ink-on-accent);">✕ SALAH</span>`;
+          }
+          btn.disabled = true;
+        } else if (idx === chosen) {
+          btn.classList.add('selected');
+        }
+
+        const optContent = opt.isArabic
+          ? `<span class="ar-opt" dir="rtl" style="flex:1; text-align:right;">${opt.text}</span>`
+          : (opt.mixedAr
+              ? `<span class="text-opt-id" style="flex:1; font-weight:600;"><span class="ar-opt" dir="rtl">${opt.text.split(' (')[0]}</span> <span style="color:var(--text-muted);">(${opt.text.split(' (')[1] || ''}</span></span>`
+              : `<span class="text-opt-id" style="flex:1; font-weight:500;">${opt.text}</span>`);
+
+        btn.innerHTML = `
+          <span class="opt-key">${letters[idx]}</span>
+          ${optContent}
+          ${tagHtml}
+        `;
+        btn.onclick = () => selectPG(q, idx);
+        list.appendChild(btn);
+      });
+
+      ansWrap.innerHTML = '';
+      ansWrap.appendChild(list);
+
+      if (showKey) {
+        const isCorrect = chosen === q.answer;
+        const badgeBg = isCorrect ? 'var(--ac-sage-soft)' : (hasAnswered ? 'var(--ac-rose-soft)' : 'var(--ac-amber-soft)');
+        const title = isCorrect
+          ? '✓ MANTAP! JAWABANMU BENAR'
+          : (hasAnswered ? `✕ KURANG TEPAT — KUNCI JAWABAN: ${letters[q.answer]}` : `BELUM DIJAWAB — KUNCI: ${letters[q.answer]}`);
+
+        expWrap.classList.remove('hidden');
+        expWrap.innerHTML = `
+          <div class="stack-sm">
+            <div><span class="sticker" style="background-color:${badgeBg}; color:var(--text-main);">${title}</span></div>
+            <p class="text-exp" style="margin-top:4px;">
+              <strong class="font-mono" style="color:var(--ac-cyan);">// PEMBAHASAN:</strong> ${q.explanation}
+            </p>
+          </div>
+        `;
+      } else {
+        expWrap.classList.add('hidden');
+        expWrap.innerHTML = '';
+      }
+    }
+
+    function selectPG(q, idx) {
+      if (state.isReviewMode) return;
+      if (state.mode === 'training' && typeof state.answers[q.id] === 'number') return;
+
+      state.answers[q.id] = idx;
+
+      if (state.mode === 'training') {
+        if (idx === q.answer) {
+          state.streak++;
+          if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+          SoundFX.correct(state.streak);
+          if (state.streak >= 3) {
+            popComicSFX(`COMBO x${state.streak}! 🔥`, 'var(--ac-sage)');
+          } else if (q.solo === 'Extended Abstract') {
+            popComicSFX('CRITICAL! ⚡', 'var(--ac-cyan)');
+          } else {
+            popComicSFX('MANTAP! ✓', 'var(--ac-sage)');
+          }
+        } else {
+          state.streak = 0;
+          SoundFX.wrong();
+          popComicSFX('COBA LAGI!', 'var(--ac-rose)');
+        }
+      } else {
+        SoundFX.click();
+      }
+
+      saveProgress();
+      renderQuestion();
+      updateArenaProgress();
+      renderMapDrawer();
+    }
+
+    /* =========================================================================
+       9. URAIAN (41–45) + INTERACTIVE 3x5 TASRĪF LUGHAWĪ TABLE (Q40)
+       ========================================================================= */
+    function getEssayPoints(q) {
+      const checks = state.rubricChecks[q.id] || {};
+      const checkedCount = q.rubric.filter((_, i) => !!checks[i]).length;
+      // Each of the 5 essays is worth 4 points (rubric items share 4 pts)
+      return (checkedCount / q.rubric.length) * 4;
+    }
+
+    function renderEssayWorkspace(q, ansWrap, expWrap) {
+      const canShowKey = state.mode === 'training' || state.isReviewMode;
+      const revealed = state.isReviewMode || !!state.rubricRevealed[q.id];
+      const checks = state.rubricChecks[q.id] || {};
+      const checkedCount = q.rubric.filter((_, i) => !!checks[i]).length;
+      const pts = Math.round(getEssayPoints(q));
+
+      let html = '<div class="stack-md" style="margin-top:16px;">';
+
+      // Special Interactive 3x5 Tasrif Lughawi Table for Uraian 5 (Q40)
+      if (q.isTasrifTable) {
+        html += `
+          <div class="stack-sm">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="font-mono" style="font-size:0.72rem; font-weight:800; color:var(--text-muted);">
+                ✍️ TABEL TASRĪF LUGHAWĪ 3×5 (GESER KE SAMPING DI LAYAR HP):
+              </span>
+              ${canShowKey ? `
+                <button type="button" class="btn btn-sm btn-cyan" onclick="toggleRevealAllTasrif()">
+                  ${state.tasrifAllRevealed ? '🙈 SEMBUNYIKAN KUNCI TABEL' : '🔓 BUKA KUNCI TABEL TASRĪF'}
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="tasrif-scroll">
+              <table class="tasrif-table">
+                <thead>
+                  <tr>
+                    <th style="min-width:115px;">
+                      <div class="font-mono" style="font-size:0.68rem; direction:ltr;">LAFADZ / DHAMĪR</div>
+                    </th>
+                    ${q.dhamirs.map(d => `<th><div class="ar-opt" dir="rtl">${d}</div></th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${q.tasrifRows.map(row => `
+                    <tr>
+                      <td class="tasrif-row-head">
+                        <div class="ar-opt" dir="rtl">${row.label}</div>
+                        <div class="font-mono" style="font-size:0.62rem; color:var(--text-muted); direction:ltr;">${row.sub}</div>
+                      </td>
+                      ${row.answers.map((ans, cIdx) => {
+                        const cellId = `${row.key}_${cIdx}`;
+                        const val = (state.tasrifInputs[cellId] || '').replace(/"/g, '&quot;');
+                        const cellShown = canShowKey && (state.tasrifAllRevealed || !!state.tasrifCellRevealed[cellId] || state.isReviewMode);
+                        return `
+                          <td>
+                            <input type="text" class="tasrif-input" value="${val}" placeholder="اكتب..."
+                                   oninput="onTasrifInput('${cellId}', this.value)" />
+                            ${cellShown
+                              ? `<div class="tasrif-answer-pill">${ans}</div>`
+                              : (canShowKey ? `<button type="button" class="tasrif-reveal-btn" onclick="revealSingleTasrif('${cellId}')">👁️ Kunci</button>` : '')
+                            }
+                          </td>
+                        `;
+                      }).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        const savedTxt = state.essayTexts[q.id] || '';
+        html += `
+          <div>
+            <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:800; color:var(--text-muted); margin-bottom:6px;">
+              <label for="essayInput-${q.id}">✍️ TULIS JAWABAN URAIANMU:</label>
+              <span id="essayChars-${q.id}">${savedTxt.length} KARAKTER</span>
+            </div>
+            <textarea id="essayInput-${q.id}" class="essay-textarea text-opt-id"
+                      placeholder="Ketik jawabanmu di sini, lalu buka kunci & rubrik penilaian mandiri...">${savedTxt}</textarea>
+          </div>
+        `;
+      }
+
+      // Action bar for Essay Rubric
+      html += `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          ${canShowKey ? `
+            <button type="button" class="btn btn-sm btn-amber" onclick="toggleRubric(${q.id})">
+              <span>📋</span>
+              <span>${revealed ? 'SEMBUNYIKAN KUNCI & RUBRIK' : 'BUKA KUNCI & RUBRIK PENILAIAN'}</span>
+            </button>
+          ` : `
+            <span class="chip" style="padding:8px 12px; color:var(--text-muted);">
+              🔒 BOSS BATTLE: KUNCI &amp; RUBRIK TERBUKA SETELAH SELESAI
+            </span>
+          `}
+          ${revealed ? `
+            <span class="chip" style="background-color:var(--ac-sage-soft);">
+              POIN MANDIRI: ${pts} / 4 (${checkedCount}/${q.rubric.length} KRITERIA)
+            </span>
+          ` : ''}
+        </div>
+      </div>`;
+
+      ansWrap.innerHTML = html;
+
+      if (!q.isTasrifTable) {
+        const ta = document.getElementById(`essayInput-${q.id}`);
+        if (ta) {
+          ta.addEventListener('input', e => {
+            state.essayTexts[q.id] = e.target.value;
+            const c = document.getElementById(`essayChars-${q.id}`);
+            if (c) c.textContent = `${e.target.value.length} KARAKTER`;
+            updateArenaProgress();
+            renderMapDrawer();
+            saveProgress();
+          });
+        }
+      }
+
+      if (revealed) {
+        expWrap.classList.remove('hidden');
+        expWrap.innerHTML = `
+          <div class="stack-md">
+            <div>
+              <span class="sticker" style="background-color:var(--ac-cyan-soft); color:var(--ac-cyan);">📘 KUNCI JAWABAN IDEAL</span>
+              <div class="text-exp" style="margin-top:10px; padding:13px 15px; border:2px solid var(--border-main); border-radius:6px; background-color:var(--bg-arabic); white-space:pre-line;">${q.modelAnswer}</div>
+            </div>
+
+            <div class="stack-sm">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <span class="font-mono" style="font-size:0.74rem; font-weight:800;">✅ RUBRIK PENILAIAN MANDIRI (CENTANG JIKA SESUAI JAWABANMU):</span>
+                <span class="font-mono" style="font-size:0.78rem; font-weight:800; color:var(--ac-sage);">${pts} / 4 POIN</span>
+              </div>
+              ${q.rubric.map((item, rIdx) => {
+                const isChecked = !!checks[rIdx];
+                return `
+                  <label class="rubric-item${isChecked ? ' checked' : ''}">
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="setRubricCheck(${q.id}, ${rIdx}, this.checked)" />
+                    <span class="text-exp" style="font-weight:500;">${item}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        expWrap.classList.add('hidden');
+        expWrap.innerHTML = '';
+      }
+    }
+
+    function onTasrifInput(cellId, value) {
+      state.tasrifInputs[cellId] = value;
+      // Sync summary to essayTexts[40] so the portal detects Q40 as answered
+      const filledCount = Object.values(state.tasrifInputs).filter(v => v && v.trim().length > 0).length;
+      state.essayTexts[40] = filledCount > 0 ? `Tasrif terisi: ${filledCount}/15 sel` : '';
+      updateArenaProgress();
+      renderMapDrawer();
+      saveProgress();
+    }
+
+    function revealSingleTasrif(cellId) {
+      SoundFX.click();
+      state.tasrifCellRevealed[cellId] = true;
+      saveProgress();
+      renderQuestion();
+    }
+
+    function toggleRevealAllTasrif() {
+      SoundFX.click();
+      state.tasrifAllRevealed = !state.tasrifAllRevealed;
+      saveProgress();
+      renderQuestion();
+    }
+
+    function toggleRubric(qId) {
+      SoundFX.click();
+      state.rubricRevealed[qId] = !state.rubricRevealed[qId];
+      saveProgress();
+      renderQuestion();
+      renderMapDrawer();
+    }
+
+    function setRubricCheck(qId, idx, checked) {
+      SoundFX.click();
+      if (!state.rubricChecks[qId]) state.rubricChecks[qId] = {};
+      state.rubricChecks[qId][idx] = checked;
+      saveProgress();
+      renderQuestion();
+      renderMapDrawer();
+    }
+
+    /* =========================================================================
+       10. NAVIGATION, FLAGS & QUESTION MAP DRAWER
+       ========================================================================= */
+    function toggleFlag() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      SoundFX.click();
+      state.flags[q.id] = !state.flags[q.id];
+      saveProgress();
+      renderQuestion();
+      renderMapDrawer();
+    }
+
+    function stepQuestion(delta) {
+      const next = state.currentIdx + delta;
+      if (next >= 0 && next < state.activeIds.length) {
+        SoundFX.click();
+        state.currentIdx = next;
+        saveProgress();
+        renderQuestion();
+        renderMapDrawer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToIdx(idx) {
+      SoundFX.click();
+      state.currentIdx = idx;
+      saveProgress();
+      renderQuestion();
+      renderMapDrawer();
+      closeMapDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMapDrawer() {
+      SoundFX.click();
+      renderMapDrawer();
+      document.getElementById('mapBackdrop').classList.remove('hidden');
+      requestAnimationFrame(() => document.getElementById('mapDrawer').classList.add('open'));
+    }
+
+    function closeMapDrawer() {
+      document.getElementById('mapDrawer').classList.remove('open');
+      setTimeout(() => document.getElementById('mapBackdrop').classList.add('hidden'), 210);
+    }
+
+    function renderMapDrawer() {
+      const wrap = document.getElementById('mapBody');
+      const items = state.activeIds.map((id, idx) => ({ q: QUESTIONS.find(x => x.id === id), idx })).filter(x => x.q);
+      const pgItems = items.filter(x => x.q.type === 'pg');
+      const esItems = items.filter(x => x.q.type === 'essay');
+
+      const buildCell = ({ q, idx }) => {
+        const isCurrent = idx === state.currentIdx;
+        const done = isAnswered(q);
+        const flagged = !!state.flags[q.id];
+        const showEval = state.isReviewMode || (state.mode === 'training' && done);
+
+        let bg = 'var(--bg-elevated)';
+        let color = 'var(--text-main)';
+
+        if (flagged && !state.isReviewMode) {
+          bg = 'var(--ac-amber)';
+          color = 'var(--ink-on-accent)';
+        } else if (q.type === 'essay') {
+          if (done || state.rubricRevealed[q.id]) {
+            bg = 'var(--ac-cyan-soft)';
+            color = 'var(--text-main)';
+          }
+        } else if (showEval && done) {
+          if (state.answers[q.id] === q.answer) {
+            bg = 'var(--ac-sage)';
+            color = 'var(--ink-on-accent)';
+          } else {
+            bg = 'var(--ac-rose)';
+            color = 'var(--ink-on-accent)';
+          }
+        } else if (done) {
+          bg = 'var(--ac-cyan)';
+          color = 'var(--ink-on-accent)';
+        }
+
+        const lbl = q.type === 'essay' ? `U${q.essayNum}` : q.id;
+        return `<button type="button" class="map-cell${isCurrent ? ' current' : ''}" style="background-color:${bg}; color:${color};" onclick="jumpToIdx(${idx})">${lbl}</button>`;
+      };
+
+      let html = '';
+      if (pgItems.length > 0) {
+        html += `<div><div class="font-mono" style="font-size:0.68rem;font-weight:800;color:var(--text-muted);margin-bottom:7px;">PILIHAN GANDA (${pgItems.length})</div><div class="map-grid">${pgItems.map(buildCell).join('')}</div></div>`;
+      }
+      if (esItems.length > 0) {
+        html += `<div><div class="font-mono" style="font-size:0.68rem;font-weight:800;color:var(--text-muted);margin-bottom:7px;">URAIAN (${esItems.length})</div><div class="map-grid">${esItems.map(buildCell).join('')}</div></div>`;
+      }
+      wrap.innerHTML = html;
+      document.getElementById('mapSub').textContent = `${items.length} SOAL AKTIF`;
+    }
+
+    /* =========================================================================
+       11. CUSTOM CONFIRM MODAL
+       ========================================================================= */
+    function openConfirmModal({ emoji, title, body, okText, okClass, onOk }) {
+      document.getElementById('cModalEmoji').textContent = emoji || '📋';
+      document.getElementById('cModalTitle').textContent = title;
+      document.getElementById('cModalBody').innerHTML = body;
+      const btn = document.getElementById('cModalOkBtn');
+      btn.textContent = okText || 'LANJUTKAN';
+      btn.className = `btn btn-sm ${okClass || 'btn-sage'}`;
+      btn.onclick = () => {
+        closeConfirmModal();
+        if (onOk) onOk();
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    function confirmFinish() {
+      SoundFX.click();
+      if (state.isReviewMode) {
+        renderBattleReport();
+        return;
+      }
+
+      const activeQs = state.activeIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const emptyCount = activeQs.filter(q => !isAnswered(q)).length;
+      const flagCount = activeQs.filter(q => !!state.flags[q.id]).length;
+
+      const msg = (emptyCount > 0 || flagCount > 0)
+        ? `Masih ada <strong>${emptyCount} soal belum terjawab</strong> dan <strong>${flagCount} soal ditandai ragu-ragu</strong>. Yakin ingin mengakhiri sesi dan membuka Battle Report?`
+        : 'Semua soal sudah terisi! Siap melihat nilai akhir dan peringkatmu di Battle Report?';
+
+      openConfirmModal({
+        emoji: '🏁',
+        title: 'Selesaikan Arena?',
+        body: msg,
+        okText: 'SELESAI & NILAI',
+        okClass: 'btn-sage',
+        onOk: () => finishAndEvaluate()
+      });
+    }
+
+    /* =========================================================================
+       12. BATTLE REPORT SCORING (40 PG = 80 PTS + 5 URAIAN = 20 PTS) & WA SHARE
+       ========================================================================= */
+    function computeReport() {
+      const activeQs = state.activeIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+      const pgQs = activeQs.filter(q => q.type === 'pg');
+      const esQs = activeQs.filter(q => q.type === 'essay');
+
+      let pgCorrect = 0;
+      let runStreak = 0;
+      let best = state.maxStreak;
+
+      pgQs.forEach(q => {
+        if (state.answers[q.id] === q.answer) {
+          pgCorrect++;
+          runStreak++;
+          if (runStreak > best) best = runStreak;
+        } else {
+          runStreak = 0;
+        }
+      });
+
+      const pgRawPts = pgCorrect * 2;
+      const pgMaxPts = pgQs.length * 2;
+      const esRawPts = esQs.reduce((sum, q) => sum + getEssayPoints(q), 0);
+      const esMaxPts = esQs.length * 4;
+      const totalMaxPts = pgMaxPts + esMaxPts;
+
+      // Exact 100-scale: on full 40-question set, totalMaxPts = 80 + 20 = 100 directly!
+      // On filtered subsets, scales proportionally to 100.
+      const finalScore = totalMaxPts > 0 ? Math.round(((pgRawPts + esRawPts) / totalMaxPts) * 100) : 0;
+
+      // Manga Rank Tiers
+      let rank = 'RANK C // BUTUH LATIHAN';
+      let rankColor = 'var(--ac-rose)';
+      let msg = 'Tetap semangat! Pelajari kembali Catatan Kilat Fikih, baca pembahasan soal yang salah, lalu coba ulangi lagi!';
+      if (finalScore >= 92) {
+        rank = 'RANK S+ // SENSEI SAINS';
+        rankColor = 'var(--ac-sage)';
+        msg = 'MasyaAllah, luar biasa! Penguasaan konsep Fikih-mu sudah sangat siap menaklukkan ASAS!';
+      } else if (finalScore >= 82) {
+        rank = 'RANK S // ILMUWAN HANDAL';
+        rankColor = 'var(--ac-sage)';
+        msg = 'Keren banget! Hampir seluruh konsep sudah kamu kuasai. Cek ulang sedikit bagian yang terlewat dan lengkapi rubrik uraian untuk tembus Rank S+!';
+      } else if (finalScore >= 72) {
+        rank = 'RANK A // PENELITI MUDA';
+        rankColor = 'var(--ac-cyan)';
+        msg = 'Capaian bagus! Tinjau kembali soal yang keliru dan pastikan poin rubrik uraian sudah dicentang ya.';
+      } else if (finalScore >= 60) {
+        rank = 'RANK B // CALON ILMUWAN';
+        rankColor = 'var(--ac-amber)';
+        msg = 'Fondasi sudah ada! Manfaatkan tombol "Ulangi Soal yang Salah" dan buka "Catatan Kilat" agar nilaimu melonjak drastis.';
+      }
+
+      // Per-Bab Mastery Breakdown
+      const babStats = [1, 2, 3, 4, 5].map(babNum => {
+        const bPg = pgQs.filter(q => q.bab === babNum);
+        const bEs = esQs.filter(q => q.bab === babNum);
+        if (bPg.length === 0 && bEs.length === 0) return null;
+
+        const bPgRight = bPg.filter(q => state.answers[q.id] === q.answer).length;
+        const bPts = bPgRight * 2 + bEs.reduce((s, q) => s + getEssayPoints(q), 0);
+        const bMax = bPg.length * 2 + bEs.length * 4;
+        const pct = bMax > 0 ? Math.round((bPts / bMax) * 100) : 0;
+
+        return {
+          bab: babNum,
+          label: BAB_META[babNum].label,
+          pgRight: bPgRight,
+          pgTotal: bPg.length,
+          esTotal: bEs.length,
+          pct
+        };
+      }).filter(Boolean);
+
+      const wrongPGs = pgQs.filter(q => state.answers[q.id] !== q.answer);
+
+      return {
+        finalScore,
+        pgCorrect,
+        pgTotal: pgQs.length,
+        esRawPts: Math.round(esRawPts),
+        esMaxPts,
+        esTotal: esQs.length,
+        maxStreak: best,
+        rank,
+        rankColor,
+        msg,
+        babStats,
+        wrongPGs
+      };
+    }
+
+    function finishAndEvaluate() {
+      stopTimer();
+      state.finished = true;
+      state.isReviewMode = true;
+      saveProgress();
+      SoundFX.victory();
+      renderBattleReport();
+    }
+
+    function renderBattleReport() {
+      const r = computeReport();
+      state.maxStreak = r.maxStreak;
+
+      const nama = state.studentName || 'Pelajar IX';
+      document.getElementById('repNameChip').textContent = `PELAJAR: ${nama.toUpperCase()}`;
+
+      const rankEl = document.getElementById('repRankTitle');
+      rankEl.textContent = r.rank;
+      rankEl.style.color = r.rankColor;
+      document.getElementById('repMsg').textContent = r.msg;
+      document.getElementById('repScoreVal').textContent = r.finalScore;
+
+      document.getElementById('repPgVal').textContent = r.pgTotal > 0 ? `${r.pgCorrect}/${r.pgTotal}` : '—';
+      document.getElementById('repEssayVal').textContent = r.esTotal > 0 ? `${r.esRawPts}/${r.esMaxPts}` : '—';
+      document.getElementById('repStreakVal').textContent = `x${r.maxStreak}`;
+      document.getElementById('repModeVal').textContent = state.mode === 'boss' ? 'BOSS BATTLE' : 'TRAINING';
+
+      // Per-Bab Mastery Bars
+      document.getElementById('babMasteryWrap').innerHTML = r.babStats.map(b => {
+        let barColor = 'var(--ac-sage)';
+        if (b.pct < 60) barColor = 'var(--ac-rose)';
+        else if (b.pct < 80) barColor = 'var(--ac-amber)';
+        const detail = b.pgTotal > 0
+          ? `PG ${b.pgRight}/${b.pgTotal}${b.esTotal > 0 ? ` + ${b.esTotal} Uraian` : ''}`
+          : `${b.esTotal} Uraian`;
+        return `
+          <div class="stack-sm" style="gap:5px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:0.75rem; font-weight:800;">
+              <span>${b.label}</span>
+              <span style="color:var(--text-muted);">${detail} &bull; <strong style="color:var(--text-main);">${b.pct}%</strong></span>
+            </div>
+            <div class="mastery-bar-track">
+              <div class="mastery-bar-fill" style="width:${b.pct}%; background-color:${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('retryWrongBtn').classList.toggle('hidden', r.wrongPGs.length === 0);
+
+      // Missed list + Essay Rubric reminder
+      let listHtml = '';
+      if (r.esTotal > 0) {
+        const firstEsIdx = state.activeIds.findIndex(id => id >= 41);
+        listHtml += `
+          <div style="padding:12px 14px; border:2px solid var(--ac-cyan); border-radius:6px; background-color:var(--ac-cyan-soft); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="font-size:0.84rem;">
+              <strong>📝 Penilaian Rubrik Uraian (No. 41–45):</strong> Poin uraian tercatat <strong>${r.esRawPts}/${r.esMaxPts}</strong>. Pastikan kamu membuka kunci jawaban &amp; mencentang rubrik agar skor akhirmu akurat!
+            </div>
+            ${firstEsIdx !== -1 ? `<button class="btn btn-sm btn-cyan" onclick="reviewFromReport(${firstEsIdx})">NILAI URAIAN →</button>` : ''}
+          </div>
+        `;
+      }
+
+      if (r.wrongPGs.length === 0 && r.pgTotal > 0) {
+        listHtml += `
+          <div style="padding:13px 15px; border:2px solid var(--ac-sage); border-radius:6px; background-color:var(--ac-sage-soft); font-family:'JetBrains Mono',monospace; font-size:0.8rem; font-weight:800;">
+            🏆 MANTAP! Seluruh soal Pilihan Ganda pada sesi ini berhasil dijawab dengan benar!
+          </div>
+        `;
+      } else {
+        const letters = ['A', 'B', 'C', 'D'];
+        listHtml += r.wrongPGs.map(q => {
+          const u = state.answers[q.id];
+          const uLabel = typeof u === 'number' ? letters[u] : 'KOSONG';
+          const qIdx = state.activeIds.indexOf(q.id);
+          return `
+            <div style="padding:11px 14px; border:2px solid var(--border-main); border-radius:6px; background-color:var(--bg-elevated); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                  <span class="chip" style="background-color:var(--ac-rose-soft);">NO. ${q.id}</span>
+                  <span class="font-mono" style="font-size:0.74rem; font-weight:800;">${BAB_META[q.bab].short} • ${q.solo}</span>
+                </div>
+                <div class="font-mono" style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">
+                  Pilihanmu: <strong style="color:var(--ac-rose);">${uLabel}</strong> &nbsp;|&nbsp; Kunci: <strong style="color:var(--ac-sage);">${letters[q.answer]}</strong>
+                </div>
+              </div>
+              <button class="btn btn-sm" onclick="reviewFromReport(${qIdx})">LIHAT PEMBAHASAN →</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('missedListWrap').innerHTML = listHtml;
+      switchView('report');
+    }
+
+    function reviewFromReport(idx) {
+      SoundFX.click();
+      state.isReviewMode = true;
+      state.currentIdx = idx;
+      enterQuizArena();
+    }
+
+    function startRetryWrong() {
+      const r = computeReport();
+      if (r.wrongPGs.length === 0) return;
+      SoundFX.click();
+      stopTimer();
+
+      const ids = r.wrongPGs.map(q => q.id);
+      state.mode = 'training';
+      state.isReviewMode = false;
+      state.isRetryWrong = true;
+      state.finished = false;
+      state.activeIds = ids;
+      state.currentIdx = 0;
+      state.streak = 0;
+      ids.forEach(id => {
+        delete state.answers[id];
+        delete state.flags[id];
+      });
+
+      saveProgress();
+      enterQuizArena();
+      showToast(`🎯 Rematch dimulai! ${ids.length} soal salah siap diperbaiki!`);
+    }
+
+    function copyReportToWhatsApp() {
+      SoundFX.click();
+      const r = computeReport();
+      const nama = state.studentName || 'Pelajar IX';
+      const modeName = state.mode === 'boss' ? 'Boss Battle (90m)' : 'Training Arc';
+      const babLines = r.babStats.map(b =>
+        `• ${b.label}: ${b.pct}% (${b.pgTotal > 0 ? `PG ${b.pgRight}/${b.pgTotal}` : `${b.esTotal} Uraian`})`
+      ).join('\n');
+
+      const msg = [
+        `🌙 *BATTLE REPORT — ASAS FIKIH IX (2026/2027)*`,
+        `🏫 SMPIT 'Alamy Subang`,
+        `👤 Nama: *${nama}*`,
+        `🎮 Mode: ${modeName}`,
+        `🏆 Peringkat: *${r.rank}*`,
+        `⭐ Skor Akhir: *${r.finalScore}/100*`,
+        `✅ PG Benar: ${r.pgTotal > 0 ? `${r.pgCorrect}/${r.pgTotal}` : '-'} | 📝 Uraian: ${r.esTotal > 0 ? `${r.esRawPts}/${r.esMaxPts} pt` : '-'}`,
+        `🔥 Max Streak: x${r.maxStreak}`,
+        ``,
+        `*Penguasaan per Materi:*`,
+        babLines,
+        ``,
+        `Yuk latihan bareng di Portal ASAS IX:`,
+        PORTAL_URL
+      ].join('\n');
+
+      let ok = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+
+      if (ok) {
+        showToast('📲 Laporan skor tersalin! Siap paste ke WhatsApp!');
+      } else {
+        showToast('⚠️ Gagal salin otomatis, coba tekan ulang.');
+      }
+    }
+
+    /* =========================================================================
+       13. KEYBOARD SHORTCUTS (A–D / 1–4 & ARROW LEFT / RIGHT)
+       ========================================================================= */
+    window.addEventListener('keydown', e => {
+      if (state.view !== 'quiz') return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepQuestion(-1); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepQuestion(1); return; }
+
+      const q = getCurrentQuestion();
+      if (!q || q.type !== 'pg') return;
+
+      const map = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+      const k = e.key.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(map, k)) {
+        e.preventDefault();
+        selectPG(q, map[k]);
+      }
+    });
+
+    /* =========================================================================
+       14. INITIALIZATION
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const portalTheme = localStorage.getItem('asas_portal_theme');
+        if (portalTheme === 'paper' || portalTheme === 'night') state.theme = portalTheme;
+
+        const portalScale = localStorage.getItem('asas_portal_scale');
+        if (['sm', 'md', 'lg'].includes(portalScale)) state.scale = portalScale;
+
+        const portalAudio = localStorage.getItem('asas_portal_audio');
+        if (portalAudio === '0') state.sound = false;
+
+        const sharedName = localStorage.getItem('asas_student_name');
+        if (sharedName) state.studentName = sharedName;
+      } catch (e) {}
+
+      const saved = loadSaved();
+      if (saved) {
+        if (saved.studentName) state.studentName = saved.studentName;
+        if (saved.selectedFilter) state.selectedFilter = saved.selectedFilter;
+        if (saved.mode === 'boss' || saved.mode === 'training') state.mode = saved.mode;
+      }
+
+      SoundFX.enabled = state.sound;
+      document.getElementById('soundIcon').textContent = state.sound ? '🔊' : '🔇';
+
+      const nameInput = document.getElementById('studentNameInput');
+      nameInput.value = state.studentName;
+      nameInput.addEventListener('input', e => {
+        state.studentName = e.target.value.trim();
+        saveProgress();
+      });
+
+      applyTheme(state.theme);
+      setFontScale(state.scale);
+      renderLobbyFilters();
+      selectMode(state.mode);
+      refreshResumeBanner();
+      switchView('lobby');
+    });
+  </script>
+</body>
+</html>
